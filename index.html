@@ -1,402 +1,314 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ZYLTRA FORGE — Building What's Next</title>
-<meta name="description" content="ZYLTRA FORGE — digital & IT agency in Bangladesh. Social media, ads, video, branding, website and app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&family=Hind+Siliguri:wght@400;600;700&display=swap" rel="stylesheet">
+<meta name="description" content="Premium digital agency for Bangladesh — social media, ads, video, branding, website, app and automation in one system.">
+<meta property="og:title" content="ZYLTRA FORGE — Building What's Next">
+<meta property="og:description" content="Social media, ads, video, branding, website and automation — one team, one look, built for growth.">
+<meta property="og:type" content="website">
 <style>
-:root{--navy:#0A1628;--navy2:#060E1A;--orange:#FD802E;--yellow:#FFC93C;--cream:#FFF7EA;--mut:rgba(255,247,234,.72)} /* 60 navy / 30 orange / 10 yellow */
-*{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{font-family:Inter,"Hind Siliguri",sans-serif;background:var(--navy);color:var(--cream);font-size:17px;line-height:1.6;overflow-x:hidden}
-.serif{font-family:Fraunces,"Hind Siliguri",serif}
-.bn{font-family:"Hind Siliguri",sans-serif}
-/* pill nav */
-nav{position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:50;display:flex;gap:4px;align-items:center;background:rgba(10,22,40,.92);backdrop-filter:blur(14px);border:1px solid rgba(253,128,46,.45);border-radius:999px;padding:6px 8px;box-shadow:0 10px 34px rgba(0,0,0,.35);max-width:96vw}
-nav .logo{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:19px;padding:4px 12px;white-space:nowrap}
-nav a{color:var(--cream);text-decoration:none;font-size:14px;font-weight:600;padding:8px 12px;border-radius:999px;white-space:nowrap}
-nav a:hover{background:rgba(253,128,46,.22)}
-nav .cta{background:var(--orange);color:#fff}
-nav .cta:hover{background:var(--yellow);color:var(--navy)}
-nav button{border:1px solid rgba(255,201,60,.6);background:transparent;border-radius:999px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer;color:var(--yellow)}
-@media(max-width:640px){nav a.hide{display:none}nav .logo{font-size:17px;padding:4px 6px}}
-/* sections + wipe */
-section{padding:110px 22px 90px;position:relative}
-.wrap{max-width:1080px;margin:0 auto;position:relative;z-index:2}
-.cream{background:var(--navy)}
-.dark{background:linear-gradient(160deg,var(--navy2) 0%,var(--navy) 100%);color:var(--cream)}
-.kick{font-size:13px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--yellow);margin-bottom:18px}
-h1{font-family:Fraunces,"Hind Siliguri",serif;font-weight:600;font-size:clamp(44px,9vw,92px);line-height:1.02;letter-spacing:-.01em}
-h2{font-family:Fraunces,"Hind Siliguri",serif;font-weight:600;font-size:clamp(36px,7vw,64px);line-height:1.08}
-h1 em,h2 em{font-style:italic;color:var(--orange)}
-.dark h1 em,.dark h2 em{color:var(--orange)}
-.lead{font-size:19px;color:var(--mut);max-width:560px;margin:24px 0 34px}
+/* Final palette 60/30/10: 60% dark navy #0A1628 / 30% orange #FD802E / 10% yellow #FFC93C */
+:root{--navy:#0A1628;--navy2:#060E1A;--navy3:#10233F;--orange:#FD802E;--orange2:#F16623;--yellow:#FFC93C;--cream:#FFF7EA;--mut:rgba(255,247,234,.74);--ink:#16233A;--mutd:#5A6A82}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Inter,"Hind Siliguri",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--navy2),var(--navy) 30%,var(--navy));color:var(--cream);font-size:17px;line-height:1.6;overflow-x:hidden}
+html[lang=en] [data-bn]{display:none!important}html[lang=bn] [data-en]{display:none!important}
+.wrap{max-width:1080px;margin:auto;padding:0 20px;position:relative;z-index:2}
+nav{position:sticky;top:0;z-index:20;background:linear-gradient(90deg,rgba(6,14,26,.94),rgba(16,35,63,.92));backdrop-filter:blur(12px);color:#fff;border-bottom:1px solid rgba(255,201,60,.18)}
+nav .wrap{display:flex;align-items:center;gap:14px;padding-top:13px;padding-bottom:13px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.logo{font-weight:800;letter-spacing:.06em}.logo b{color:var(--orange)}
+nav a{color:#DBE6F5;text-decoration:none;font-size:15px;font-weight:600}
+nav a:hover{color:var(--yellow)}
+nav .cta{margin-left:auto;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;box-shadow:0 8px 24px rgba(253,128,46,.35)}
+#langBtn{border:1px solid rgba(255,201,60,.65);background:transparent;color:var(--yellow);border-radius:999px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;min-height:40px}
+.hero{background:radial-gradient(640px 420px at 85% 8%,rgba(253,128,46,.42),transparent 62%),radial-gradient(420px 300px at 8% 90%,rgba(255,201,60,.14),transparent 60%),linear-gradient(160deg,var(--navy2),var(--navy) 55%,var(--navy3));color:#fff;padding:72px 0 84px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:110px;background:linear-gradient(0deg,rgba(6,14,26,.9),transparent);pointer-events:none}
+.badge{display:inline-block;border:1px solid rgba(255,201,60,.6);color:var(--yellow);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:22px;background:rgba(255,201,60,.06)}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.1;letter-spacing:-.02em;max-width:16ch}
+h1 em,h2 em{font-style:normal;background:linear-gradient(92deg,var(--orange) 8%,#FF9A52 52%,var(--yellow) 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero p{color:#C9D7EA;max-width:56ch;margin:20px 0 30px;font-size:19px}
+.btn{display:inline-block;background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(253,128,46,.4);border:none;cursor:pointer;font-size:16px;min-height:52px;font-family:inherit;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(253,128,46,.5)}
+.btn.ghost{background:transparent;border:1px solid #4A628A;box-shadow:none;margin-left:10px;color:var(--cream)}
+.btn.navy{background:var(--navy);box-shadow:none}
+.tags{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap}.tags span{border:1px solid #33507C;color:#C9D7EA;padding:7px 14px;border-radius:999px;font-size:14px;background:rgba(16,35,63,.5)}
+section{padding:76px 0;position:relative}
+.light{background:linear-gradient(180deg,#FFF9EE,var(--cream) 40%,#FFF3DE);color:var(--ink)}
+.dark{background:radial-gradient(560px 360px at 92% 0%,rgba(253,128,46,.16),transparent 60%),linear-gradient(165deg,var(--navy2),var(--navy) 55%,var(--navy3));color:var(--cream)}
+.dark::before{content:"";position:absolute;inset:0 0 auto 0;height:90px;background:linear-gradient(180deg,rgba(6,14,26,.75),transparent);pointer-events:none}
+.kicker{color:var(--orange);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.dark .kicker{color:var(--yellow)}
+h2{font-size:clamp(30px,5vw,44px);line-height:1.16;letter-spacing:-.01em;margin-bottom:14px}
+.lead{color:var(--mutd);max-width:62ch;margin-bottom:40px;font-size:18px}
 .dark .lead{color:var(--mut)}
-.btn{display:inline-block;padding:16px 30px;border-radius:999px;font-weight:700;font-size:16px;text-decoration:none;min-height:54px}
-.btn-ink{background:var(--orange);color:#fff}
-.btn-gold{background:var(--navy);color:var(--cream)}
-.btn-line{border:1.5px solid rgba(255,201,60,.7);color:var(--yellow);margin-left:10px}
-.dark .btn-line{border-color:rgba(255,201,60,.7);color:var(--yellow)}
-.note{font-size:14px;color:var(--mut);margin-top:16px}
-.dark .note{color:var(--mut)}
-/* hero cards */
-.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
-@media(max-width:820px){.hero-grid{grid-template-columns:1fr}}
-.stack{position:relative;min-height:430px}
-.card{position:absolute;width:210px;border-radius:18px;overflow:hidden;box-shadow:0 28px 60px rgba(0,0,0,.45);background:#fff}
-.card video,.card img{width:100%;display:block}
-.card .tag{position:absolute;left:10px;bottom:10px;background:var(--yellow);color:var(--navy);font-size:11px;font-weight:700;padding:5px 10px;border-radius:999px}
-.c1{left:6%;top:0;transform:rotate(-6deg);z-index:3}
-.c2{right:2%;top:70px;transform:rotate(5deg);z-index:2}
-.c3{left:30%;bottom:-10px;transform:rotate(-2deg);width:190px;z-index:4}
-@media(max-width:820px){.stack{min-height:400px}.card{width:180px}.c3{width:165px}}
-/* drawn line */
-.line-svg{position:absolute;left:0;width:100%;pointer-events:none;z-index:1}
-.line-svg path{fill:none;stroke:var(--yellow);stroke-width:3;stroke-linecap:round;opacity:.85}
-.dark .line-svg path{stroke:var(--orange)}
-/* services */
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px}
-.svc .item{background:rgba(255,247,234,.06);border:1px solid rgba(253,128,46,.35);border-radius:20px;padding:26px}
-.svc .num{font-family:Fraunces,serif;font-style:italic;color:var(--yellow);font-size:20px}
-.svc h3{font-size:20px;margin:8px 0 6px}
-.svc p{color:var(--mut);font-size:15.5px}
-/* work */
-.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px;margin-top:44px}
-.work figure{border-radius:16px;overflow:hidden;background:rgba(255,247,234,.06);border:1px solid rgba(253,128,46,.35)}
-.work video,.work img{width:100%;aspect-ratio:9/13;object-fit:cover;display:block}
-.work figcaption{padding:10px 12px;font-size:13px;font-weight:600;color:var(--cream)}
-.work figcaption span{display:block;font-weight:400;color:var(--yellow);font-size:12px}
-.filter{display:flex;gap:8px;flex-wrap:wrap;margin-top:30px}
-.filter button{border:1px solid rgba(255,201,60,.6);background:transparent;color:var(--cream);padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;min-height:44px}
-.filter button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
-/* steps */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:46px}
-.step{padding:28px;border-radius:20px;background:var(--orange);color:var(--navy)}
-.step .n{font-family:Fraunces,serif;font-style:italic;font-size:34px;color:#fff}
-.step h3{margin:6px 0}
-.step p{color:rgba(10,22,40,.88);font-size:15.5px}
-/* footer */
-footer{background:var(--navy2);color:var(--cream);padding:90px 22px 40px;overflow:hidden}
-.big{font-family:Fraunces,serif;font-style:italic;font-weight:600;font-size:clamp(52px,12vw,150px);line-height:1;text-align:center;white-space:nowrap}
-.foot-links{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;margin:34px 0 10px}
-.foot-links a{color:var(--orange);text-decoration:none;font-weight:600}
-.copy{text-align:center;color:var(--mut);font-size:14px;margin-top:26px}
-
-/* forms / estimator / academy / portal */
-.panel{background:rgba(255,247,234,.06);border:1px solid rgba(253,128,46,.35);border-radius:22px;padding:28px;margin-top:40px}
-.panel label{display:block;font-weight:700;margin:18px 0 8px;color:var(--yellow);font-size:14px;letter-spacing:.04em}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border:1px solid #E7DDC8;border-radius:20px;padding:28px;box-shadow:0 6px 24px rgba(16,35,63,.06);transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(253,128,46,.16)}
+.card .num{font-style:italic;color:var(--orange);font-weight:800;font-size:15px;letter-spacing:.08em;margin-bottom:8px}
+.card h3{font-size:21px;margin-bottom:10px}.card p{color:var(--mutd);margin-bottom:14px}
+.card ul{list-style:none}.card li{padding:5px 0 5px 24px;position:relative;color:#33465F}
+.card li:before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{border:1px solid rgba(255,201,60,.55);background:transparent;color:var(--cream);padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px;font-family:inherit}
+.filters button.on{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:var(--orange);color:#fff}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.work figure{background:linear-gradient(165deg,#12294A,var(--navy));border-radius:16px;overflow:hidden;border:1px solid rgba(255,201,60,.16)}
+.work video,.work img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.work figcaption{padding:12px 14px;font-size:14px;font-weight:600;color:var(--cream)}
+.work figcaption span{color:var(--yellow);display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:3px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border-radius:20px;padding:28px;border:1px solid #E7DDC8}
+.step i{font-style:normal;font-weight:800;color:var(--orange);font-size:14px;letter-spacing:.1em}
+.step h3{margin:10px 0 8px;font-size:20px}.step p{color:var(--mutd)}
+.audit{background:radial-gradient(480px 300px at 90% 0%,rgba(255,201,60,.45),transparent 60%),linear-gradient(135deg,var(--yellow),var(--orange) 45%,var(--orange2));color:#fff;border-radius:28px;padding:48px 36px;box-shadow:0 18px 44px rgba(253,128,46,.35)}
+.audit h2{color:#fff}.audit h2 em{background:linear-gradient(92deg,#fff,#FFE9C9);-webkit-background-clip:text;background-clip:text}
+.audit p{color:#FFF3E2;max-width:58ch;margin-bottom:24px;font-size:18px}
+.audit .kicker{color:#FFE9C9}
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pack .card.hot{border:2px solid var(--orange)}
+.price{color:var(--mutd);font-size:14px;margin-top:16px;font-weight:700}
+.panel{background:linear-gradient(165deg,rgba(16,35,63,.88),rgba(6,14,26,.92));border:1px solid rgba(255,201,60,.28);border-radius:24px;padding:32px;margin-bottom:24px;box-shadow:inset 0 1px 0 rgba(255,247,234,.08),0 16px 40px rgba(0,0,0,.28)}
+.light .panel{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border-color:#E7DDC8;box-shadow:0 10px 30px rgba(16,35,63,.08)}
+.panel h3{font-size:24px;margin-bottom:6px}
+.panel label{display:block;font-weight:700;margin:18px 0 8px;color:var(--yellow);font-size:14px;letter-spacing:.03em}
+.light .panel label{color:var(--orange)}
 .panel input,.panel select,.panel textarea{width:100%;padding:15px 16px;border-radius:14px;border:1px solid rgba(255,201,60,.45);background:rgba(10,22,40,.75);color:var(--cream);font-size:16px;font-family:inherit}
-.pickrow{display:flex;flex-wrap:wrap;gap:8px}
-.pickrow button{border:1px solid rgba(255,201,60,.6);background:transparent;color:var(--cream);padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;min-height:46px;font-size:14.5px}
-.pickrow button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
-.panel .btn{border:none;cursor:pointer;margin-top:22px;font-family:inherit}
+.light .panel input,.light .panel select,.light .panel textarea{background:#fff;border-color:#E0D2B4;color:var(--ink)}
+.pickrow{display:flex;gap:10px;flex-wrap:wrap}
+.pickrow button{border:1px solid rgba(255,201,60,.6);background:transparent;color:var(--cream);padding:11px 18px;border-radius:999px;font-weight:700;cursor:pointer;min-height:46px;font-size:14.5px;font-family:inherit}
+.pickrow button.on{background:linear-gradient(135deg,var(--orange),var(--orange2));color:#fff;border-color:var(--orange)}
 .brief{margin-top:18px;color:var(--mut);white-space:pre-line}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:44px}
-.mini{background:rgba(255,247,234,.06);border:1px solid rgba(253,128,46,.35);border-radius:20px;padding:26px}
-.mini .tag2{display:inline-block;background:var(--yellow);color:var(--navy);font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
-.mini h3{margin:14px 0 6px;font-size:20px}
-.mini p{color:var(--mut);font-size:15.5px}
-.bar{height:12px;border-radius:999px;background:rgba(255,247,234,.14);overflow:hidden;margin:14px 0}
+.light .brief{color:var(--mutd)}
+.mini{background:linear-gradient(165deg,rgba(16,35,63,.9),rgba(6,14,26,.94));border:1px solid rgba(255,201,60,.24);border-radius:20px;padding:28px}
+.light .mini{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border-color:#E7DDC8}
+.mini h3{font-size:21px;margin:12px 0 8px}.mini p{color:var(--mut)}
+.light .mini p{color:var(--mutd)}
+.tag2{display:inline-block;background:var(--yellow);color:var(--navy);font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;letter-spacing:.06em;text-transform:uppercase}
+.bar{height:10px;border-radius:999px;background:rgba(255,247,234,.16);overflow:hidden;margin:16px 0}
+.light .bar{background:#EFE3C8}
 .bar i{display:block;height:100%;width:65%;background:linear-gradient(90deg,var(--orange),var(--yellow));border-radius:999px}
-.float{position:fixed;right:16px;bottom:16px;z-index:60;display:flex;flex-direction:column;gap:10px}
-.float a{text-decoration:none;font-weight:800;font-size:14px;padding:14px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.45);text-align:center}
-.float .wa{background:var(--orange);color:#fff}
-.float .ms{background:var(--yellow);color:var(--navy)}
-/* reveal */
-.rv{opacity:0;transform:translateY(34px);transition:opacity .8s ease,transform .8s ease}
+.mini .btn{padding:12px 22px;min-height:48px;margin:14px 8px 0 0;font-size:15px}
+details{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border:1px solid #E7DDC8;border-radius:16px;padding:20px 24px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;font-size:18px}details p{color:var(--mutd);margin-top:10px}
+.cta-sec{background:radial-gradient(520px 320px at 50% 0%,rgba(255,201,60,.4),transparent 62%),linear-gradient(150deg,var(--yellow),var(--orange) 48%,var(--orange2));color:#fff;text-align:center}
+.cta-sec h2 em{background:linear-gradient(92deg,#fff,#FFE9C9);-webkit-background-clip:text;background-clip:text}
+.cta-sec .lead{color:#FFF3E2;margin-left:auto;margin-right:auto}
+footer{background:linear-gradient(180deg,var(--navy),var(--navy2));color:#C9D7EA;padding:64px 0 110px;text-align:center}
+footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;background:linear-gradient(92deg,var(--cream),var(--yellow) 55%,var(--orange));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.foot-links{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin:22px 0}
+.foot-links a{color:var(--orange);text-decoration:none;font-weight:600}
+.copy{color:var(--mut);font-size:14px}
+.float{position:fixed;right:16px;bottom:16px;display:flex;gap:10px;z-index:30}
+.float a{color:#fff;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.35);min-height:50px;display:inline-flex;align-items:center}
+.float .wa{background:#25D366}.float .ms{background:linear-gradient(135deg,#7C5CFF,#2E7CF6)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
-[data-bn]{display:none}
-html[lang="bn"] [data-en]{display:none}
-html[lang="bn"] [data-bn]{display:revert}
-section[style*='background:var(--orange)'] .lead{color:rgba(10,22,40,.88)}
-section[style*='background:var(--orange)'] h2 em{color:#fff}
-section[style*='background:var(--orange)'] .note{color:rgba(10,22,40,.82)}
-section[style*='background:var(--orange)'] .line-svg path{stroke:var(--yellow)}
-.big{color:var(--cream)} .big::first-letter{color:var(--orange)}
+@media(max-width:640px){section{padding:56px 0}.btn.ghost{margin:12px 0 0}.hero{padding:52px 0 64px}.panel{padding:24px 20px}.audit{padding:36px 24px}.float{left:12px;right:12px}.float a{flex:1;justify-content:center;padding:14px 8px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+</style></head><body>
+<nav><div class="wrap"><span class="logo">ZYLTRA <b>FORGE</b></span>
+<a href="#services"><span data-en>Services</span><span data-bn>সার্ভিস</span></a>
+<a href="#work"><span data-en>Work</span><span data-bn>কাজ</span></a>
+<a href="#process"><span data-en>Process</span><span data-bn>পদ্ধতি</span></a>
+<a href="#packages"><span data-en>Packages</span><span data-bn>প্যাকেজ</span></a>
+<a href="#academy"><span data-en>Academy</span><span data-bn>একাডেমি</span></a>
+<a href="#portal"><span data-en>Portal</span><span data-bn>পোর্টাল</span></a>
+<a href="#faq">FAQ</a>
+<button id="langBtn" onclick="toggleLang()">বাংলা</button>
+<a class="cta" href="https://wa.me/8801312939169" target="_blank" rel="noopener"><span data-en>Start a project</span><span data-bn>প্রজেক্ট শুরু করুন</span></a>
+</div></nav>
 
-/* ===== colour polish: fade & gradient (60 navy / 30 orange / 10 yellow) ===== */
-:root{--navy3:#10233F;--navy4:#16305A;--orange2:#FF9A3D;--orange3:#F26D1D}
-body{background:
- radial-gradient(900px 520px at 88% -6%,rgba(253,128,46,.20),transparent 62%),
- radial-gradient(760px 480px at -12% 22%,rgba(22,48,90,.55),transparent 65%),
- radial-gradient(640px 420px at 110% 78%,rgba(255,201,60,.07),transparent 60%),
- linear-gradient(180deg,var(--navy2) 0%,var(--navy) 34%,#0C1B33 68%,var(--navy2) 100%)}
-::selection{background:var(--orange);color:#fff}
-section{overflow:hidden}
-section::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;pointer-events:none;background:linear-gradient(180deg,rgba(6,14,26,.85),transparent);z-index:1}
-section::after{content:"";position:absolute;inset:auto 0 0 0;height:150px;pointer-events:none;background:linear-gradient(0deg,rgba(6,14,26,.85),transparent);z-index:1}
-.cream{background:
- radial-gradient(820px 460px at 92% 4%,rgba(253,128,46,.22),transparent 60%),
- radial-gradient(700px 520px at -10% 90%,rgba(22,48,90,.65),transparent 65%),
- linear-gradient(165deg,var(--navy3) 0%,var(--navy) 46%,var(--navy2) 100%)}
-.dark{background:
- radial-gradient(760px 440px at -8% 0%,rgba(253,128,46,.14),transparent 58%),
- radial-gradient(680px 480px at 108% 96%,rgba(255,201,60,.06),transparent 60%),
- linear-gradient(195deg,var(--navy2) 0%,var(--navy) 52%,var(--navy3) 100%)}
-section[style*='background:var(--orange)']{background:
- radial-gradient(720px 420px at 12% 0%,rgba(255,201,60,.55),transparent 58%),
- radial-gradient(820px 520px at 96% 110%,rgba(242,109,29,.75),transparent 62%),
- linear-gradient(150deg,var(--orange2) 0%,var(--orange) 48%,var(--orange3) 100%)!important}
-section[style*='background:var(--orange)']::before{background:linear-gradient(180deg,rgba(10,22,40,.55),transparent)}
-section[style*='background:var(--orange)']::after{background:linear-gradient(0deg,rgba(10,22,40,.55),transparent)}
-h1 em,h2 em,.dark h1 em,.dark h2 em{background:linear-gradient(92deg,var(--orange) 8%,var(--orange2) 52%,var(--yellow) 96%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-section[style*='background:var(--orange)'] h2 em{background:linear-gradient(92deg,#fff 10%,#FFE9C9 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.kick{display:flex;align-items:center;gap:14px}
-.kick::before{content:"";width:44px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--orange),var(--yellow))}
-.btn-ink,nav .cta,.filter button.on,.pickrow button.on{background:linear-gradient(120deg,var(--orange3),var(--orange) 45%,var(--orange2));box-shadow:0 12px 32px rgba(253,128,46,.38),inset 0 1px 0 rgba(255,255,255,.35)}
-.btn{transition:transform .25s ease,box-shadow .25s ease,background .25s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-ink:hover{box-shadow:0 18px 42px rgba(253,128,46,.5),inset 0 1px 0 rgba(255,255,255,.4)}
-.btn-line{background:linear-gradient(120deg,rgba(255,201,60,.12),rgba(253,128,46,.05));backdrop-filter:blur(6px)}
-nav{background:linear-gradient(120deg,rgba(16,35,63,.88),rgba(10,22,40,.92) 55%,rgba(60,32,14,.85));border-color:rgba(255,154,61,.5);box-shadow:0 14px 40px rgba(0,0,0,.45),0 0 0 1px rgba(255,201,60,.06),0 8px 30px rgba(253,128,46,.14)}
-nav .logo{background:linear-gradient(92deg,var(--cream),var(--yellow));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.card{box-shadow:0 30px 64px rgba(0,0,0,.5),0 18px 44px rgba(253,128,46,.22);border:1px solid rgba(255,201,60,.35)}
-.card::after{content:"";position:absolute;inset:auto 0 0 0;height:46%;pointer-events:none;background:linear-gradient(0deg,rgba(10,22,40,.55),transparent)}
-.card .tag{background:linear-gradient(120deg,var(--yellow),var(--orange2));z-index:2}
-.svc .item,.mini,.panel,.work figure{background:linear-gradient(158deg,rgba(253,128,46,.13),rgba(255,247,234,.05) 42%,rgba(16,35,63,.55) 100%);border-color:rgba(255,154,61,.32);box-shadow:inset 0 1px 0 rgba(255,247,234,.09),0 18px 40px rgba(0,0,0,.28);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
-.svc .item:hover,.mini:hover,.work figure:hover{transform:translateY(-4px);border-color:rgba(255,201,60,.65);box-shadow:inset 0 1px 0 rgba(255,247,234,.12),0 24px 48px rgba(0,0,0,.36),0 14px 36px rgba(253,128,46,.18)}
-.svc .num{background:linear-gradient(92deg,var(--yellow),var(--orange));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.work figcaption{background:linear-gradient(180deg,rgba(16,35,63,.35),rgba(6,14,26,.75))}
-.step{background:linear-gradient(152deg,var(--orange2) 0%,var(--orange) 52%,var(--orange3) 100%);box-shadow:0 20px 44px rgba(253,128,46,.3),inset 0 1px 0 rgba(255,255,255,.4)}
-.step:nth-child(2){background:linear-gradient(152deg,#FFB25E,var(--orange2) 55%,var(--orange))}
-.step:nth-child(3){background:linear-gradient(152deg,var(--orange),var(--orange3) 60%,#D95A10)}
-.step:nth-child(4){background:linear-gradient(152deg,var(--yellow),var(--orange2) 55%,var(--orange))}
-.line-svg{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
-.line-svg path{filter:drop-shadow(0 0 10px rgba(255,201,60,.55)) drop-shadow(0 6px 18px rgba(253,128,46,.35))}
-.dark .line-svg path{filter:drop-shadow(0 0 10px rgba(253,128,46,.6))}
-.panel input,.panel select,.panel textarea{background:linear-gradient(160deg,rgba(16,35,63,.85),rgba(6,14,26,.85))}
-.panel input:focus,.panel select:focus,.panel textarea:focus{outline:2px solid rgba(255,201,60,.65);border-color:rgba(255,201,60,.8)}
-.mini .tag2{background:linear-gradient(120deg,var(--yellow),var(--orange2))}
-.bar{background:linear-gradient(90deg,rgba(255,247,234,.08),rgba(255,247,234,.16))}
-.bar i{background:linear-gradient(90deg,var(--orange3),var(--orange) 55%,var(--yellow));box-shadow:0 0 16px rgba(253,128,46,.55)}
-.float .wa{background:linear-gradient(120deg,var(--orange3),var(--orange) 55%,var(--orange2));box-shadow:0 14px 34px rgba(253,128,46,.45)}
-.float .ms{background:linear-gradient(120deg,var(--yellow),#FFD873);box-shadow:0 14px 34px rgba(255,201,60,.3)}
-footer{background:radial-gradient(820px 460px at 50% -10%,rgba(253,128,46,.2),transparent 60%),linear-gradient(180deg,var(--navy) 0%,var(--navy2) 70%)}
-.big{background:linear-gradient(180deg,var(--cream) 22%,rgba(255,201,60,.75) 68%,rgba(253,128,46,.28) 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-.big::first-letter{color:transparent}
-.foot-links a{background:linear-gradient(92deg,var(--orange),var(--yellow));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
-@media(max-width:640px){section::before,section::after{height:90px}.kick::before{width:30px}}
-@media(prefers-reduced-motion:reduce){.btn,.svc .item,.mini,.work figure{transition:none}}
-</style>
-</head>
-<body>
+<header class="hero"><div class="wrap">
+<span class="badge">● <span data-en>Now taking new business projects</span><span data-bn>নতুন ব্যবসায়িক প্রজেক্ট নিচ্ছি</span></span>
+<h1><span data-en>We help businesses look professional and <em>get noticed.</em></span><span data-bn>আপনার ব্যবসাকে প্রফেশনাল দেখাতে আর <em>নজরে আনতে</em> সাহায্য করি।</span></h1>
+<p><span data-en>Social media, ads, video, branding, website, app and automation for businesses in Bangladesh — one consistent system your customers remember. Building What's Next.</span><span data-bn>সোশ্যাল মিডিয়া, অ্যাড, ভিডিও, ব্র্যান্ডিং, ওয়েবসাইট, অ্যাপ আর অটোমেশন — বাংলাদেশের ব্যবসার জন্য একটাই সিস্টেম, যা কাস্টমার মনে রাখবে। Building What's Next.</span></p>
+<a class="btn" href="https://wa.me/8801312939169" target="_blank" rel="noopener"><span data-en>Message on WhatsApp</span><span data-bn>WhatsApp-এ মেসেজ করুন</span></a><a class="btn ghost" href="#work"><span data-en>See sample work</span><span data-bn>স্যাম্পল কাজ দেখুন</span></a>
+<div class="tags"><span>Branding</span><span>Social Media</span><span>Video</span><span>Ads</span><span>Website</span><span>App</span><span>Automation</span><span>AI Video</span></div>
+</div></header>
 
-<nav>
-  <span class="logo">Zyltra Forge</span>
-  <a href="#services" class="hide"><span data-en>Services</span><span data-bn>সার্ভিস</span></a>
-  <a href="#work" class="hide"><span data-en>Work</span><span data-bn>কাজ</span></a>
-  <a href="#academy" class="hide"><span data-en>Academy</span><span data-bn>একাডেমি</span></a>
-  <a href="#portal" class="hide"><span data-en>Portal</span><span data-bn>পোর্টাল</span></a>
-  <a href="#how" class="hide"><span data-en>How</span><span data-bn>পদ্ধতি</span></a>
-  <button id="langBtn" onclick="toggleLang()">বাংলা</button>
-  <a class="cta" href="https://wa.me/8801312939169" target="_blank" rel="noopener"><span data-en>Start →</span><span data-bn>শুরু করুন →</span></a>
-</nav>
+<section class="light" id="services"><div class="wrap">
+<p class="kicker rv"><span data-en>What we do</span><span data-bn>আমরা যা করি</span></p>
+<h2 class="rv"><span data-en>Everything your brand needs, <em>in one place</em></span><span data-bn>আপনার ব্র্যান্ডের সব দরকার, <em>এক জায়গায়</em></span></h2>
+<p class="lead rv"><span data-en>One team for your whole brand — so your page, videos, ads and website all speak the same language.</span><span data-bn>পুরো ব্র্যান্ডের জন্য একটাই টিম — আপনার পেজ, ভিডিও, অ্যাড আর ওয়েবসাইট সব একই ভাষায় কথা বলবে।</span></p>
+<div class="grid">
+<div class="card rv"><div class="num">01</div><h3>Social Media Management</h3><p><span data-en>A page that stays active and looks like a brand, every week.</span><span data-bn>প্রতি সপ্তাহে সক্রিয়, ব্র্যান্ডের মতো দেখতে পেজ।</span></p><ul><li>Content planning</li><li>Post design</li><li>Caption writing</li><li>Monthly packs</li></ul></div>
+<div class="card rv"><div class="num">02</div><h3>Meta / Facebook Ads</h3><p><span data-en>Ads built for orders and leads, not just reach.</span><span data-bn>শুধু রিচ নয়, অর্ডার আর লিডের জন্য অ্যাড।</span></p><ul><li>Audience targeting</li><li>Ad creative</li><li>Lead campaigns</li><li>Clear reporting</li></ul></div>
+<div class="card rv"><div class="num">03</div><h3>Video Editing</h3><p><span data-en>Scroll-stopping short videos with motion, sound and story.</span><span data-bn>মোশন, সাউন্ড আর গল্পসহ স্ক্রল-থামানো শর্ট ভিডিও।</span></p><ul><li>Reels &amp; Shorts</li><li>Motion graphics</li><li>Captions &amp; hooks</li><li>Thumbnails</li></ul></div>
+<div class="card rv"><div class="num">04</div><h3>Content Creation</h3><p><span data-en>Content with a system — ideas, scripts and a calendar.</span><span data-bn>সিস্টেমসহ কনটেন্ট — আইডিয়া, স্ক্রিপ্ট আর ক্যালেন্ডার।</span></p><ul><li>Content ideas</li><li>Script writing</li><li>Monthly calendar</li><li>Trend research</li></ul></div>
+<div class="card rv"><div class="num">05</div><h3>Graphic Design</h3><p><span data-en>Posters and social design that get clicked.</span><span data-bn>ক্লিক পাওয়া পোস্টার আর সোশ্যাল ডিজাইন।</span></p><ul><li>Posters &amp; print</li><li>Social posts</li><li>Ad creatives</li><li>Cover design</li></ul></div>
+<div class="card rv"><div class="num">06</div><h3>Branding</h3><p><span data-en>A complete look customers recognise instantly.</span><span data-bn>এক নজরে চেনা যায় এমন সম্পূর্ণ লুক।</span></p><ul><li>Logo &amp; identity</li><li>Colour palette</li><li>All social accounts, one look</li><li>Brand guidelines</li></ul></div>
+<div class="card rv"><div class="num">07</div><h3>Website Development</h3><p><span data-en>A fast, mobile-first website that sells trust.</span><span data-bn>দ্রুত, মোবাইল-ফার্স্ট ওয়েবসাইট যা আস্থা বিক্রি করে।</span></p><ul><li>Business websites</li><li>Landing pages</li><li>WhatsApp ordering</li><li>Bangla / English</li></ul></div>
+<div class="card rv"><div class="num">08</div><h3>Flutter App Development</h3><p><span data-en>Your app, your brand — Android and iOS from one build.</span><span data-bn>আপনার অ্যাপ, আপনার ব্র্যান্ড — এক বিল্ডে Android ও iOS।</span></p><ul><li>Android &amp; iOS</li><li>Business apps</li><li>Brand-matched UI</li><li>Launch support</li></ul></div>
+<div class="card rv"><div class="num">09</div><h3>Automation Page Management</h3><p><span data-en>Instant replies and follow-ups, even while you sleep.</span><span data-bn>আপনি ঘুমালেও ইনস্ট্যান্ট রিপ্লাই আর ফলো-আপ।</span></p><ul><li>Instant replies</li><li>FAQ automation</li><li>Lead follow-up</li><li>Away messages</li></ul></div>
+<div class="card rv"><div class="num">10</div><h3>Claude AI Video</h3><p><span data-en>Professional AI video built for your page and ads.</span><span data-bn>আপনার পেজ আর অ্যাডের জন্য প্রফেশনাল AI ভিডিও।</span></p><ul><li>AI video production</li><li>Ad &amp; page formats</li><li>Human-feel editing</li><li>Fast delivery</li></ul></div>
+</div></div></section>
 
-<!-- HERO -->
-<section class="cream" style="padding-top:150px">
-  <svg class="line-svg" style="bottom:-30px;height:190px" viewBox="0 0 1200 190" preserveAspectRatio="none"><path class="draw" d="M-20,150 C220,40 420,190 640,90 C860,-10 1040,150 1230,60"/></svg>
-  <div class="wrap hero-grid">
-    <div>
-      <p class="kick">ZYLTRA FORGE · Bangladesh</p>
-      <h1><span data-en>Build a brand<br>people <em>remember.</em></span><span data-bn>এমন ব্র্যান্ড গড়ুন,<br>মানুষ <em>মনে রাখবে।</em></span></h1>
-      <p class="lead"><span data-en>Social media, ads, video, branding, website and app — one team, one look, built for growth. Building What's Next.</span><span data-bn>সোশ্যাল মিডিয়া, অ্যাড, ভিডিও, ব্র্যান্ডিং, ওয়েবসাইট আর অ্যাপ — এক টিম, এক লুক, গ্রোথের জন্য তৈরি। Building What's Next.</span></p>
-      <a class="btn btn-ink" href="https://wa.me/8801312939169" target="_blank" rel="noopener"><span data-en>Grow my business →</span><span data-bn>আমার ব্যবসা বাড়ান →</span></a>
-      <a class="btn btn-line" href="#work"><span data-en>See sample work</span><span data-bn>স্যাম্পল কাজ দেখুন</span></a>
-      <p class="note"><span data-en>Free first consultation on WhatsApp. No pressure, honest advice.</span><span data-bn>WhatsApp-এ প্রথম পরামর্শ ফ্রি। চাপ নয়, সৎ পরামর্শ।</span></p>
-    </div>
-    <div class="stack">
-      <div class="card c1"><video src="assets/sample-01.mp4" autoplay muted loop playsinline></video><span class="tag">Sample Demo</span></div>
-      <div class="card c2"><img src="assets/design-01.jpg" alt="Sample restaurant poster design"><span class="tag">Concept Design</span></div>
-      <div class="card c3"><video src="assets/sample-12.mp4" autoplay muted loop playsinline></video><span class="tag">Sample Demo</span></div>
-    </div>
-  </div>
-</section>
+<section class="dark" id="work"><div class="wrap">
+<p class="kicker rv"><span data-en>Sample work</span><span data-bn>স্যাম্পল কাজ</span></p>
+<h2 class="rv"><span data-en>Concept work that shows <em>the standard</em></span><span data-bn>কনসেপ্ট কাজেই বুঝুন <em>মানটা</em></span></h2>
+<p class="lead rv"><span data-en>Sample / concept demos made by ZYLTRA FORGE to show style and quality — not client case studies. Like a direction? Tell us, and we build one made for your brand, not a copy.</span><span data-bn>স্টাইল আর মান দেখাতে ZYLTRA FORGE-এর বানানো স্যাম্পল / কনসেপ্ট ডেমো — ক্লায়েন্ট কেস স্টাডি নয়। কোনো দিক পছন্দ হলে বলুন, আপনার ব্র্যান্ডের জন্য আলাদা করে বানাব, copy নয়।</span></p>
+<div class="filters">
+<button class="on" onclick="filt(this,'all')"><span data-en>All</span><span data-bn>সব</span></button>
+<button onclick="filt(this,'video')"><span data-en>Videos</span><span data-bn>ভিডিও</span></button>
+<button onclick="filt(this,'design')"><span data-en>Designs</span><span data-bn>ডিজাইন</span></button>
+</div>
+<div class="work" id="workGrid"></div>
+</div></section>
 
-<!-- SERVICES -->
-<section class="dark" id="services">
-  <div class="wrap">
-    <p class="kick rv"><span data-en>What we do</span><span data-bn>আমরা যা করি</span></p>
-    <h2 class="rv"><span data-en>Everything your brand needs, <em>under one roof.</em></span><span data-bn>আপনার ব্র্যান্ডের সব দরকার, <em>এক ছাদের নিচে।</em></span></h2>
-    <div class="svc">
-      <div class="item rv"><div class="num">01</div><h3>Social Media Management</h3><p><span data-en>Page setup, content calendar, posting and inbox care.</span><span data-bn>পেজ সেটআপ, কনটেন্ট ক্যালেন্ডার, পোস্টিং আর ইনবক্স যত্ন।</span></p></div>
-      <div class="item rv"><div class="num">02</div><h3>Meta / Facebook Ads</h3><p><span data-en>Targeted campaigns built for orders and leads, not just reach.</span><span data-bn>শুধু রিচ নয়, অর্ডার আর লিডের জন্য টার্গেটেড ক্যাম্পেইন।</span></p></div>
-      <div class="item rv"><div class="num">03</div><h3>Video Editing & Content</h3><p><span data-en>Reels and shorts with motion, captions and a hook in 3 seconds.</span><span data-bn>মোশন, ক্যাপশন আর ৩ সেকেন্ডের হুকসহ রিলস ও শর্টস।</span></p></div>
-      <div class="item rv"><div class="num">04</div><h3>Branding & Graphic Design</h3><p><span data-en>Logo, poster and social design — one look everywhere.</span><span data-bn>লোগো, পোস্টার আর সোশ্যাল ডিজাইন — সবখানে এক লুক।</span></p></div>
-      <div class="item rv"><div class="num">05</div><h3>Website Development</h3><p><span data-en>Fast, mobile-first websites that sell trust.</span><span data-bn>দ্রুত, মোবাইল-ফার্স্ট ওয়েবসাইট যা আস্থা বিক্রি করে।</span></p></div>
-      <div class="item rv"><div class="num">06</div><h3>Flutter App Development</h3><p><span data-en>Your app, your brand — Android and iOS from one build.</span><span data-bn>আপনার অ্যাপ, আপনার ব্র্যান্ড — এক বিল্ডে Android ও iOS।</span></p></div>
-      <div class="item rv"><div class="num">07</div><h3>Automation Page Management</h3><p><span data-en>Instant replies and follow-ups, even while you sleep.</span><span data-bn>আপনি ঘুমালেও ইনস্ট্যান্ট রিপ্লাই আর ফলো-আপ।</span></p></div>
-      <div class="item rv"><div class="num">08</div><h3>Claude AI Video</h3><p><span data-en>Professional AI video built for your page and ads.</span><span data-bn>আপনার পেজ আর অ্যাডের জন্য প্রফেশনাল AI ভিডিও।</span></p></div>
-    </div>
-  </div>
-</section>
+<section class="light" id="process"><div class="wrap">
+<p class="kicker rv"><span data-en>How it works</span><span data-bn>কীভাবে কাজ হয়</span></p>
+<h2 class="rv"><span data-en>Simple process, <em>no confusion</em></span><span data-bn>সহজ পদ্ধতি, <em>কোনো বিভ্রান্তি নয়</em></span></h2>
+<p class="lead rv"><span data-en>From first message to final delivery, you always know what happens next.</span><span data-bn>প্রথম মেসেজ থেকে শেষ ডেলিভারি পর্যন্ত, এরপর কী হবে সবসময় জানবেন।</span></p>
+<div class="steps">
+<div class="step rv"><i>STEP 1</i><h3><span data-en>Tell us about your business</span><span data-bn>আপনার ব্যবসার কথা বলুন</span></h3><p><span data-en>Message on WhatsApp — what you sell, who your customers are, what you need.</span><span data-bn>WhatsApp-এ মেসেজ করুন — কী বিক্রি করেন, কাস্টমার কারা, কী দরকার।</span></p></div>
+<div class="step rv"><i>STEP 2</i><h3><span data-en>Get a clear scope</span><span data-bn>পরিষ্কার scope পান</span></h3><p><span data-en>Exactly what's included and the timeline, before any work starts. No invented prices.</span><span data-bn>কাজ শুরুর আগেই ঠিক কী থাকবে আর সময় কত লাগবে। বানানো দাম নয়।</span></p></div>
+<div class="step rv"><i>STEP 3</i><h3><span data-en>Review &amp; refine</span><span data-bn>দেখুন ও ঠিক করুন</span></h3><p><span data-en>You see the work, share feedback, we refine until it feels right.</span><span data-bn>কাজ দেখবেন, মতামত দেবেন, ঠিক না হওয়া পর্যন্ত আমরা শোধরাব।</span></p></div>
+<div class="step rv"><i>STEP 4</i><h3><span data-en>Publish &amp; grow</span><span data-bn>প্রকাশ ও গ্রোথ</span></h3><p><span data-en>Final files and posting handled — ready to bring customers. Simple monthly report.</span><span data-bn>ফাইনাল ফাইল আর পোস্টিং সামলানো হবে — কাস্টমার আনার জন্য তৈরি। সহজ মাসিক রিপোর্ট।</span></p></div>
+</div></div></section>
 
-<!-- WORK -->
-<section class="dark" id="work">
-  <svg class="line-svg" style="top:10px;height:170px" viewBox="0 0 1200 170" preserveAspectRatio="none"><path class="draw" d="M-20,120 C260,10 480,170 720,70 C940,-20 1080,130 1230,40"/></svg>
-  <div class="wrap">
-    <p class="kick rv"><span data-en>Sample work</span><span data-bn>স্যাম্পল কাজ</span></p>
-    <h2 class="rv"><span data-en>See the standard <em>before</em> you spend.</span><span data-bn>খরচের <em>আগেই</em> মানটা দেখুন।</span></h2>
-    <p class="lead rv"><span data-en>Concept demos made by our team to show style and quality. Your brand, your content — built the same way.</span><span data-bn>স্টাইল আর মান দেখাতে আমাদের টিমের বানানো কনসেপ্ট ডেমো। আপনার ব্র্যান্ড, আপনার কনটেন্ট — একইভাবে তৈরি হবে।</span></p>
-    <div class="filter">
-      <button class="on" onclick="filt(this,'all')"><span data-en>All</span><span data-bn>সব</span></button>
-      <button onclick="filt(this,'video')"><span data-en>Videos</span><span data-bn>ভিডিও</span></button>
-      <button onclick="filt(this,'design')"><span data-en>Designs</span><span data-bn>ডিজাইন</span></button>
-    </div>
-    <div class="work" id="workGrid"></div>
-  </div>
-</section>
+<section class="light" style="padding-top:0"><div class="wrap"><div class="audit rv">
+<p class="kicker"><span data-en>Free offer</span><span data-bn>ফ্রি অফার</span></p>
+<h2><span data-en>Not sure where your page stands? <em>We'll tell you — free.</em></span><span data-bn>আপনার পেজ কোথায় দাঁড়িয়ে জানেন না? <em>ফ্রিতে বলে দেব।</em></span></h2>
+<p><span data-en>Send your Facebook page link. We review it like a customer would: what's working, what's hurting you, and the top fixes to make first. No pressure, no obligation.</span><span data-bn>আপনার Facebook পেজের link পাঠান। কাস্টমারের চোখে দেখে বলব: কী ভালো হচ্ছে, কী ক্ষতি করছে, আর আগে কোন ঠিকগুলো করতে হবে। চাপ নয়, বাধ্যবাধকতা নয়।</span></p>
+<a class="btn navy" href="https://wa.me/8801312939169?text=AUDIT" target="_blank" rel="noopener"><span data-en>Claim my free audit</span><span data-bn>ফ্রি audit নিন</span></a>
+</div></div></section>
 
-<!-- HOW -->
-<section class="cream" id="how">
-  <div class="wrap">
-    <p class="kick rv"><span data-en>How it works</span><span data-bn>কীভাবে কাজ হয়</span></p>
-    <h2 class="rv"><span data-en>Simple steps. <em>No confusion.</em></span><span data-bn>সহজ ধাপ। <em>কোনো বিভ্রান্তি নয়।</em></span></h2>
-    <div class="steps">
-      <div class="step rv"><div class="n">1</div><h3><span data-en>Talk</span><span data-bn>কথা বলুন</span></h3><p><span data-en>Message us on WhatsApp. Tell us your business and goal.</span><span data-bn>WhatsApp-এ মেসেজ করুন। আপনার ব্যবসা আর লক্ষ্য বলুন।</span></p></div>
-      <div class="step rv"><div class="n">2</div><h3><span data-en>Plan</span><span data-bn>প্ল্যান</span></h3><p><span data-en>We send a clear plan — what, when, and what it costs.</span><span data-bn>আমরা পরিষ্কার প্ল্যান পাঠাব — কী, কখন, খরচ কত।</span></p></div>
-      <div class="step rv"><div class="n">3</div><h3><span data-en>Build</span><span data-bn>তৈরি</span></h3><p><span data-en>Content, design and campaigns go live on schedule.</span><span data-bn>কনটেন্ট, ডিজাইন আর ক্যাম্পেইন সময়মতো লাইভ হবে।</span></p></div>
-      <div class="step rv"><div class="n">4</div><h3><span data-en>Grow</span><span data-bn>গ্রোথ</span></h3><p><span data-en>Monthly report in simple Bangla. What worked, what's next.</span><span data-bn>সহজ বাংলায় মাসিক রিপোর্ট। কী কাজ করেছে, এরপর কী।</span></p></div>
-    </div>
-  </div>
-</section>
+<section class="dark" id="estimate"><div class="wrap">
+<p class="kicker rv"><span data-en>Service selector &amp; cost estimator</span><span data-bn>সার্ভিস সিলেক্টর ও খরচের ধারণা</span></p>
+<h2 class="rv"><span data-en>Pick what you need. <em>Get a clear brief.</em></span><span data-bn>যা দরকার বাছুন। <em>পরিষ্কার brief পান।</em></span></h2>
+<p class="lead rv"><span data-en>No invented prices — you get a scope brief first, then a quotation after we confirm details.</span><span data-bn>বানানো দাম নয় — আগে scope brief, তারপর বিস্তারিত জেনে quotation।</span></p>
+<div class="panel rv">
+<label><span data-en>Pick services</span><span data-bn>সার্ভিস বাছুন</span></label>
+<div class="pickrow" id="pickRow"></div>
+<label><span data-en>Duration</span><span data-bn>সময়কাল</span></label>
+<select id="duration"><option>One project</option><option>1 month</option><option>3 months</option><option>6 months</option></select>
+<label><span data-en>Your goal</span><span data-bn>আপনার লক্ষ্য</span></label>
+<input id="goal" placeholder="Orders / leads / brand">
+<p style="margin-top:22px"><button class="btn" onclick="buildBrief()"><span data-en>Build my scope brief</span><span data-bn>আমার scope brief বানান</span></button></p>
+<p class="brief" id="brief"></p>
+</div>
+<div class="panel rv">
+<h3><span data-en>Consultation &amp; inquiry</span><span data-bn>পরামর্শ ও জিজ্ঞাসা</span></h3>
+<label><span data-en>Name</span><span data-bn>নাম</span></label><input id="iname">
+<label><span data-en>Business</span><span data-bn>ব্যবসা</span></label><input id="ibiz">
+<label><span data-en>What do you need?</span><span data-bn>কী দরকার?</span></label><textarea id="ineed" rows="3"></textarea>
+<p style="margin-top:22px"><button class="btn" onclick="sendWA()"><span data-en>Send on WhatsApp</span><span data-bn>WhatsApp-এ পাঠান</span></button>
+<button class="btn ghost" onclick="sendMail()"><span data-en>Send by email</span><span data-bn>Email-এ পাঠান</span></button></p>
+</div>
+</div></section>
 
+<section class="light" id="packages"><div class="wrap">
+<p class="kicker rv"><span data-en>Packages</span><span data-bn>প্যাকেজ</span></p>
+<h2 class="rv"><span data-en>Start where <em>your business is</em></span><span data-bn>আপনার ব্যবসা যেখানে, <em>সেখান থেকেই শুরু</em></span></h2>
+<p class="lead rv"><span data-en>Simple ways to work together. Message for a quote based on your exact needs — priced per project, no hidden costs.</span><span data-bn>একসঙ্গে কাজের সহজ উপায়। আপনার ঠিক দরকার অনুযায়ী quote পেতে মেসেজ করুন — প্রজেক্ট অনুযায়ী দাম, লুকানো খরচ নয়।</span></p>
+<div class="pack">
+<div class="card rv"><h3>Brand Starter</h3><p><span data-en>For new businesses, or a logo that no longer matches your quality.</span><span data-bn>নতুন ব্যবসার জন্য, বা মানের সঙ্গে না মেলা লোগোর জন্য।</span></p><ul><li>Logo &amp; identity</li><li>Brand colours &amp; fonts</li><li>Page profile &amp; cover</li><li>Business card</li></ul><p class="price"><span data-en>Priced per project — message for a quote</span><span data-bn>প্রজেক্ট অনুযায়ী দাম — quote পেতে মেসেজ করুন</span></p></div>
+<div class="card hot rv"><h3>Monthly Growth</h3><p><span data-en>For businesses that post regularly and want every post to look like a brand.</span><span data-bn>যারা নিয়মিত পোস্ট করেন আর প্রতিটা পোস্ট ব্র্যান্ডের মতো চান।</span></p><ul><li>Monthly content pack</li><li>Video editing</li><li>Ad campaigns</li><li>Page automation</li></ul><p class="price"><span data-en>Monthly plan — message for details</span><span data-bn>মাসিক প্ল্যান — বিস্তারিত জানতে মেসেজ করুন</span></p></div>
+<div class="card rv"><h3>Website &amp; System</h3><p><span data-en>For businesses ready to sell online with a proper system.</span><span data-bn>ঠিকঠাক সিস্টেমে অনলাইনে বিক্রির জন্য তৈরি ব্যবসার জন্য।</span></p><ul><li>Business website</li><li>WhatsApp ordering</li><li>Client portal demo</li><li>Automation setup</li></ul><p class="price"><span data-en>Priced per project — message for a quote</span><span data-bn>প্রজেক্ট অনুযায়ী দাম — quote পেতে মেসেজ করুন</span></p></div>
+</div></div></section>
 
-<!-- ESTIMATOR + CONSULTATION -->
-<section class="dark" id="estimate">
-  <div class="wrap">
-    <p class="kick rv"><span data-en>Service selector</span><span data-bn>সার্ভিস সিলেক্টর</span></p>
-    <h2 class="rv"><span data-en>Pick what you need. <em>Get a clear brief.</em></span><span data-bn>যা দরকার বাছুন। <em>পরিষ্কার brief পান।</em></span></h2>
-    <div class="panel rv">
-      <label><span data-en>Pick services</span><span data-bn>সার্ভিস বাছুন</span></label>
-      <div class="pickrow" id="pickRow"></div>
-      <label><span data-en>Duration</span><span data-bn>সময়কাল</span></label>
-      <select id="duration"><option>One project</option><option>1 month</option><option>3 months</option><option>6 months</option></select>
-      <label><span data-en>Your goal</span><span data-bn>আপনার লক্ষ্য</span></label>
-      <input id="goal" placeholder="Orders / leads / brand">
-      <button class="btn btn-ink" onclick="buildBrief()"><span data-en>Build my scope brief</span><span data-bn>আমার scope brief বানান</span></button>
-      <p class="brief" id="brief"><span data-en>No invented prices — you get a scope brief first, then a quotation after we confirm details.</span><span data-bn>বানানো দাম নয় — আগে scope brief, তারপর বিস্তারিত জেনে quotation।</span></p>
-    </div>
-    <div class="panel rv">
-      <h3 style="font-size:24px"><span data-en>Consultation &amp; inquiry</span><span data-bn>পরামর্শ ও জিজ্ঞাসা</span></h3>
-      <label><span data-en>Name</span><span data-bn>নাম</span></label><input id="iname">
-      <label><span data-en>Business</span><span data-bn>ব্যবসা</span></label><input id="ibiz">
-      <label><span data-en>What do you need?</span><span data-bn>কী দরকার?</span></label><textarea id="ineed" rows="3"></textarea>
-      <button class="btn btn-ink" onclick="sendWA()"><span data-en>Send on WhatsApp</span><span data-bn>WhatsApp-এ পাঠান</span></button>
-      <button class="btn btn-line" onclick="sendMail()"><span data-en>Send by email</span><span data-bn>Email-এ পাঠান</span></button>
-    </div>
-  </div>
-</section>
+<section class="light" id="academy" style="padding-top:0"><div class="wrap">
+<p class="kicker rv">ZYLTRA FORGE Academy</p>
+<h2 class="rv"><span data-en>Learn. Practice. Build. <em>Work.</em></span><span data-bn>শিখুন। প্র্যাকটিস করুন। বানান। <em>কাজ করুন।</em></span></h2>
+<p class="lead rv"><span data-en>In preparation — not launched yet. Join the waitlist; no fees or dates announced.</span><span data-bn>প্রস্তুতিতে আছে — এখনো চালু হয়নি। Waitlist-এ যোগ দিন; ফি বা তারিখ ঘোষণা হয়নি।</span></p>
+<div class="grid">
+<div class="mini rv"><span class="tag2"><span data-en>In preparation</span><span data-bn>প্রস্তুতিতে</span></span><h3>Digital Marketing</h3><p><span data-en>Course preview coming soon.</span><span data-bn>Course preview শীঘ্রই।</span></p></div>
+<div class="mini rv"><span class="tag2"><span data-en>In preparation</span><span data-bn>প্রস্তুতিতে</span></span><h3>CapCut Video Editing</h3><p><span data-en>Course preview coming soon.</span><span data-bn>Course preview শীঘ্রই।</span></p></div>
+<div class="mini rv"><span class="tag2"><span data-en>In preparation</span><span data-bn>প্রস্তুতিতে</span></span><h3>Graphic Design</h3><p><span data-en>Course preview coming soon.</span><span data-bn>Course preview শীঘ্রই।</span></p></div>
+</div>
+<div class="panel rv" style="margin-top:24px">
+<h3><span data-en>Join the waitlist</span><span data-bn>Waitlist-এ যোগ দিন</span></h3>
+<label><span data-en>Name</span><span data-bn>নাম</span></label><input id="wname">
+<label>WhatsApp</label><input id="wphone" placeholder="01XXXXXXXXX">
+<p style="margin-top:22px"><button class="btn" onclick="waitlist()"><span data-en>Join waitlist</span><span data-bn>যোগ দিন</span></button></p>
+<p class="brief" id="wmsg"></p>
+<h3 style="margin-top:30px"><span data-en>Student dashboard (preview)</span><span data-bn>Student dashboard (preview)</span></h3>
+<p class="brief"><span data-en>Sample preview only — lessons, practice tasks and projects in one place, when the Academy launches.</span><span data-bn>শুধু sample preview — Academy চালু হলে lesson, practice task আর project এক জায়গায়।</span></p>
+<div class="bar"><i></i></div>
+</div>
+</div></section>
 
-<!-- ACADEMY -->
-<section class="cream" id="academy">
-  <div class="wrap">
-    <p class="kick rv">ZYLTRA FORGE Academy</p>
-    <h2 class="rv"><span data-en>Learn. Practice. Build. <em>Work.</em></span><span data-bn>শিখুন। প্র্যাকটিস করুন। বানান। <em>কাজ করুন।</em></span></h2>
-    <p class="lead rv"><span data-en>In preparation — not launched yet. Join the waitlist; no fees or dates announced.</span><span data-bn>প্রস্তুতিতে আছে — এখনো চালু হয়নি। Waitlist-এ যোগ দিন; ফি বা তারিখ ঘোষণা হয়নি।</span></p>
-    <div class="grid3">
-      <div class="mini rv"><span class="tag2"><span data-en>In preparation</span><span data-bn>প্রস্তুতিতে</span></span><h3>Digital Marketing</h3><p><span data-en>Course preview coming soon.</span><span data-bn>Course preview শীঘ্রই।</span></p></div>
-      <div class="mini rv"><span class="tag2"><span data-en>In preparation</span><span data-bn>প্রস্তুতিতে</span></span><h3>CapCut Video Editing</h3><p><span data-en>Course preview coming soon.</span><span data-bn>Course preview শীঘ্রই।</span></p></div>
-      <div class="mini rv"><span class="tag2"><span data-en>In preparation</span><span data-bn>প্রস্তুতিতে</span></span><h3>Graphic Design</h3><p><span data-en>Course preview coming soon.</span><span data-bn>Course preview শীঘ্রই।</span></p></div>
-    </div>
-    <div class="panel rv">
-      <h3 style="font-size:22px"><span data-en>Join the waitlist</span><span data-bn>Waitlist-এ যোগ দিন</span></h3>
-      <label><span data-en>Name</span><span data-bn>নাম</span></label><input id="wname">
-      <label>WhatsApp</label><input id="wphone" placeholder="01XXXXXXXXX">
-      <button class="btn btn-ink" onclick="waitlist()"><span data-en>Join waitlist</span><span data-bn>যোগ দিন</span></button>
-      <p class="brief" id="wmsg"></p>
-      <h3 style="font-size:22px;margin-top:28px"><span data-en>Student dashboard (preview)</span><span data-bn>Student dashboard (preview)</span></h3>
-      <p class="brief"><span data-en>Sample preview only — lessons, practice tasks and projects in one place, when the Academy launches.</span><span data-bn>শুধু sample preview — Academy চালু হলে lesson, practice task আর project এক জায়গায়।</span></p>
-      <div class="bar"><i></i></div>
-    </div>
-  </div>
-</section>
+<section class="dark" id="portal"><div class="wrap">
+<p class="kicker rv"><span data-en>Client portal</span><span data-bn>ক্লায়েন্ট পোর্টাল</span></p>
+<h2 class="rv"><span data-en>Your project, <em>always visible.</em></span><span data-bn>আপনার project, <em>সবসময় চোখের সামনে।</em></span></h2>
+<p class="lead rv"><span data-en>Demo portal — sample data only. Real client login needs a backend upgrade.</span><span data-bn>Demo portal — শুধু sample data। আসল client login-এর জন্য backend upgrade লাগবে।</span></p>
+<div class="grid">
+<div class="mini rv"><span class="tag2">Sample</span><h3><span data-en>Project tracking</span><span data-bn>Project tracking</span></h3><div class="bar"><i></i></div><p><span data-en>Next step: creative approval</span><span data-bn>পরের ধাপ: creative approval</span></p>
+<button class="btn" onclick="portalMsg('approved')"><span data-en>Approve creative</span><span data-bn>Approve করুন</span></button>
+<button class="btn ghost" onclick="portalMsg('revision')"><span data-en>Request revision</span><span data-bn>Revision চান</span></button>
+<p class="brief" id="portalMsg"></p></div>
+<div class="mini rv"><span class="tag2">Sample</span><h3><span data-en>Campaign report</span><span data-bn>Campaign report</span></h3><p><span data-en>Reach, clicks and leads in simple Bangla, every month.</span><span data-bn>প্রতি মাসে সহজ বাংলায় reach, click আর lead-এর হিসাব।</span></p><div class="bar"><i style="width:45%"></i></div></div>
+<div class="mini rv"><span class="tag2">Sample</span><h3><span data-en>Invoices &amp; payments</span><span data-bn>Invoice ও payment</span></h3><p><span data-en>Invoice, payment history and files in one place.</span><span data-bn>Invoice, payment history আর ফাইল এক জায়গায়।</span></p></div>
+</div>
+<div class="panel rv" style="margin-top:24px">
+<h3><span data-en>Support ticket (demo)</span><span data-bn>Support ticket (demo)</span></h3>
+<label><span data-en>Your message</span><span data-bn>আপনার মেসেজ</span></label><textarea id="ticketText" rows="2"></textarea>
+<p style="margin-top:20px"><button class="btn" onclick="ticket()"><span data-en>Send ticket</span><span data-bn>Ticket পাঠান</span></button></p>
+<p class="brief" id="ticketMsg"></p>
+<h3 style="margin-top:30px">Smart FAQ</h3>
+<label><span data-en>Search a question</span><span data-bn>প্রশ্ন খুঁজুন</span></label><input id="faqQ" oninput="faq()" placeholder="price / দাম / time…">
+<p class="brief" id="faqA"></p>
+</div>
+</div></section>
 
-<!-- PORTAL DEMO -->
-<section class="dark" id="portal">
-  <div class="wrap">
-    <p class="kick rv"><span data-en>Client portal</span><span data-bn>ক্লায়েন্ট পোর্টাল</span></p>
-    <h2 class="rv"><span data-en>Your project, <em>always visible.</em></span><span data-bn>আপনার project, <em>সবসময় চোখের সামনে।</em></span></h2>
-    <p class="lead rv"><span data-en>Demo portal — sample data only. Real client login needs a backend upgrade.</span><span data-bn>Demo portal — শুধু sample data। আসল client login-এর জন্য backend upgrade লাগবে।</span></p>
-    <div class="grid3">
-      <div class="mini rv"><span class="tag2">Sample</span><h3><span data-en>Project tracking</span><span data-bn>Project tracking</span></h3><div class="bar"><i></i></div><p><span data-en>Next step: creative approval</span><span data-bn>পরের ধাপ: creative approval</span></p>
-      <button class="btn btn-ink" style="padding:12px 22px;min-height:48px;margin-top:16px;border:none;cursor:pointer" onclick="portalMsg('approved')"><span data-en>Approve creative</span><span data-bn>Approve করুন</span></button>
-      <button class="btn btn-line" style="padding:12px 22px;min-height:48px;border-radius:999px;cursor:pointer;background:transparent" onclick="portalMsg('revision')"><span data-en>Request revision</span><span data-bn>Revision চান</span></button>
-      <p class="brief" id="portalMsg"></p></div>
-      <div class="mini rv"><span class="tag2">Sample</span><h3><span data-en>Campaign report</span><span data-bn>Campaign report</span></h3><p><span data-en>Reach, clicks and leads in simple Bangla, every month.</span><span data-bn>প্রতি মাসে সহজ বাংলায় reach, click আর lead-এর হিসাব।</span></p><div class="bar"><i style="width:45%"></i></div></div>
-      <div class="mini rv"><span class="tag2">Sample</span><h3><span data-en>Invoices &amp; payments</span><span data-bn>Invoice ও payment</span></h3><p><span data-en>Invoice, payment history and files in one place.</span><span data-bn>Invoice, payment history আর ফাইল এক জায়গায়।</span></p></div>
-    </div>
-    <div class="panel rv">
-      <h3 style="font-size:22px"><span data-en>Support ticket (demo)</span><span data-bn>Support ticket (demo)</span></h3>
-      <label><span data-en>Your message</span><span data-bn>আপনার মেসেজ</span></label><textarea id="ticketText" rows="2"></textarea>
-      <button class="btn btn-ink" onclick="ticket()"><span data-en>Send ticket</span><span data-bn>Ticket পাঠান</span></button>
-      <p class="brief" id="ticketMsg"></p>
-      <h3 style="font-size:22px;margin-top:28px">Smart FAQ</h3>
-      <label><span data-en>Search a question</span><span data-bn>প্রশ্ন খুঁজুন</span></label><input id="faqQ" oninput="faq()" placeholder="price / দাম / time…">
-      <p class="brief" id="faqA"></p>
-    </div>
-  </div>
-</section>
+<section class="light" id="faq"><div class="wrap">
+<p class="kicker rv"><span data-en>Questions</span><span data-bn>প্রশ্ন</span></p>
+<h2 class="rv"><span data-en>Before you <em>message us</em></span><span data-bn>মেসেজ করার <em>আগে</em></span></h2>
+<div style="height:24px"></div>
+<details class="rv"><summary><span data-en>How do I start a project?</span><span data-bn>প্রজেক্ট কীভাবে শুরু করব?</span></summary><p><span data-en>Message us on WhatsApp and tell us about your business. We reply with questions if needed, then a clear scope and timeline before work begins.</span><span data-bn>WhatsApp-এ মেসেজ করে আপনার ব্যবসার কথা বলুন। দরকার হলে প্রশ্ন করব, তারপর কাজ শুরুর আগে পরিষ্কার scope আর সময় জানাব।</span></p></details>
+<details class="rv"><summary><span data-en>I already have a logo. Can you still help?</span><span data-bn>আমার লোগো আছে। তবু সাহায্য করতে পারবেন?</span></summary><p><span data-en>Absolutely. Most businesses don't need a new logo — they need consistent posts, better videos and ads that match what they already have.</span><span data-bn>অবশ্যই। বেশিরভাগ ব্যবসার নতুন লোগো লাগে না — লাগে একই ধাঁচের পোস্ট, ভালো ভিডিও আর মানানসই অ্যাড।</span></p></details>
+<details class="rv"><summary><span data-en>How much does it cost?</span><span data-bn>খরচ কত?</span></summary><p><span data-en>It depends on the project. Message us with what you need and you get an honest quote upfront, with no obligation to proceed.</span><span data-bn>প্রজেক্টের উপর নির্ভর করে। কী দরকার জানালে আগেই সৎ quote পাবেন, এগোতেই হবে এমন বাধ্যবাধকতা নেই।</span></p></details>
+<details class="rv"><summary><span data-en>Do you work outside Bangladesh?</span><span data-bn>বাংলাদেশের বাইরে কাজ করেন?</span></summary><p><span data-en>Yes — Bangladesh first, and international clients are welcome. Everything is handled online.</span><span data-bn>হ্যাঁ — বাংলাদেশ আগে, আন্তর্জাতিক ক্লায়েন্টও স্বাগতম। সবকিছু অনলাইনে হয়।</span></p></details>
+<details class="rv"><summary><span data-en>When does the Academy launch?</span><span data-bn>Academy কবে চালু হবে?</span></summary><p><span data-en>It is in preparation, not launched yet. Join the waitlist above and we will inform you at launch. No fees or dates announced yet.</span><span data-bn>প্রস্তুতিতে আছে, এখনো চালু হয়নি। উপরের waitlist-এ যোগ দিন, চালু হলে জানাব। ফি বা তারিখ এখনো ঘোষণা হয়নি।</span></p></details>
+</div></section>
 
-<!-- CTA -->
-<section style="text-align:center;background:var(--orange);color:var(--navy)">
-  <svg class="line-svg" style="bottom:0;height:160px" viewBox="0 0 1200 160" preserveAspectRatio="none"><path class="draw" d="M-20,60 C300,170 520,-10 780,90 C1000,170 1120,30 1230,90"/></svg>
-  <div class="wrap">
-    <h2 class="rv"><span data-en>Put your name<br>to <em>something great.</em></span><span data-bn>আপনার নামটা<br><em>বড় কিছুর</em> সঙ্গে জুড়ুন।</span></h2>
-    <p class="lead rv" style="margin-left:auto;margin-right:auto"><span data-en>One message is enough to start. We reply fast.</span><span data-bn>শুরু করতে একটা মেসেজই যথেষ্ট। আমরা দ্রুত রিপ্লাই দিই।</span></p>
-    <a class="btn btn-gold rv" href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp · 01312-939169</a>
-    <p class="note rv">hello.zyltraforge@gmail.com</p>
-  </div>
-</section>
+<section class="cta-sec"><div class="wrap">
+<h2 class="rv"><span data-en>Your customers judge your business by how it looks.<br><em>Let's make it look great.</em></span><span data-bn>কাস্টমার আপনার ব্যবসাকে দেখেই বিচার করে।<br><em>চলুন, দারুণ করে তুলি।</em></span></h2>
+<p class="lead rv"><span data-en>Message today for a free page audit, or tell us about your project. One message is enough to start.</span><span data-bn>আজই ফ্রি page audit-এর জন্য মেসেজ করুন, বা আপনার প্রজেক্টের কথা বলুন। শুরু করতে একটা মেসেজই যথেষ্ট।</span></p>
+<a class="btn navy rv" href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp · 01312-939169</a>
+<p style="margin-top:18px;color:#FFF3E2">hello.zyltraforge@gmail.com</p>
+</div></section>
+
+<footer><div class="wrap">
+<div class="big">ZYLTRA FORGE</div>
+<div class="foot-links">
+<a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#academy">Academy</a><a href="#portal">Portal</a><a href="#faq">FAQ</a>
+<a href="https://facebook.com/zyltaforge" target="_blank" rel="noopener">Facebook</a>
+<a href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp</a>
+</div>
+<p class="copy">© ZYLTRA FORGE · Building What's Next. · <span data-en>Sample work shown is concept demo.</span><span data-bn>দেখানো স্যাম্পল কাজ কনসেপ্ট ডেমো।</span></p>
+</div></footer>
 
 <div class="float"><a class="wa" href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp</a><a class="ms" href="https://m.me/zyltaforge" target="_blank" rel="noopener">Messenger</a></div>
-<footer>
-  <div class="big">Zyltra Forge</div>
-  <div class="foot-links">
-    <a href="#services">Services</a><a href="#work">Work</a><a href="#how">How</a><a href="#academy">Academy</a><a href="#portal">Portal</a>
-    <a href="https://facebook.com/zyltaforge" target="_blank" rel="noopener">Facebook</a>
-    <a href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp</a>
-  </div>
-  <p class="copy">© ZYLTRA FORGE · Building What's Next. · Sample work shown is concept demo.</p>
-</footer>
 
 <script>
 const vids=[["sample-01","Video Editing"],["sample-02","Facebook Ads"],["sample-03","Social Media"],["sample-04","Branding"],["sample-05","Website"],["sample-06","Flutter App"],["sample-07","Automation"],["sample-08","Claude AI Video"],["sample-09","Graphic Design"],["sample-10","Content"],["sample-11","Interior Promo"],["sample-12","Restaurant Promo"]];
 const des=[["design-01","Restaurant Poster"],["design-02","Fashion Poster"],["design-03","Logo / Branding"],["design-04","Real Estate"],["design-05","Social Post"],["design-06","Logo / Branding"],["design-07","Education Poster"],["design-08","Social Post"],["design-09","Interior Poster"],["design-10","Logo / Branding"],["design-11","Social Post"],["design-12","Travel Poster"]];
 const grid=document.getElementById('workGrid');
-vids.forEach(v=>{grid.innerHTML+=`<figure data-k="video"><video src="assets/${v[0]}.mp4" muted loop playsinline preload="metadata" onmouseover="this.play()" onmouseout="this.pause()" onclick="this.paused?this.play():this.pause()"></video><figcaption>${v[1]}<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>`});
-des.forEach(d=>{grid.innerHTML+=`<figure data-k="design"><img src="assets/${d[0]}.jpg" alt="${d[1]} concept design" loading="lazy"><figcaption>${d[1]}<span>Concept Design · Demo Brand</span></figcaption></figure>`});
-function filt(btn,k){document.querySelectorAll('.filter button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
+vids.forEach(v=>{grid.innerHTML+='<figure data-k="video"><video src="assets/'+v[0]+'.mp4" muted loop playsinline preload="metadata" onmouseover="this.play()" onmouseout="this.pause()" onclick="this.paused?this.play():this.pause()"></video><figcaption>'+v[1]+'<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>'});
+des.forEach(d=>{grid.innerHTML+='<figure data-k="design"><img src="assets/'+d[0]+'.jpg" alt="'+d[1]+' concept design" loading="lazy"><figcaption>'+d[1]+'<span>Concept Design · Demo Brand</span></figcaption></figure>'});
+function filt(btn,k){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 document.querySelectorAll('#workGrid figure').forEach(f=>f.style.display=(k==='all'||f.dataset.k===k)?'':'none')}
 /* language */
-function setLang(l){document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='bn'?'English':'বাংলা';localStorage.setItem('zf-lang',l)}
+function setLang(l){document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='bn'?'English':'বাংলা';try{localStorage.setItem('zf-lang',l)}catch(e){}}
 function toggleLang(){setLang(document.documentElement.lang==='bn'?'en':'bn')}
-setLang(localStorage.getItem('zf-lang')||'en');
-/* reveal + drawn line on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.12});
+setLang((function(){try{return localStorage.getItem('zf-lang')}catch(e){return null}})()||'en');
+/* reveal on scroll */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-document.querySelectorAll('.draw').forEach(p=>{const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;
-new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){p.style.transition='stroke-dashoffset 2.2s ease';p.style.strokeDashoffset=0;o.disconnect()}}),{threshold:.25}).observe(p)});
-
 /* estimator / inquiry / academy / portal */
 const svcNames=["Social Media","Meta Ads","Video Editing","Content Creation","Graphic Design","Branding","Website","Flutter App","Automation","Claude AI Video"];
 const picked=new Set();
 const pickRow=document.getElementById('pickRow');
-svcNames.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{picked.has(n)?picked.delete(n):picked.add(n);b.classList.toggle('on')};pickRow.appendChild(b)});
+svcNames.forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{picked.has(n)?picked.delete(n):picked.add(n);b.classList.toggle('on')};pickRow.appendChild(b)});
 const bn=()=>document.documentElement.lang==='bn';
 function buildBrief(){const list=[...picked].join(', ')||(bn()?'কিছু বাছা হয়নি':'none picked yet');
 document.getElementById('brief').textContent=(bn()?'Scope brief\nসার্ভিস: ':'Scope brief\nServices: ')+list+'\n'+(bn()?'সময়কাল: ':'Duration: ')+document.getElementById('duration').value+'\n'+(bn()?'লক্ষ্য: ':'Goal: ')+(document.getElementById('goal').value||'-')+'\n'+(bn()?'বানানো দাম নয় — বিস্তারিত জেনে quotation দেওয়া হবে। WhatsApp-এ পাঠাতে নিচের ফর্ম ব্যবহার করুন।':'No invented price — quotation after we confirm details. Use the form below to send on WhatsApp.')}
 function inquiryText(){return 'ZYLTRA FORGE inquiry\nName: '+document.getElementById('iname').value+'\nBusiness: '+document.getElementById('ibiz').value+'\nNeed: '+document.getElementById('ineed').value+'\nServices: '+[...picked].join(', ')+'\nDuration: '+document.getElementById('duration').value+'\nGoal: '+document.getElementById('goal').value}
 function sendWA(){window.open('https://wa.me/8801312939169?text='+encodeURIComponent(inquiryText()),'_blank')}
 function sendMail(){location.href='mailto:hello.zyltraforge@gmail.com?subject='+encodeURIComponent('ZYLTRA FORGE inquiry')+'&body='+encodeURIComponent(inquiryText())}
-function waitlist(){localStorage.setItem('zf-waitlist',JSON.stringify({n:document.getElementById('wname').value,p:document.getElementById('wphone').value}));
+function waitlist(){try{localStorage.setItem('zf-waitlist',JSON.stringify({n:document.getElementById('wname').value,p:document.getElementById('wphone').value}))}catch(e){}
 document.getElementById('wmsg').textContent=bn()?'Waitlist-এ যোগ হয়েছে (এই device-এ save হয়েছে)। Academy চালু হলে জানানো হবে।':'Added to the waitlist (saved on this device). We will inform you at launch.'}
 function portalMsg(k){document.getElementById('portalMsg').textContent=k==='approved'?(bn()?'Sample: creative approve হয়েছে।':'Sample: creative approved.'):(bn()?'Sample: revision request পাঠানো হয়েছে।':'Sample: revision requested.')}
 function ticket(){document.getElementById('ticketMsg').textContent=bn()?'Demo ticket তৈরি হয়েছে। আসল সাপোর্টের জন্য WhatsApp করুন।':'Demo ticket created. For real support, message us on WhatsApp.'}
 function faq(){const q=document.getElementById('faqQ').value.toLowerCase();
 document.getElementById('faqA').textContent=(q.includes('price')||q.includes('দাম')||q.includes('cost'))?(bn()?'দাম scope জেনে quotation দেওয়া হয় — বানানো দাম নয়।':'Pricing is quoted after scope — no invented prices.'):(q.includes('academy')||q.includes('course'))?(bn()?'Academy প্রস্তুতিতে আছে, এখনো চালু হয়নি। Waitlist-এ যোগ দিন।':'Academy is in preparation, not launched yet. Join the waitlist.'):(bn()?'WhatsApp-এ জিজ্ঞেস করুন, দ্রুত উত্তর পাবেন।':'Ask on WhatsApp for a quick answer.')}
 </script>
-</body>
-</html>
+</body></html>
