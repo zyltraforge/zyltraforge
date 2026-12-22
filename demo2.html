@@ -1,0 +1,138 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZYLTRA FORGE — Building What's Next (Demo 2)</title>
+<meta name="description" content="Premium digital agency for Bangladesh — content, ads, video, branding, website and automation in one system.">
+<style>
+:root{--navy:#0a1628;--navy2:#10233f;--cream:#f7f1e3;--orange:#fd802e;--yellow:#ffc93c;--ink:#16233a;--mut:#5a6a82}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--cream);color:var(--ink);font-size:17px;line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;z-index:9;background:rgba(10,22,40,.92);backdrop-filter:blur(10px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:16px;padding-top:14px;padding-bottom:14px;overflow-x:auto;white-space:nowrap}
+.logo{font-weight:800;letter-spacing:.06em}.logo b{color:var(--orange)}
+nav a{color:#dbe6f5;text-decoration:none;font-size:15px}
+nav .cta{margin-left:auto;background:var(--orange);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700}
+.hero{background:radial-gradient(600px 400px at 85% 10%,rgba(253,128,46,.45),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:72px 0 84px}
+.badge{display:inline-block;border:1px solid rgba(255,201,60,.6);color:var(--yellow);padding:6px 14px;border-radius:999px;font-size:14px;margin-bottom:22px}
+h1{font-size:clamp(38px,7vw,64px);line-height:1.08;letter-spacing:-.02em;max-width:14ch}
+h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:#c9d7ea;max-width:56ch;margin:20px 0 30px;font-size:19px}
+.btn{display:inline-block;background:var(--orange);color:#fff;text-decoration:none;font-weight:700;padding:16px 30px;border-radius:999px;box-shadow:0 10px 30px rgba(253,128,46,.4)}
+.btn.ghost{background:transparent;border:1px solid #4a628a;box-shadow:none;margin-left:10px}
+.tags{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap}.tags span{border:1px solid #33507c;color:#c9d7ea;padding:7px 14px;border-radius:999px;font-size:14px}
+section{padding:76px 0}.kicker{color:var(--orange);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+h2{font-size:clamp(30px,5vw,44px);line-height:1.15;letter-spacing:-.01em;margin-bottom:14px}
+.lead{color:var(--mut);max-width:62ch;margin-bottom:40px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{background:#fff;border:1px solid #e7ddc8;border-radius:20px;padding:28px;box-shadow:0 6px 24px rgba(16,35,63,.06)}
+.card h3{font-size:21px;margin-bottom:10px}.card p{color:var(--mut);margin-bottom:16px}
+.card ul{list-style:none}.card li{padding:5px 0 5px 24px;position:relative;color:#33465f}
+.card li:before{content:"✓";position:absolute;left:0;color:var(--orange);font-weight:800}
+.dark{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}
+.dark .lead{color:#c9d7ea}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{border:1px solid #33507c;background:transparent;color:#dbe6f5;padding:10px 20px;border-radius:999px;font-size:15px;cursor:pointer}
+.filters button.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.work figure{background:#12294a;border-radius:16px;overflow:hidden}
+.work video,.work img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.work figcaption{padding:12px 14px;font-size:14px;color:#dbe6f5}
+.work figcaption b{color:var(--yellow);display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+.step{background:#fff;border-radius:20px;padding:28px;border:1px solid #e7ddc8}
+.step i{font-style:normal;font-weight:800;color:var(--orange);font-size:15px;letter-spacing:.1em}
+.step h3{margin:10px 0 8px;font-size:20px}.step p{color:var(--mut)}
+.audit{background:linear-gradient(135deg,var(--orange),#f16623);color:#fff;border-radius:28px;padding:48px 36px}
+.audit h2{color:#fff}.audit p{color:#ffe9d6;max-width:58ch;margin-bottom:24px}
+.audit .btn{background:var(--navy);box-shadow:none}
+.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.pack .card.hot{border:2px solid var(--orange)}
+.price{color:var(--mut);font-size:14px;margin-top:16px}
+details{background:#fff;border:1px solid #e7ddc8;border-radius:16px;padding:20px 24px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;font-size:18px}details p{color:var(--mut);margin-top:10px}
+footer{background:var(--navy);color:#c9d7ea;padding:64px 0 40px;text-align:center}
+footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;color:#fff;letter-spacing:.04em}
+footer .big b{color:var(--orange)}
+.wa{position:fixed;right:18px;bottom:18px;background:#25d366;color:#fff;text-decoration:none;font-weight:700;padding:15px 24px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.3);z-index:9}
+@media(max-width:640px){section{padding:56px 0}.btn.ghost{margin:12px 0 0}.hero{padding:52px 0 64px}}
+</style></head><body>
+<nav><div class="wrap"><span class="logo">ZYLTRA <b>FORGE</b></span><a href="#services">Services</a><a href="#work">Work</a><a href="#process">Process</a><a href="#packages">Packages</a><a href="#faq">FAQ</a><a class="cta" href="https://wa.me/8801312939169">Start a project</a></div></nav>
+
+<header class="hero"><div class="wrap">
+<span class="badge">● Now taking new business projects</span>
+<h1>We help businesses look professional and <em>get noticed.</em></h1>
+<p>Content, ads, video, branding, website and automation for businesses in Bangladesh — one consistent system your customers remember. Building What's Next.</p>
+<a class="btn" href="https://wa.me/8801312939169">Message on WhatsApp</a><a class="btn ghost" href="#work">See sample work</a>
+<div class="tags"><span>Branding</span><span>Social Media</span><span>Video</span><span>Ads</span><span>Website</span><span>Automation</span></div>
+</div></header>
+
+<section id="services"><div class="wrap">
+<p class="kicker">What we do</p><h2>Everything your brand needs, in one place</h2>
+<p class="lead">One team for your whole brand — so your page, your videos, your ads and your website all speak the same language.</p>
+<div class="grid">
+<div class="card"><h3>Social Media Management</h3><p>A page that stays active and looks like a brand, every week.</p><ul><li>Content planning</li><li>Post design</li><li>Caption writing</li><li>Monthly packs</li></ul></div>
+<div class="card"><h3>Meta / Facebook Ads</h3><p>Ads built for orders and leads, not just reach.</p><ul><li>Audience targeting</li><li>Ad creative</li><li>Lead campaigns</li><li>Clear reporting</li></ul></div>
+<div class="card"><h3>Video Editing & Content</h3><p>Scroll-stopping short videos with motion, sound and story.</p><ul><li>Reels & Shorts</li><li>Motion graphics</li><li>AI-assisted video</li><li>Thumbnails</li></ul></div>
+<div class="card"><h3>Branding & Graphic Design</h3><p>A complete look customers recognise instantly.</p><ul><li>Logo & identity</li><li>Colour palette</li><li>Posters & print</li><li>Brand guidelines</li></ul></div>
+<div class="card"><h3>Website Development</h3><p>A fast, mobile-first website that sells trust.</p><ul><li>Business websites</li><li>Landing pages</li><li>WhatsApp ordering</li><li>Bangla / English</li></ul></div>
+<div class="card"><h3>Automation & Apps</h3><p>Systems that reply, follow up and save your time.</p><ul><li>Page automation</li><li>Instant replies</li><li>Flutter apps</li><li>Client portal</li></ul></div>
+</div></div></section>
+
+<section class="dark" id="work"><div class="wrap">
+<p class="kicker">Sample work</p><h2>Concept work that shows the standard</h2>
+<p class="lead">These are sample / concept demos made by ZYLTRA FORGE to show style and quality — not client case studies. Like a direction? Tell us, and we build one made for your brand, not a copy.</p>
+<div class="filters"><button class="on" data-f="all">All</button><button data-f="video">Videos</button><button data-f="design">Designs</button></div>
+<div class="work" id="workGrid"></div>
+</div></section>
+
+<section id="process"><div class="wrap">
+<p class="kicker">How it works</p><h2>Simple process, no confusion</h2>
+<p class="lead">From first message to final delivery, you always know what happens next.</p>
+<div class="steps">
+<div class="step"><i>STEP 1</i><h3>Tell us about your business</h3><p>Message on WhatsApp — what you sell, who your customers are, what you need.</p></div>
+<div class="step"><i>STEP 2</i><h3>Get a clear scope</h3><p>Exactly what's included and the timeline, before any work starts. No invented prices.</p></div>
+<div class="step"><i>STEP 3</i><h3>Review & refine</h3><p>You see the work, share feedback, we refine until it feels right.</p></div>
+<div class="step"><i>STEP 4</i><h3>Publish & grow</h3><p>Final files and posting handled — ready to bring customers.</p></div>
+</div></div></section>
+
+<section style="padding-top:0"><div class="wrap"><div class="audit">
+<p class="kicker" style="color:#ffe9d6">Free offer</p>
+<h2>Not sure where your page stands? We'll tell you — free.</h2>
+<p>Send your Facebook page link. We review it like a customer would: what's working, what's hurting you, and the top fixes to make first. No pressure, no obligation.</p>
+<a class="btn" href="https://wa.me/8801312939169?text=AUDIT">Claim my free audit</a>
+</div></div></section>
+
+<section id="packages" style="padding-top:0"><div class="wrap">
+<p class="kicker">Packages</p><h2>Start where your business is</h2>
+<p class="lead">Simple ways to work together. Message for a quote based on your exact needs — priced per project, no hidden costs.</p>
+<div class="pack">
+<div class="card"><h3>Brand Starter</h3><p>For new businesses, or a logo that no longer matches your quality.</p><ul><li>Logo & identity</li><li>Brand colours & fonts</li><li>Page profile & cover</li><li>Business card</li></ul><p class="price">Priced per project</p></div>
+<div class="card hot"><h3>Monthly Growth</h3><p>For businesses that post regularly and want every post to look like a brand.</p><ul><li>Monthly content pack</li><li>Video editing</li><li>Ad campaigns</li><li>Page automation</li></ul><p class="price">Monthly plan — message for details</p></div>
+<div class="card"><h3>Website & System</h3><p>For businesses ready to sell online with a proper system.</p><ul><li>Business website</li><li>WhatsApp ordering</li><li>Client portal demo</li><li>Automation setup</li></ul><p class="price">Priced per project</p></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:0"><div class="wrap">
+<p class="kicker">Questions</p><h2>Before you message us</h2><div style="height:24px"></div>
+<details><summary>How do I start a project?</summary><p>Message us on WhatsApp and tell us about your business. We reply with questions if needed, then a clear scope and timeline before work begins.</p></details>
+<details><summary>I already have a logo. Can you still help?</summary><p>Absolutely. Most businesses don't need a new logo — they need consistent posts, better videos and ads that match what they already have.</p></details>
+<details><summary>How much does it cost?</summary><p>It depends on the project. Message us with what you need and you get an honest quote upfront, with no obligation to proceed.</p></details>
+<details><summary>Do you work outside Bangladesh?</summary><p>Yes — Bangladesh first, and international clients are welcome. Everything is handled online.</p></details>
+</div></section>
+
+<footer><div class="wrap">
+<h2 style="color:#fff">Your customers judge your business by how it looks.<br>Let's make it look great.</h2>
+<p style="margin:16px 0 28px">Message today for a free page audit, or tell us about your project.</p>
+<a class="btn" href="https://wa.me/8801312939169">Start a project →</a>
+<div class="big" style="margin-top:56px">ZYLTRA <b>FORGE</b></div>
+<p>Building What's Next. · hello.zyltraforge@gmail.com</p>
+</div></footer>
+<a class="wa" href="https://wa.me/8801312939169">WhatsApp</a>
+<script>
+const items=[
+['video','sample-01.mp4','Video Editing'],['video','sample-02.mp4','Facebook Ads'],['video','sample-04.mp4','Branding'],['video','sample-05.mp4','Website'],['video','sample-11.mp4','Interior Promo'],['video','sample-12.mp4','Restaurant Promo'],
+['design','design-01.jpg','Restaurant Poster'],['design','design-02.jpg','Fashion Poster'],['design','design-03.jpg','Logo / Branding'],['design','design-04.jpg','Real Estate Poster'],['design','design-06.jpg','Logo / Branding'],['design','design-12.jpg','Travel Poster']];
+const g=document.getElementById('workGrid');
+g.innerHTML=items.map(([t,f,n])=>`<figure data-t="${t}">${t==='video'?`<video src="assets/${f}" muted loop playsinline autoplay></video>`:`<img src="assets/${f}" alt="${n} sample demo" loading="lazy">`}<figcaption><b>Sample Demo</b>${n}</figcaption></figure>`).join('');
+document.querySelectorAll('.filters button').forEach(b=>b.onclick=()=>{
+document.querySelectorAll('.filters button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+document.querySelectorAll('#workGrid figure').forEach(f=>f.style.display=(b.dataset.f==='all'||f.dataset.t===b.dataset.f)?'':'none');});
+</script></body></html>
