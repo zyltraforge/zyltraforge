@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZYLTRA FORGE — Building What's Next (Demo 3)</title>
-<meta name="demo-version" content="v10-advance-features-20261224">
+<meta name="demo-version" content="v11-qa-pass-20261224">
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>html{background:#03060C}
 /* ===== v10 advance features ===== */
@@ -29,6 +29,11 @@
 .sample-note{font-size:13px;color:rgba(255,248,238,.6);font-weight:650;margin-top:14px}
 @media(max-width:760px){.adv-grid{grid-template-columns:1fr}.adv-card{border-radius:28px;padding:26px 20px}.sel-chip{padding:11px 15px}}
 </style>
+<meta name="theme-color" content="#03060C">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ZYLTRA FORGE — Building What's Next">
+<meta property="og:description" content="Premium digital agency for Bangladesh — content, ads, video, branding, website and automation in one system.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <meta name="description" content="ZYLTRA FORGE — premium digital agency for Bangladesh. Content, ads, video, branding, website and automation in one system.">
 <style>
 :root{
@@ -526,6 +531,31 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
  .float-wa{right:12px;bottom:12px;min-height:48px;padding:12px 18px}
 }
 @media(prefers-reduced-motion:reduce){.b-tile,.scene .s-video,.foot-row a,details{transition:none}}
+
+/* ===== v11 QA pass: contrast, anchors, safe areas, robust mobile tiles ===== */
+section[id],.film[id]{scroll-margin-top:92px}
+:root{--muted2:rgba(255,248,238,.76)}
+.sample-note{color:rgba(255,248,238,.74)}
+.portal-row span{color:rgba(255,248,238,.74)}
+.field label{color:rgba(255,248,238,.78)}
+.field input::placeholder{color:rgba(255,248,238,.48)}
+.sel-chip{transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.sel-chip:focus-visible,.b-tile:focus-visible{outline:2px solid var(--yellow);outline-offset:3px}
+.float-wa{bottom:calc(18px + env(safe-area-inset-bottom))}
+body.menu-open,body.lb-open{overflow:hidden}
+.float-tiles{height:478px}
+.audit-msg{min-height:22px;margin-top:12px;font-size:14px;font-weight:700;color:#FFD27A;text-align:center}
+@media(max-width:760px){
+ .hero-badge{white-space:normal;line-height:1.45;text-align:left}
+ .bento-sticky{position:relative;top:auto;bottom:auto;height:auto;margin:6px 0 2px}
+ .float-tiles{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:40px}
+ .f-tile,.f-tile:nth-child(1),.f-tile:nth-child(2),.f-tile:nth-child(3),.f-tile:nth-child(4){position:static;width:auto;transform:none}
+ .f-tile:nth-child(odd){transform:rotate(-1.5deg)}
+ .f-tile:nth-child(even){transform:rotate(1.5deg);margin-top:22px}
+ .float-wa{bottom:calc(12px + env(safe-area-inset-bottom))}
+ #briefSend,#waitSend{width:100%;justify-content:center;min-height:52px}
+ section[id],.film[id]{scroll-margin-top:78px}
+}
 </style>
 </head>
 <body>
@@ -535,16 +565,17 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
 
 <header><div class="nav-row">
   <a class="logo-pill glass" href="#top"><span class="dot"></span>ZYLTRA&nbsp;<b>FORGE</b></a>
-  <button id="menuBtn" class="glass" aria-label="Menu"><span class="m-label">Menu</span><span class="burger"><i></i><i></i><i></i></span></button>
+  <button id="menuBtn" class="glass" aria-label="Menu" aria-expanded="false" aria-controls="menuOverlay"><span class="m-label" data-en="Menu" data-bn="মেনু">Menu</span><span class="burger"><i></i><i></i><i></i></span></button>
 </div></header>
 
-<div id="menuOverlay"><div class="menu-card glass">
-  <a class="big" href="#work"><span>01</span><em data-en="Work with Client" data-bn="ক্লায়েন্টের কাজ" style="font-style:normal">Work with Client</em></a>
-  <a class="big" href="#services"><span>02</span><em data-en="Services" data-bn="সার্ভিস" style="font-style:normal">Services</em></a>
-  <a class="big" href="#plan"><span>03</span><em data-en="Plan & Estimate" data-bn="প্ল্যান ও এস্টিমেট" style="font-style:normal">Plan &amp; Estimate</em></a>
-  <a class="big" href="#film"><span>04</span><em data-en="The Film" data-bn="ফিল্ম" style="font-style:normal">The Film</em></a>
-  <a class="big" href="#faq"><span>05</span><em data-en="FAQ" data-bn="জিজ্ঞাসা" style="font-style:normal">FAQ</em></a>
-  <a class="big" href="https://wa.me/8801312939169?text=Hello%20ZYLTRA%20FORGE" target="_blank" rel="noopener"><span>06</span>WhatsApp</a>
+<div id="menuOverlay" aria-hidden="true"><div class="menu-card glass">
+  <a class="big" href="#work"><span>02</span><em data-en="Work with Client" data-bn="ক্লায়েন্টের কাজ" style="font-style:normal">Work with Client</em></a>
+  <a class="big" href="#services"><span>03</span><em data-en="Services" data-bn="সার্ভিস" style="font-style:normal">Services</em></a>
+  <a class="big" href="#plan"><span>04</span><em data-en="Plan & Estimate" data-bn="প্ল্যান ও এস্টিমেট" style="font-style:normal">Plan &amp; Estimate</em></a>
+  <a class="big" href="#film"><span>05</span><em data-en="The Film" data-bn="ফিল্ম" style="font-style:normal">The Film</em></a>
+  <a class="big" href="#academy"><span>07</span><em data-en="Academy & Portal" data-bn="অ্যাকাডেমি ও পোর্টাল" style="font-style:normal">Academy &amp; Portal</em></a>
+  <a class="big" href="#faq"><span>08</span><em data-en="FAQ" data-bn="জিজ্ঞাসা" style="font-style:normal">FAQ</em></a>
+  <a class="big" href="https://wa.me/8801312939169?text=Hello%20ZYLTRA%20FORGE" target="_blank" rel="noopener"><span>09</span>WhatsApp</a>
   <div class="lang"><button id="lang-en" class="on">EN</button><button id="lang-bn">বাংলা</button></div>
 </div></div>
 
@@ -554,7 +585,7 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
     <div class="hero-shade"></div><div class="hero-glass"></div>
     <div class="hero-in">
       <span class="hero-badge glass-in" data-en="Digital & IT Agency — Bangladesh" data-bn="ডিজিটাল ও আইটি এজেন্সি — বাংলাদেশ">Digital &amp; IT Agency — Bangladesh</span>
-      <h1 id="heroTitle"><span data-en="Building" data-bn="গড়ছি">Building</span> <span class="grad" data-en="What's Next." data-bn="আগামীর পথ।">What's Next.</span></h1>
+      <h1 id="heroTitle"><span data-en="Building" data-bn="গড়ছি">Building</span> <span class="grad" data-en="What's Next." data-bn="আগামীকে।">What's Next.</span></h1>
       <p class="hero-sub" data-en="Content, ads, video, branding, website and automation — one premium system that grows your business online." data-bn="কনটেন্ট, অ্যাড, ভিডিও, ব্র্যান্ডিং, ওয়েবসাইট আর অটোমেশন — একটাই প্রিমিয়াম সিস্টেমে আপনার ব্যবসার অনলাইন গ্রোথ।">Content, ads, video, branding, website and automation — one premium system that grows your business online.</p>
       <div class="cta-row">
         <a class="btn btn-main" href="https://wa.me/8801312939169?text=Hello%20ZYLTRA%20FORGE" target="_blank" rel="noopener" data-en="Start on WhatsApp →" data-bn="WhatsApp-এ শুরু করুন →">Start on WhatsApp →</a>
@@ -577,10 +608,10 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
     <h2><span data-en="Work with client," data-bn="ক্লায়েন্টের কাজ,">Work with client,</span> <span class="grad" data-en="first." data-bn="সবার আগে।">first.</span></h2>
     <p class="lead" data-en="Client-type demo work first — made for real business categories and labelled Demo. Our own sample concepts are below." data-bn="আগে ক্লায়েন্ট-ধরনের ডেমো কাজ — আসল ব্যবসার ক্যাটাগরির জন্য বানানো, Demo লেবেলসহ। আমাদের নিজের স্যাম্পল কনসেপ্ট নিচে।">Client-type demo work first — made for real business categories and labelled Demo. Our own sample concepts are below.</p>
     <div class="bento client-grid">
-      <figure class="b-tile glass tall" data-client="1" data-v="assets/sample-11.mp4" data-speed="-24"><video src="assets/sample-11.mp4" muted loop playsinline preload="none"></video><figcaption class="glass-in"><b data-en="Interior Promo" data-bn="ইন্টেরিয়র প্রোমো">Interior Promo</b><span class="tag">Demo</span></figcaption></figure>
-      <figure class="b-tile glass" data-client="1" data-i="assets/design-04.jpg" data-speed="20"><img src="assets/design-04.jpg" alt="Real Estate Demo" loading="lazy"><figcaption class="glass-in"><b data-en="Real Estate" data-bn="রিয়েল এস্টেট">Real Estate</b><span class="tag">Demo</span></figcaption></figure>
-      <figure class="b-tile glass tall" data-client="1" data-v="assets/sample-12.mp4" data-speed="-18"><video src="assets/sample-12.mp4" muted loop playsinline preload="none"></video><figcaption class="glass-in"><b data-en="Restaurant Promo" data-bn="রেস্টুরেন্ট প্রোমো">Restaurant Promo</b><span class="tag">Demo</span></figcaption></figure>
-      <figure class="b-tile glass" data-client="1" data-i="assets/design-01.jpg" data-speed="24"><img src="assets/design-01.jpg" alt="Restaurant Poster Demo" loading="lazy"><figcaption class="glass-in"><b data-en="Restaurant Poster" data-bn="রেস্টুরেন্ট পোস্টার">Restaurant Poster</b><span class="tag">Demo</span></figcaption></figure>
+      <figure class="b-tile glass tall" tabindex="0" role="button" data-client="1" data-v="assets/sample-11.mp4" data-speed="-24"><video src="assets/sample-11.mp4" muted loop playsinline preload="none"></video><figcaption class="glass-in"><b data-en="Interior Promo" data-bn="ইন্টেরিয়র প্রোমো">Interior Promo</b><span class="tag">Demo</span></figcaption></figure>
+      <figure class="b-tile glass" tabindex="0" role="button" data-client="1" data-i="assets/design-04.jpg" data-speed="20"><img src="assets/design-04.jpg" alt="Real Estate Demo" width="1080" height="1350" loading="lazy" decoding="async"><figcaption class="glass-in"><b data-en="Real Estate" data-bn="রিয়েল এস্টেট">Real Estate</b><span class="tag">Demo</span></figcaption></figure>
+      <figure class="b-tile glass tall" tabindex="0" role="button" data-client="1" data-v="assets/sample-12.mp4" data-speed="-18"><video src="assets/sample-12.mp4" muted loop playsinline preload="none"></video><figcaption class="glass-in"><b data-en="Restaurant Promo" data-bn="রেস্টুরেন্ট প্রোমো">Restaurant Promo</b><span class="tag">Demo</span></figcaption></figure>
+      <figure class="b-tile glass" tabindex="0" role="button" data-client="1" data-i="assets/design-01.jpg" data-speed="24"><img src="assets/design-01.jpg" alt="Restaurant Poster Demo" width="1080" height="1350" loading="lazy" decoding="async"><figcaption class="glass-in"><b data-en="Restaurant Poster" data-bn="রেস্টুরেন্ট পোস্টার">Restaurant Poster</b><span class="tag">Demo</span></figcaption></figure>
     </div>
     <div class="sample-head">
       <div class="kicker"><span data-en="Sample Work" data-bn="স্যাম্পল কাজ">Sample Work</span></div>
@@ -597,7 +628,7 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
   <section id="services" class="scenes"><div class="wrap">
     <div class="kicker">03 — <span data-en="Services" data-bn="সার্ভিস">Services</span></div>
     <h2><span data-en="Three worlds." data-bn="তিনটা জগৎ।">Three worlds.</span> <span class="grad" data-en="One forge." data-bn="একটাই ফোর্জ।">One forge.</span></h2>
-    <p class="lead" data-en="Ten services, one team, one system — scroll through the worlds your brand lives in." data-bn="দশটা সার্ভিস, একটাই টিম, একটাই সিস্টেম — স্ক্রল করে দেখুন আপনার ব্র্যান্ডের জগৎগুলো।">Ten services, one team, one system — scroll through the worlds your brand lives in.</p>
+    <p class="lead" data-en="Ten services, one connected system — scroll through the worlds your brand lives in." data-bn="দশটা সার্ভিস, একটাই সংযুক্ত সিস্টেম — স্ক্রল করে দেখুন আপনার ব্র্যান্ডের জগৎগুলো।">Ten services, one connected system — scroll through the worlds your brand lives in.</p>
 
     <article class="scene scene-1"><div class="glow"></div><div class="num">01</div>
       <figure class="s-video glass"><video src="assets/sample-08.mp4" muted loop playsinline preload="none"></video></figure>
@@ -640,15 +671,15 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
 
   <!-- PLAN: service selector + scope brief estimator -->
   <section id="plan"><div class="wrap">
-    <div class="kicker">03.5 — <span data-en="Plan & Estimate" data-bn="প্ল্যান ও এস্টিমেট">Plan &amp; Estimate</span></div>
+    <div class="kicker">04 — <span data-en="Plan & Estimate" data-bn="প্ল্যান ও এস্টিমেট">Plan &amp; Estimate</span></div>
     <h2><span data-en="Build your" data-bn="আপনার">Build your</span> <span class="grad" data-en="scope brief." data-bn="স্কোপ ব্রিফ বানান।">scope brief.</span></h2>
     <p class="lead" data-en="Pick the services you need. We turn it into a clear scope brief — quotation comes after a free audit, never a guessed price." data-bn="দরকারি সার্ভিস বেছে নিন। আমরা পরিষ্কার স্কোপ ব্রিফ বানিয়ে দেব — কোটেশন আসবে ফ্রি অডিটের পর, অনুমান করা দাম নয়।">Pick the services you need. We turn it into a clear scope brief — quotation comes after a free audit, never a guessed price.</p>
     <div class="adv-card glass" style="margin-top:36px">
       <div class="sel-chips" id="selChips"><button type="button" class="sel-chip" data-svc="Social Media Management" data-en="Social Media Management" data-bn="সোশ্যাল মিডিয়া ম্যানেজমেন্ট">Social Media Management</button><button type="button" class="sel-chip" data-svc="Meta / Facebook Ads" data-en="Meta / Facebook Ads" data-bn="Meta / ফেসবুক অ্যাড">Meta / Facebook Ads</button><button type="button" class="sel-chip" data-svc="Video Editing" data-en="Video Editing" data-bn="ভিডিও এডিটিং">Video Editing</button><button type="button" class="sel-chip" data-svc="Content Creation" data-en="Content Creation" data-bn="কনটেন্ট ক্রিয়েশন">Content Creation</button><button type="button" class="sel-chip" data-svc="Graphic Design" data-en="Graphic Design" data-bn="গ্রাফিক ডিজাইন">Graphic Design</button><button type="button" class="sel-chip" data-svc="Branding" data-en="Branding" data-bn="ব্র্যান্ডিং">Branding</button><button type="button" class="sel-chip" data-svc="Website Development" data-en="Website Development" data-bn="ওয়েবসাইট ডেভেলপমেন্ট">Website Development</button><button type="button" class="sel-chip" data-svc="Flutter App Development" data-en="Flutter App Development" data-bn="Flutter অ্যাপ ডেভেলপমেন্ট">Flutter App Development</button><button type="button" class="sel-chip" data-svc="Automation Page Management" data-en="Automation Page Management" data-bn="অটোমেশন পেজ ম্যানেজমেন্ট">Automation Page Management</button><button type="button" class="sel-chip" data-svc="Claude AI Video" data-en="Claude AI Video" data-bn="Claude AI ভিডিও">Claude AI Video</button></div>
       <div class="adv-grid" style="margin-top:0">
-        <div class="field"><label data-en="Main goal" data-bn="মূল লক্ষ্য">Main goal</label>
+        <div class="field"><label for="goalSel" data-en="Main goal" data-bn="মূল লক্ষ্য">Main goal</label>
           <select id="goalSel"><option data-en="More orders / sales" data-bn="বেশি অর্ডার / বিক্রি">More orders / sales</option><option data-en="More leads / messages" data-bn="বেশি লিড / মেসেজ">More leads / messages</option><option data-en="Brand trust & look" data-bn="ব্র্যান্ডের বিশ্বাস ও লুক">Brand trust &amp; look</option><option data-en="Launch something new" data-bn="নতুন কিছু লঞ্চ">Launch something new</option></select></div>
-        <div class="field"><label data-en="Timeline" data-bn="সময়সীমা">Timeline</label>
+        <div class="field"><label for="timeSel" data-en="Timeline" data-bn="সময়সীমা">Timeline</label>
           <select id="timeSel"><option data-en="Start as soon as possible" data-bn="যত দ্রুত সম্ভব শুরু">Start as soon as possible</option><option data-en="Within this month" data-bn="এই মাসের মধ্যে">Within this month</option><option data-en="Just exploring" data-bn="শুধু দেখছি">Just exploring</option></select></div>
       </div>
       <div class="brief" id="briefBox"></div>
@@ -661,7 +692,7 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
     <video id="filmVideo" src="assets/sample-04.mp4" poster="assets/design-03.jpg" muted loop playsinline preload="none"></video>
     <div class="shade"></div>
     <div class="film-in">
-      <div class="kicker">04 — <span data-en="The Film" data-bn="ফিল্ম">The Film</span></div>
+      <div class="kicker">05 — <span data-en="The Film" data-bn="ফিল্ম">The Film</span></div>
       <h2><span data-en="Your brand," data-bn="আপনার ব্র্যান্ড,">Your brand,</span> <span class="grad" data-en="cinematic." data-bn="সিনেমাটিক।">cinematic.</span></h2>
       <p class="lead" data-en="Branding sample demo by ZYLTRA FORGE — your version will be made original for your business." data-bn="ZYLTRA FORGE-এর ব্র্যান্ডিং স্যাম্পল ডেমো — আপনারটা হবে ব্যবসার জন্য অরিজিনাল।">Branding sample demo by ZYLTRA FORGE — your version will be made original for your business.</p>
     </div>
@@ -669,7 +700,7 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
 
   <!-- HERITAGE scrub + floating tiles -->
   <section class="heritage light"><div class="wrap">
-    <div class="kicker">05 — <span data-en="Why Us" data-bn="কেন আমরা">Why Us</span></div>
+    <div class="kicker">06 — <span data-en="Why Us" data-bn="কেন আমরা">Why Us</span></div>
     <p class="heri-text scrub-words" id="heriText" style="margin-top:34px"></p>
     <div class="float-tiles" id="floatTiles"></div>
   </div></section>
@@ -680,10 +711,11 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
       <h2 data-en="Free Page Audit" data-bn="ফ্রি পেজ অডিট">Free Page Audit</h2>
       <p data-en="Send us your Facebook Page link on WhatsApp. We check your content, ads readiness and branding — and tell you honestly what to fix first." data-bn="WhatsApp-এ আপনার ফেসবুক পেজের লিংক পাঠান। কনটেন্ট, অ্যাডের প্রস্তুতি আর ব্র্যান্ডিং দেখে সৎভাবে বলব আগে কোনটা ঠিক করা দরকার।">Send us your Facebook Page link on WhatsApp. We check your content, ads readiness and branding — and tell you honestly what to fix first.</p>
       <div style="max-width:560px;margin:0 auto;text-align:left">
-        <div class="field"><label data-en="Your name / business" data-bn="আপনার নাম / ব্যবসা">Your name / business</label><input id="auditName" type="text" autocomplete="name"></div>
-        <div class="field"><label data-en="Facebook Page link" data-bn="ফেসবুক পেজের লিংক">Facebook Page link</label><input id="auditPage" type="url" inputmode="url" placeholder="facebook.com/yourpage"></div>
-        <div class="field"><label data-en="Biggest challenge" data-bn="সবচেয়ে বড় সমস্যা">Biggest challenge</label>
+        <div class="field"><label for="auditName" data-en="Your name / business" data-bn="আপনার নাম / ব্যবসা">Your name / business</label><input id="auditName" type="text" autocomplete="name"></div>
+        <div class="field"><label for="auditPage" data-en="Facebook Page link" data-bn="ফেসবুক পেজের লিংক">Facebook Page link</label><input id="auditPage" type="url" inputmode="url" placeholder="facebook.com/yourpage"></div>
+        <div class="field"><label for="auditChallenge" data-en="Biggest challenge" data-bn="সবচেয়ে বড় সমস্যা">Biggest challenge</label>
           <select id="auditChallenge"><option data-en="Posts get no reach" data-bn="পোস্টে রিচ আসে না">Posts get no reach</option><option data-en="Ads spend, no orders" data-bn="অ্যাডে খরচ, অর্ডার নেই">Ads spend, no orders</option><option data-en="Page looks unprofessional" data-bn="পেজ দেখতে প্রফেশনাল নয়">Page looks unprofessional</option><option data-en="No regular content" data-bn="নিয়মিত কনটেন্ট নেই">No regular content</option></select></div>
+        <div class="audit-msg" id="auditMsg" role="status"></div>
         <button type="button" class="btn" id="auditSend" style="width:100%;justify-content:center;min-height:54px" data-en="Get My Free Audit →" data-bn="আমার ফ্রি অডিট নিন →">Get My Free Audit →</button>
       </div>
     </div>
@@ -692,19 +724,19 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
 
   <!-- ACADEMY WAITLIST + PORTAL PREVIEW -->
   <section id="academy"><div class="wrap">
-    <div class="kicker">05.5 — <span data-en="Academy & Portal" data-bn="অ্যাকাডেমি ও পোর্টাল">Academy &amp; Portal</span></div>
+    <div class="kicker">07 — <span data-en="Academy & Portal" data-bn="অ্যাকাডেমি ও পোর্টাল">Academy &amp; Portal</span></div>
     <h2><span data-en="Learn." data-bn="শিখুন।">Learn.</span> <span class="grad" data-en="Track. Grow." data-bn="ট্র্যাক করুন। বাড়ুন।">Track. Grow.</span></h2>
     <div class="adv-grid">
       <div class="adv-card glass">
         <span class="hero-badge glass-in" data-en="In preparation — not launched yet" data-bn="প্রস্তুতি চলছে — এখনো লঞ্চ হয়নি">In preparation — not launched yet</span>
         <h3 data-en="IT & Digital Skills Academy" data-bn="IT ও ডিজিটাল স্কিলস অ্যাকাডেমি">IT &amp; Digital Skills Academy</h3>
-        <p data-en="Practical skills, not ordinary coaching: LEARN → PRACTICE → BUILD → WORK. Join the waitlist and we will message you first when enrollment opens." data-bn="সাধারণ কোচিং নয়, প্র্যাকটিক্যাল স্কিল: LEARN → PRACTICE → BUILD → WORK। ওয়েটলিস্টে নাম দিন, ভর্তি খুললে সবার আগে মেসেজ পাবেন।">Practical skills, not ordinary coaching: LEARN → PRACTICE → BUILD → WORK. Join the waitlist and we will message you first when enrollment opens.</p>
+        <p data-en="Practical skills, not ordinary coaching: LEARN → PRACTICE → BUILD → WORK. Join the waitlist and we will message you when enrollment opens." data-bn="সাধারণ কোচিং নয়, প্র্যাকটিক্যাল স্কিল: LEARN → PRACTICE → BUILD → WORK। ওয়েটলিস্টে নাম দিন, ভর্তি খুললে মেসেজ পাবেন।">Practical skills, not ordinary coaching: LEARN → PRACTICE → BUILD → WORK. Join the waitlist and we will message you first when enrollment opens.</p>
         <div class="sel-chips" id="courseChips">
           <button type="button" class="sel-chip" data-svc="Digital Marketing" data-en="Digital Marketing" data-bn="ডিজিটাল মার্কেটিং">Digital Marketing</button>
           <button type="button" class="sel-chip" data-svc="CapCut Video Editing" data-en="CapCut Video Editing" data-bn="CapCut ভিডিও এডিটিং">CapCut Video Editing</button>
           <button type="button" class="sel-chip" data-svc="Graphic Design" data-en="Graphic Design" data-bn="গ্রাফিক ডিজাইন">Graphic Design</button>
         </div>
-        <div class="field"><label data-en="Your name" data-bn="আপনার নাম">Your name</label><input id="waitName" type="text" autocomplete="name"></div>
+        <div class="field"><label for="waitName" data-en="Your name" data-bn="আপনার নাম">Your name</label><input id="waitName" type="text" autocomplete="name"></div>
         <button type="button" class="btn btn-main" id="waitSend" data-en="Join Waitlist on WhatsApp →" data-bn="WhatsApp-এ ওয়েটলিস্টে যোগ দিন →">Join Waitlist on WhatsApp →</button>
       </div>
       <div class="adv-card glass">
@@ -716,19 +748,19 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
         <div class="portal-row"><b data-en="Reports" data-bn="রিপোর্ট">Reports</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
         <div class="portal-row"><b data-en="Invoices & payments" data-bn="ইনভয়েস ও পেমেন্ট">Invoices &amp; payments</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
         <div class="portal-row"><b data-en="Support tickets & files" data-bn="সাপোর্ট টিকিট ও ফাইল">Support tickets &amp; files</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
-        <p class="sample-note" data-en="Preview only — sample data shown on this device. Real client access opens with your project." data-bn="শুধু প্রিভিউ — এই ডিভাইসে স্যাম্পল ডেটা দেখানো হচ্ছে। আসল ক্লায়েন্ট অ্যাক্সেস খুলবে আপনার প্রজেক্টের সঙ্গে।">Preview only — sample data shown on this device. Real client access opens with your project.</p>
+        <p class="sample-note" data-en="Preview only — sample data shown on this device. Real client access is arranged when a project starts." data-bn="শুধু প্রিভিউ — এই ডিভাইসে স্যাম্পল ডেটা দেখানো হচ্ছে। প্রজেক্ট শুরু হলে আসল ক্লায়েন্ট অ্যাক্সেসের ব্যবস্থা করা হবে।">Preview only — sample data shown on this device. Real client access opens with your project.</p>
       </div>
     </div>
   </div></section>
 
   <section id="faq" class="light" style="padding-top:70px;padding-bottom:70px"><div class="wrap">
-    <div class="kicker">06 — FAQ</div>
+    <div class="kicker">08 — FAQ</div>
     <h2><span data-en="Questions," data-bn="প্রশ্নের">Questions,</span> <span class="grad" data-en="answered." data-bn="উত্তর।">answered.</span></h2>
     <div id="faq-list"></div>
   </div></section>
 </main>
 
-<!-- WHITE FOOTER FLIP -->
+<!-- FOOTER -->
 <footer><div class="glow-w"></div><div class="foot-in">
   <div class="foot-kicker" data-en="Have a brand to build?" data-bn="ব্র্যান্ড গড়তে চান?">Have a brand to build?</div>
   <div class="lets"><span data-en="Let's" data-bn="চলুন">Let's</span> <span class="grad" data-en="talk." data-bn="কথা বলি।">talk.</span></div>
@@ -744,11 +776,12 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
 
 <a class="float-wa" href="https://wa.me/8801312939169?text=Hello%20ZYLTRA%20FORGE" target="_blank" rel="noopener">WhatsApp</a>
 
-<div id="lightbox"><div class="lb-card glass">
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Preview"><div class="lb-card glass">
   <div id="lbMedia"></div>
-  <div class="lb-bar"><span id="lbTitle"></span><button class="lb-close" id="lbClose">Close</button></div>
+  <div class="lb-bar"><span id="lbTitle"></span><button class="lb-close" id="lbClose" data-en="Close" data-bn="বন্ধ করুন">Close</button></div>
 </div></div>
 
+<noscript><div style="padding:24px;text-align:center;font-weight:700">ZYLTRA FORGE — Building What's Next. JavaScript is off, so previews are hidden. Message us on WhatsApp: 01312939169</div></noscript>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
 <script>
@@ -797,34 +830,39 @@ function render(){
   document.querySelectorAll("[data-en]").forEach(el=>el.textContent=t(el.dataset.en,el.dataset.bn));
   document.getElementById("lang-en").classList.toggle("on",lang==="en");
   document.getElementById("lang-bn").classList.toggle("on",lang==="bn");
+  document.getElementById("menuBtn").setAttribute("aria-label",t("Menu","মেনু"));
   words(document.getElementById("maniText"),MANI[lang]);
   words(document.getElementById("heriText"),HERI[lang]);
   document.getElementById("bento").innerHTML=BENTO.map((b,i)=>
-    '<figure class="b-tile glass '+b.cls+'" data-i="'+i+'" data-speed="'+b.sp+'">'+
+    '<figure class="b-tile glass '+b.cls+'" tabindex="0" role="button" aria-label="'+t(b.en,b.bn)+'" data-i="'+i+'" data-speed="'+b.sp+'">'+
     (b.v?'<video src="'+b.v+'" muted loop playsinline preload="none"></video>'
-        :'<img src="'+b.i+'" alt="'+t(b.en,b.bn)+'" loading="lazy">')+
+        :'<img src="'+b.i+'" alt="'+t(b.en,b.bn)+'" loading="lazy" decoding="async">')+
     '<figcaption class="glass-in"><b>'+t(b.en,b.bn)+'</b><span class="tag">'+(b.v?"Sample":"Concept")+'</span></figcaption></figure>').join("");
   document.getElementById("floatTiles").innerHTML=FLOAT.map(f=>
     '<figure class="f-tile glass" data-speed="'+f.sp+'" data-rot="'+f.r+'">'+
     (f.v?'<video src="'+f.v+'" muted loop playsinline preload="none"></video>'
-        :'<img src="'+f.i+'" alt="'+t(f.en,f.bn)+'" loading="lazy">')+
+        :'<img src="'+f.i+'" alt="'+t(f.en,f.bn)+'" loading="lazy" decoding="async">')+
     '<figcaption>'+t(f.en,f.bn)+' · Sample</figcaption></figure>').join("");
   document.getElementById("faq-list").innerHTML=FAQ.map(f=>
     '<details class="glass"><summary>'+t(f[0],f[1])+'</summary><p>'+t(f[2],f[3])+'</p></details>').join("");
   armMedia(); armCursor(); armLightbox(); if(window.__v10)__v10();
 }
 function armMedia(){
+  if(window.__mediaIO)window.__mediaIO.disconnect();
   const io=new IntersectionObserver(es=>es.forEach(e=>{
     const v=e.target;
     if(e.isIntersecting){if(v.preload==="none")v.preload="auto";v.play&&v.play().catch(()=>{})}
     else{v.pause&&v.pause()}
   }),{threshold:.25,rootMargin:"120px 0px"});
+  window.__mediaIO=io;
   document.querySelectorAll("video").forEach(v=>io.observe(v));
 }
 /* menu */
 const menuBtn=document.getElementById("menuBtn"),overlay=document.getElementById("menuOverlay");
-menuBtn.onclick=()=>{menuBtn.classList.toggle("open");overlay.classList.toggle("open")};
-overlay.querySelectorAll("a").forEach(a=>a.onclick=()=>{menuBtn.classList.remove("open");overlay.classList.remove("open")});
+function setMenu(open){menuBtn.classList.toggle("open",open);overlay.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open);overlay.setAttribute("aria-hidden",!open);document.body.classList.toggle("menu-open",open)}
+menuBtn.onclick=()=>setMenu(!overlay.classList.contains("open"));
+overlay.querySelectorAll("a").forEach(a=>a.onclick=()=>setMenu(false));
+overlay.onclick=e=>{if(e.target===overlay)setMenu(false)};
 let scrollTick=false;
 addEventListener("scroll",()=>{
   if(scrollTick)return;scrollTick=true;
@@ -851,19 +889,20 @@ function armCursor(){
 /* lightbox */
 const lb=document.getElementById("lightbox");
 function armLightbox(){
-  document.querySelectorAll(".b-tile").forEach(el=>el.onclick=()=>{
+  document.querySelectorAll(".b-tile").forEach(el=>{el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click()}};el.onclick=()=>{
     const isClient=el.dataset.client==="1";
     const b=isClient?{v:el.dataset.v,i:el.dataset.i}:BENTO[+el.dataset.i];
     document.getElementById("lbMedia").innerHTML=b.v
       ?'<video src="'+b.v+'" autoplay muted loop playsinline controls></video>'
-      :'<img src="'+b.i+'" alt="">';
+      :'<img src="'+b.i+'" alt="'+(isClient?el.querySelector("figcaption b").textContent:t(b.en,b.bn))+'">';
     document.getElementById("lbTitle").textContent=isClient
       ?el.querySelector("figcaption b").textContent+" · "+t("Client Demo","ক্লায়েন্ট ডেমো")
       :t(b.en,b.bn)+" · Sample Demo";
-    lb.classList.add("open");cursor.classList.remove("on");
-  });
+    lb.classList.add("open");document.body.classList.add("lb-open");cursor.classList.remove("on");document.getElementById("lbClose").focus();
+  }});
 }
-document.getElementById("lbClose").onclick=()=>{lb.classList.remove("open");document.getElementById("lbMedia").innerHTML=""};
+document.getElementById("lbClose").onclick=()=>{lb.classList.remove("open");document.body.classList.remove("lb-open");document.getElementById("lbMedia").innerHTML=""};
+addEventListener("keydown",e=>{if(e.key==="Escape"){if(lb.classList.contains("open"))document.getElementById("lbClose").click();setMenu(false)}});
 lb.onclick=e=>{if(e.target===lb)document.getElementById("lbClose").click()};
 document.getElementById("lang-en").onclick=()=>{lang="en";localStorage.setItem("zf-lang",lang);render();initScroll(true)};
 document.getElementById("lang-bn").onclick=()=>{lang="bn";localStorage.setItem("zf-lang",lang);render();initScroll(true)};
@@ -954,11 +993,14 @@ initScroll(false);
   }
   function updateBrief(){
     const {picked,goal,time}=briefText();
+    const pickedLabel=chips.filter(c=>c.classList.contains("on")).map(c=>c.textContent.trim());
+    const goalLabel=document.getElementById("goalSel").selectedOptions[0].textContent.trim();
+    const timeLabel=document.getElementById("timeSel").selectedOptions[0].textContent.trim();
     briefBox.textContent = picked.length
-      ? t("Scope brief","স্কোপ ব্রিফ")+"\n• "+t("Services","সার্ভিস")+": "+picked.join(", ")+"\n• "+t("Goal","লক্ষ্য")+": "+goal+"\n• "+t("Timeline","সময়সীমা")+": "+time+"\n"+t("Next: free audit, then a clear quotation. No guessed price.","পরের ধাপ: ফ্রি অডিট, তারপর পরিষ্কার কোটেশন। অনুমান করা দাম নয়।")
+      ? t("Scope brief","স্কোপ ব্রিফ")+"\n• "+t("Services","সার্ভিস")+": "+pickedLabel.join(", ")+"\n• "+t("Goal","লক্ষ্য")+": "+goalLabel+"\n• "+t("Timeline","সময়সীমা")+": "+timeLabel+"\n"+t("Next: free audit, then a clear quotation. No guessed price.","পরের ধাপ: ফ্রি অডিট, তারপর পরিষ্কার কোটেশন। অনুমান করা দাম নয়।")
       : t("Tap services above to build your scope brief.","উপরে সার্ভিসে ট্যাপ করে স্কোপ ব্রিফ বানান।");
   }
-  chips.forEach(c=>c.onclick=()=>{c.classList.toggle("on");updateBrief()});
+  chips.forEach(c=>{c.setAttribute("aria-pressed","false");c.onclick=()=>{c.classList.toggle("on");c.setAttribute("aria-pressed",c.classList.contains("on"));updateBrief()}});
   document.getElementById("goalSel").onchange=updateBrief;
   document.getElementById("timeSel").onchange=updateBrief;
   document.getElementById("briefSend").onclick=()=>{
@@ -970,10 +1012,12 @@ initScroll(false);
     const name=document.getElementById("auditName").value.trim();
     const page=document.getElementById("auditPage").value.trim();
     const ch=document.getElementById("auditChallenge").selectedOptions[0].dataset.en;
+    if(!page){document.getElementById("auditMsg").textContent=t("Please add your Facebook Page link first.","আগে আপনার ফেসবুক পেজের লিংক দিন।");document.getElementById("auditPage").focus();return}
+    document.getElementById("auditMsg").textContent="";
     openWA("Hello ZYLTRA FORGE! I want a Free Page Audit."+(name?"\nName/Business: "+name:"")+(page?"\nPage: "+page:"")+"\nBiggest challenge: "+ch);
   };
   const courseChips=[...document.querySelectorAll("#courseChips .sel-chip")];
-  courseChips.forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+  courseChips.forEach(c=>{c.setAttribute("aria-pressed","false");c.onclick=()=>{c.classList.toggle("on");c.setAttribute("aria-pressed",c.classList.contains("on"))}});
   document.getElementById("waitSend").onclick=()=>{
     const name=document.getElementById("waitName").value.trim();
     const picked=courseChips.filter(c=>c.classList.contains("on")).map(c=>c.dataset.svc);
