@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZYLTRA FORGE — Building What's Next (Demo 3)</title>
+<meta name="demo-version" content="v5-mobile-20261224">
+<meta http-equiv="Cache-Control" content="no-cache">
 <script>document.documentElement.classList.add("js","loading");setTimeout(function(){document.documentElement.classList.remove("loading");var p=document.getElementById("preloader");if(p)p.classList.add("done")},4500);</script>
 <style>html{background:#040B16}html.loading,html.loading body{overflow:hidden;height:100%}#preloader{position:fixed;inset:0;z-index:9999;background:#040B16}</style>
 <link rel="preload" as="video" href="assets/sample-01.mp4" type="video/mp4">
@@ -282,6 +284,26 @@ footer .glow-w{position:absolute;width:560px;height:560px;border-radius:50%;back
  .menu-card{padding:30px 24px}.menu-card a.big{font-size:32px;padding:12px 0}
  .float-wa{right:14px;bottom:14px;min-height:50px}
  footer{border-radius:32px 32px 0 0;padding-top:56px}
+}
+
+/* ===== v5 mobile hero fix: no video text behind headline, small badge/buttons ===== */
+@media(max-width:760px){
+ header{padding:12px 12px}
+ .logo-pill{padding:9px 15px;font-size:13.5px;gap:8px}
+ #menuBtn{padding:9px 16px;font-size:13.5px;gap:8px}
+ .hero{padding:72px 10px 10px}
+ .hero-frame{min-height:calc(100svh - 96px);border-radius:28px;background:radial-gradient(90% 60% at 85% 0%,rgba(253,128,46,.34),transparent 58%),radial-gradient(70% 50% at 8% 88%,rgba(255,201,60,.16),transparent 60%),linear-gradient(165deg,#16305A,#0A1628 58%,#040B16)}
+ .hero-frame video.bg{display:none!important}
+ .hero-shade{background:linear-gradient(180deg,rgba(4,11,22,.18),transparent 45%,rgba(4,11,22,.55))}
+ .hero-in{padding:20px 20px 24px;justify-content:flex-end}
+ .hero-badge{align-self:flex-start;width:auto;max-width:100%;white-space:nowrap;font-size:9.5px;font-weight:800;letter-spacing:.07em;padding:6px 11px;color:#FFD27A;background:rgba(4,11,22,.86);backdrop-filter:none;-webkit-backdrop-filter:none;border:1px solid rgba(255,210,122,.35);box-shadow:none}
+ .hero-badge::before{width:6px;height:6px}
+ h1{font-size:34px;line-height:1.12;margin-top:16px}
+ .hero-sub{font-size:15px;line-height:1.55;margin:13px 0 20px;max-width:34ch}
+ .cta-row{flex-direction:column;align-items:flex-start;gap:10px}
+ .cta-row .btn{width:auto;min-height:48px;padding:12px 20px;font-size:14.5px;justify-content:center}
+ .float-wa{right:12px;bottom:12px;padding:11px 17px;font-size:13.5px;min-height:44px}
+ .blob{width:64px;height:64px}
 }
 @media(prefers-reduced-motion:reduce){.blob,.scroll-hint::after{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -636,7 +658,8 @@ initScroll(false);
       if(window.ScrollTrigger)ScrollTrigger.refresh();
     })),wait);
   }
-  if(hero){
+  if(hero&&window.matchMedia("(max-width:760px)").matches){hero.removeAttribute("src");hero.load&&hero.load();reveal()}
+  else if(hero){
     hero.addEventListener("playing",()=>hero.classList.add("playing"));
     hero.addEventListener("canplay",()=>{hero.classList.add("playing");reveal()},{once:true});
     if(hero.readyState>=3){hero.classList.add("playing");reveal()}
