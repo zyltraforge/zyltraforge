@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZYLTRA FORGE — Building What's Next (Demo 3)</title>
-<meta name="demo-version" content="v8-premium-polish-20261224">
+<meta name="demo-version" content="v9-premium-polish-20261224">
 <meta http-equiv="Cache-Control" content="no-cache">
 <style>html{background:#03060C}</style>
 <meta name="description" content="ZYLTRA FORGE — premium digital agency for Bangladesh. Content, ads, video, branding, website and automation in one system.">
@@ -449,6 +449,61 @@ footer{border-radius:48px 48px 0 0;margin-top:140px}
  .glass,.glass-in{box-shadow:0 16px 38px rgba(0,0,0,.44),inset 0 1px 0 rgba(255,255,255,.42)}
 }
 @media(prefers-reduced-motion:reduce){.scroll-hint::after,.logo-pill .dot{animation:none}html{scroll-behavior:auto}.glass,.btn,.chip,.float-wa{transition:none}}
+
+/* ===== v9 polish: hero depth, cards, scenes, footer, micro-interactions, mobile first screen ===== */
+.hero-frame{box-shadow:0 60px 140px rgba(0,0,0,.66),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -90px 130px rgba(3,6,12,.55)}
+.hero-shade{background:radial-gradient(72% 58% at 82% 8%,rgba(253,128,46,.20),transparent 62%),radial-gradient(56% 48% at 12% 92%,rgba(255,201,60,.10),transparent 64%),linear-gradient(180deg,rgba(4,11,22,.16),transparent 42%,rgba(4,11,22,.62))}
+.hero-glass{background:linear-gradient(152deg,rgba(255,255,255,.17),rgba(255,255,255,.035) 32%,transparent 54%,rgba(255,201,60,.045) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.42),inset 1px 0 0 rgba(255,255,255,.10),inset 0 -70px 100px rgba(4,11,22,.38)}
+h1{text-shadow:0 18px 52px rgba(0,0,0,.48)}
+.hero-badge{box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 14px 34px rgba(0,0,0,.34)}
+.btn{transition:transform .35s var(--ease),box-shadow .35s ease,border-color .35s ease}
+.btn-main{box-shadow:0 18px 44px rgba(253,128,46,.38),0 4px 14px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.72),inset 0 -12px 22px rgba(194,78,8,.20)}
+.scroll-hint{opacity:.82}
+/* tiles/cards: clearer caption glass, depth, gentle hover (desktop only) */
+.b-tile{box-shadow:0 34px 78px rgba(0,0,0,.54),inset 0 1px 0 rgba(255,255,255,.42),inset 0 -26px 44px rgba(255,255,255,.035)}
+.b-tile figcaption{background:linear-gradient(155deg,rgba(255,255,255,.24),rgba(255,255,255,.10) 58%,rgba(255,255,255,.06));border-top-color:rgba(255,255,255,.62)}
+.b-tile .tag{background:linear-gradient(120deg,rgba(253,128,46,.92),rgba(255,201,60,.92));color:#0A1628;font-weight:800}
+.f-tile{box-shadow:0 30px 70px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.40)}
+@media(hover:hover) and (min-width:761px){
+ .b-tile{transition:transform .5s var(--ease),box-shadow .5s ease,border-color .4s ease}
+ .b-tile:hover{transform:translateY(-7px);border-top-color:rgba(255,201,60,.85);box-shadow:0 46px 96px rgba(0,0,0,.60),0 18px 44px rgba(253,128,46,.16),inset 0 1px 0 rgba(255,255,255,.55)}
+ .btn-main:hover{transform:translateY(-3px)}
+ .btn-ghost:hover{transform:translateY(-3px);border-top-color:rgba(255,201,60,.85)}
+ .scene .s-video{transition:transform .6s var(--ease)}
+ .scene:hover .s-video{transform:rotate(2deg) translateY(-8px)}
+ .foot-row a{transition:color .3s ease,transform .35s var(--ease)}
+ .foot-row a:hover{transform:translateY(-2px)}
+ details{transition:border-color .35s ease,transform .4s var(--ease)}
+ details:hover{transform:translateY(-2px)}
+}
+/* service scenes: inner rim, deeper glow falloff, chip clarity */
+.scene{box-shadow:0 44px 110px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.20),inset 0 -70px 110px rgba(3,6,12,.42)}
+.scene .s-video{box-shadow:0 36px 80px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.48)}
+.chip{background:linear-gradient(155deg,rgba(255,255,255,.22),rgba(255,255,255,.09) 58%,rgba(255,255,255,.05));border-top-color:rgba(255,255,255,.58)}
+/* footer: depth + wordmark glow */
+footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3,6,12,.55)}
+.foot-kicker{letter-spacing:.24em}
+.lets{text-shadow:0 22px 60px rgba(0,0,0,.50)}
+.wordmark{background:linear-gradient(180deg,rgba(255,248,238,.26),rgba(253,128,46,.10) 58%,rgba(255,248,238,.02));-webkit-background-clip:text;background-clip:text}
+.float-wa{box-shadow:0 20px 48px rgba(253,128,46,.42),0 6px 18px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.72)}
+@media(hover:hover) and (min-width:761px){.float-wa:hover{transform:translateY(-3px)}}
+/* mobile first screen: clean, readable, thumb-friendly — no heavy effects */
+@media(max-width:760px){
+ .hero{padding:68px 8px 8px}
+ .hero-frame{min-height:calc(100svh - 88px);border-radius:28px;box-shadow:0 34px 80px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.20)}
+ .hero-in{padding:24px 20px 24px;justify-content:flex-end}
+ h1{font-size:40px;line-height:1.06}
+ .hero-sub{font-size:15.5px;line-height:1.62;margin:15px 0 22px}
+ .cta-row{gap:11px}
+ .cta-row .btn{min-height:52px;border-radius:999px}
+ .scroll-hint{display:none}
+ .b-tile{box-shadow:0 20px 46px rgba(0,0,0,.50),inset 0 1px 0 rgba(255,255,255,.40)}
+ .scene{box-shadow:0 28px 64px rgba(0,0,0,.54),inset 0 1px 0 rgba(255,255,255,.18)}
+ .lets{font-size:clamp(46px,14vw,64px)}
+ .foot-row{gap:12px;font-size:14px}
+ .float-wa{right:12px;bottom:12px;min-height:48px;padding:12px 18px}
+}
+@media(prefers-reduced-motion:reduce){.b-tile,.scene .s-video,.foot-row a,details{transition:none}}
 </style>
 </head>
 <body>
