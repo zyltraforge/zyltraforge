@@ -4,9 +4,31 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZYLTRA FORGE — Building What's Next (Demo 3)</title>
-<meta name="demo-version" content="v9-premium-polish-20261224">
+<meta name="demo-version" content="v10-advance-features-20261224">
 <meta http-equiv="Cache-Control" content="no-cache">
-<style>html{background:#03060C}</style>
+<style>html{background:#03060C}
+/* ===== v10 advance features ===== */
+.adv-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:36px}
+.adv-card{border-radius:36px;padding:clamp(26px,4vw,42px)}
+.adv-card h3{font-size:clamp(24px,3.4vw,34px);letter-spacing:-.02em;margin:10px 0 12px}
+.adv-card p{color:rgba(255,248,238,.78);line-height:1.65;font-weight:550}
+.sel-chips{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.sel-chip{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:var(--cream);border-radius:999px;padding:12px 18px;font:inherit;font-weight:700;font-size:14.5px;cursor:pointer;min-height:48px;transition:all .25s}
+.sel-chip.on{background:linear-gradient(118deg,#FF8A3D,var(--orange) 45%,var(--yellow));color:var(--navy);border-color:transparent;box-shadow:0 10px 28px rgba(253,128,46,.35)}
+.field{margin:14px 0;text-align:left}
+.field label{display:block;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:rgba(255,248,238,.65);margin-bottom:8px}
+.field input,.field select,.field textarea{width:100%;box-sizing:border-box;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.20);border-radius:16px;padding:15px 16px;color:var(--cream);font:inherit;font-size:16px;min-height:52px;outline:none}
+.field select option{color:#0A1628}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,201,60,.22)}
+.brief{border:1px dashed rgba(255,201,60,.45);border-radius:20px;padding:18px 20px;margin:18px 0;background:rgba(3,6,12,.35);line-height:1.65;font-weight:600;color:rgba(255,248,238,.92);white-space:pre-line}
+.portal-row{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.10);font-weight:650}
+.portal-row:last-child{border-bottom:0}
+.portal-row span{color:rgba(255,248,238,.62);font-size:13.5px}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin:8px 0 4px}
+.pbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--orange),var(--yellow))}
+.sample-note{font-size:13px;color:rgba(255,248,238,.6);font-weight:650;margin-top:14px}
+@media(max-width:760px){.adv-grid{grid-template-columns:1fr}.adv-card{border-radius:28px;padding:26px 20px}.sel-chip{padding:11px 15px}}
+</style>
 <meta name="description" content="ZYLTRA FORGE — premium digital agency for Bangladesh. Content, ads, video, branding, website and automation in one system.">
 <style>
 :root{
@@ -519,9 +541,10 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
 <div id="menuOverlay"><div class="menu-card glass">
   <a class="big" href="#work"><span>01</span><em data-en="Work with Client" data-bn="ক্লায়েন্টের কাজ" style="font-style:normal">Work with Client</em></a>
   <a class="big" href="#services"><span>02</span><em data-en="Services" data-bn="সার্ভিস" style="font-style:normal">Services</em></a>
-  <a class="big" href="#film"><span>03</span><em data-en="The Film" data-bn="ফিল্ম" style="font-style:normal">The Film</em></a>
-  <a class="big" href="#faq"><span>04</span><em data-en="FAQ" data-bn="জিজ্ঞাসা" style="font-style:normal">FAQ</em></a>
-  <a class="big" href="https://wa.me/8801312939169?text=Hello%20ZYLTRA%20FORGE" target="_blank" rel="noopener"><span>05</span>WhatsApp</a>
+  <a class="big" href="#plan"><span>03</span><em data-en="Plan & Estimate" data-bn="প্ল্যান ও এস্টিমেট" style="font-style:normal">Plan &amp; Estimate</em></a>
+  <a class="big" href="#film"><span>04</span><em data-en="The Film" data-bn="ফিল্ম" style="font-style:normal">The Film</em></a>
+  <a class="big" href="#faq"><span>05</span><em data-en="FAQ" data-bn="জিজ্ঞাসা" style="font-style:normal">FAQ</em></a>
+  <a class="big" href="https://wa.me/8801312939169?text=Hello%20ZYLTRA%20FORGE" target="_blank" rel="noopener"><span>06</span>WhatsApp</a>
   <div class="lang"><button id="lang-en" class="on">EN</button><button id="lang-bn">বাংলা</button></div>
 </div></div>
 
@@ -614,6 +637,25 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
     </article>
   </div></section>
 
+
+  <!-- PLAN: service selector + scope brief estimator -->
+  <section id="plan"><div class="wrap">
+    <div class="kicker">03.5 — <span data-en="Plan & Estimate" data-bn="প্ল্যান ও এস্টিমেট">Plan &amp; Estimate</span></div>
+    <h2><span data-en="Build your" data-bn="আপনার">Build your</span> <span class="grad" data-en="scope brief." data-bn="স্কোপ ব্রিফ বানান।">scope brief.</span></h2>
+    <p class="lead" data-en="Pick the services you need. We turn it into a clear scope brief — quotation comes after a free audit, never a guessed price." data-bn="দরকারি সার্ভিস বেছে নিন। আমরা পরিষ্কার স্কোপ ব্রিফ বানিয়ে দেব — কোটেশন আসবে ফ্রি অডিটের পর, অনুমান করা দাম নয়।">Pick the services you need. We turn it into a clear scope brief — quotation comes after a free audit, never a guessed price.</p>
+    <div class="adv-card glass" style="margin-top:36px">
+      <div class="sel-chips" id="selChips"><button type="button" class="sel-chip" data-svc="Social Media Management" data-en="Social Media Management" data-bn="সোশ্যাল মিডিয়া ম্যানেজমেন্ট">Social Media Management</button><button type="button" class="sel-chip" data-svc="Meta / Facebook Ads" data-en="Meta / Facebook Ads" data-bn="Meta / ফেসবুক অ্যাড">Meta / Facebook Ads</button><button type="button" class="sel-chip" data-svc="Video Editing" data-en="Video Editing" data-bn="ভিডিও এডিটিং">Video Editing</button><button type="button" class="sel-chip" data-svc="Content Creation" data-en="Content Creation" data-bn="কনটেন্ট ক্রিয়েশন">Content Creation</button><button type="button" class="sel-chip" data-svc="Graphic Design" data-en="Graphic Design" data-bn="গ্রাফিক ডিজাইন">Graphic Design</button><button type="button" class="sel-chip" data-svc="Branding" data-en="Branding" data-bn="ব্র্যান্ডিং">Branding</button><button type="button" class="sel-chip" data-svc="Website Development" data-en="Website Development" data-bn="ওয়েবসাইট ডেভেলপমেন্ট">Website Development</button><button type="button" class="sel-chip" data-svc="Flutter App Development" data-en="Flutter App Development" data-bn="Flutter অ্যাপ ডেভেলপমেন্ট">Flutter App Development</button><button type="button" class="sel-chip" data-svc="Automation Page Management" data-en="Automation Page Management" data-bn="অটোমেশন পেজ ম্যানেজমেন্ট">Automation Page Management</button><button type="button" class="sel-chip" data-svc="Claude AI Video" data-en="Claude AI Video" data-bn="Claude AI ভিডিও">Claude AI Video</button></div>
+      <div class="adv-grid" style="margin-top:0">
+        <div class="field"><label data-en="Main goal" data-bn="মূল লক্ষ্য">Main goal</label>
+          <select id="goalSel"><option data-en="More orders / sales" data-bn="বেশি অর্ডার / বিক্রি">More orders / sales</option><option data-en="More leads / messages" data-bn="বেশি লিড / মেসেজ">More leads / messages</option><option data-en="Brand trust & look" data-bn="ব্র্যান্ডের বিশ্বাস ও লুক">Brand trust &amp; look</option><option data-en="Launch something new" data-bn="নতুন কিছু লঞ্চ">Launch something new</option></select></div>
+        <div class="field"><label data-en="Timeline" data-bn="সময়সীমা">Timeline</label>
+          <select id="timeSel"><option data-en="Start as soon as possible" data-bn="যত দ্রুত সম্ভব শুরু">Start as soon as possible</option><option data-en="Within this month" data-bn="এই মাসের মধ্যে">Within this month</option><option data-en="Just exploring" data-bn="শুধু দেখছি">Just exploring</option></select></div>
+      </div>
+      <div class="brief" id="briefBox"></div>
+      <button type="button" class="btn btn-main" id="briefSend" data-en="Send Brief on WhatsApp →" data-bn="WhatsApp-এ ব্রিফ পাঠান →">Send Brief on WhatsApp →</button>
+    </div>
+  </div></section>
+
   <!-- FULL-BLEED CASE FILM -->
   <div class="film" id="film">
     <video id="filmVideo" src="assets/sample-04.mp4" poster="assets/design-03.jpg" muted loop playsinline preload="none"></video>
@@ -637,7 +679,45 @@ footer{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -80px 130px rgba(3
     <div class="audit glass">
       <h2 data-en="Free Page Audit" data-bn="ফ্রি পেজ অডিট">Free Page Audit</h2>
       <p data-en="Send us your Facebook Page link on WhatsApp. We check your content, ads readiness and branding — and tell you honestly what to fix first." data-bn="WhatsApp-এ আপনার ফেসবুক পেজের লিংক পাঠান। কনটেন্ট, অ্যাডের প্রস্তুতি আর ব্র্যান্ডিং দেখে সৎভাবে বলব আগে কোনটা ঠিক করা দরকার।">Send us your Facebook Page link on WhatsApp. We check your content, ads readiness and branding — and tell you honestly what to fix first.</p>
-      <a class="btn" href="https://wa.me/8801312939169?text=AUDIT" target="_blank" rel="noopener" data-en="Get My Free Audit →" data-bn="আমার ফ্রি অডিট নিন →">Get My Free Audit →</a>
+      <div style="max-width:560px;margin:0 auto;text-align:left">
+        <div class="field"><label data-en="Your name / business" data-bn="আপনার নাম / ব্যবসা">Your name / business</label><input id="auditName" type="text" autocomplete="name"></div>
+        <div class="field"><label data-en="Facebook Page link" data-bn="ফেসবুক পেজের লিংক">Facebook Page link</label><input id="auditPage" type="url" inputmode="url" placeholder="facebook.com/yourpage"></div>
+        <div class="field"><label data-en="Biggest challenge" data-bn="সবচেয়ে বড় সমস্যা">Biggest challenge</label>
+          <select id="auditChallenge"><option data-en="Posts get no reach" data-bn="পোস্টে রিচ আসে না">Posts get no reach</option><option data-en="Ads spend, no orders" data-bn="অ্যাডে খরচ, অর্ডার নেই">Ads spend, no orders</option><option data-en="Page looks unprofessional" data-bn="পেজ দেখতে প্রফেশনাল নয়">Page looks unprofessional</option><option data-en="No regular content" data-bn="নিয়মিত কনটেন্ট নেই">No regular content</option></select></div>
+        <button type="button" class="btn" id="auditSend" style="width:100%;justify-content:center;min-height:54px" data-en="Get My Free Audit →" data-bn="আমার ফ্রি অডিট নিন →">Get My Free Audit →</button>
+      </div>
+    </div>
+  </div></section>
+
+
+  <!-- ACADEMY WAITLIST + PORTAL PREVIEW -->
+  <section id="academy"><div class="wrap">
+    <div class="kicker">05.5 — <span data-en="Academy & Portal" data-bn="অ্যাকাডেমি ও পোর্টাল">Academy &amp; Portal</span></div>
+    <h2><span data-en="Learn." data-bn="শিখুন।">Learn.</span> <span class="grad" data-en="Track. Grow." data-bn="ট্র্যাক করুন। বাড়ুন।">Track. Grow.</span></h2>
+    <div class="adv-grid">
+      <div class="adv-card glass">
+        <span class="hero-badge glass-in" data-en="In preparation — not launched yet" data-bn="প্রস্তুতি চলছে — এখনো লঞ্চ হয়নি">In preparation — not launched yet</span>
+        <h3 data-en="IT & Digital Skills Academy" data-bn="IT ও ডিজিটাল স্কিলস অ্যাকাডেমি">IT &amp; Digital Skills Academy</h3>
+        <p data-en="Practical skills, not ordinary coaching: LEARN → PRACTICE → BUILD → WORK. Join the waitlist and we will message you first when enrollment opens." data-bn="সাধারণ কোচিং নয়, প্র্যাকটিক্যাল স্কিল: LEARN → PRACTICE → BUILD → WORK। ওয়েটলিস্টে নাম দিন, ভর্তি খুললে সবার আগে মেসেজ পাবেন।">Practical skills, not ordinary coaching: LEARN → PRACTICE → BUILD → WORK. Join the waitlist and we will message you first when enrollment opens.</p>
+        <div class="sel-chips" id="courseChips">
+          <button type="button" class="sel-chip" data-svc="Digital Marketing" data-en="Digital Marketing" data-bn="ডিজিটাল মার্কেটিং">Digital Marketing</button>
+          <button type="button" class="sel-chip" data-svc="CapCut Video Editing" data-en="CapCut Video Editing" data-bn="CapCut ভিডিও এডিটিং">CapCut Video Editing</button>
+          <button type="button" class="sel-chip" data-svc="Graphic Design" data-en="Graphic Design" data-bn="গ্রাফিক ডিজাইন">Graphic Design</button>
+        </div>
+        <div class="field"><label data-en="Your name" data-bn="আপনার নাম">Your name</label><input id="waitName" type="text" autocomplete="name"></div>
+        <button type="button" class="btn btn-main" id="waitSend" data-en="Join Waitlist on WhatsApp →" data-bn="WhatsApp-এ ওয়েটলিস্টে যোগ দিন →">Join Waitlist on WhatsApp →</button>
+      </div>
+      <div class="adv-card glass">
+        <span class="hero-badge glass-in" data-en="Client Portal — Preview" data-bn="ক্লায়েন্ট পোর্টাল — প্রিভিউ">Client Portal — Preview</span>
+        <h3 data-en="Your project, in one place." data-bn="আপনার প্রজেক্ট, এক জায়গায়।">Your project, in one place.</h3>
+        <div class="portal-row"><b data-en="Project tracking" data-bn="প্রজেক্ট ট্র্যাকিং">Project tracking</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
+        <div class="pbar"><i style="width:68%"></i></div>
+        <div class="portal-row"><b data-en="Approvals & revisions" data-bn="অ্যাপ্রুভাল ও রিভিশন">Approvals &amp; revisions</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
+        <div class="portal-row"><b data-en="Reports" data-bn="রিপোর্ট">Reports</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
+        <div class="portal-row"><b data-en="Invoices & payments" data-bn="ইনভয়েস ও পেমেন্ট">Invoices &amp; payments</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
+        <div class="portal-row"><b data-en="Support tickets & files" data-bn="সাপোর্ট টিকিট ও ফাইল">Support tickets &amp; files</b><span data-en="Sample" data-bn="স্যাম্পল">Sample</span></div>
+        <p class="sample-note" data-en="Preview only — sample data shown on this device. Real client access opens with your project." data-bn="শুধু প্রিভিউ — এই ডিভাইসে স্যাম্পল ডেটা দেখানো হচ্ছে। আসল ক্লায়েন্ট অ্যাক্সেস খুলবে আপনার প্রজেক্টের সঙ্গে।">Preview only — sample data shown on this device. Real client access opens with your project.</p>
+      </div>
     </div>
   </div></section>
 
@@ -696,7 +776,11 @@ const FAQ=[
  ["How do we start?","কীভাবে শুরু করব?","Message us on WhatsApp with your page link. We do a free audit first, then suggest a plan — no pressure.","WhatsApp-এ পেজের লিংক পাঠান। আগে ফ্রি অডিট, তারপর প্ল্যানের পরামর্শ — কোনো চাপ নেই।"],
  ["What does it cost?","খরচ কত?","It depends on scope. After the audit we give a clear quotation before any work starts.","স্কোপের উপর নির্ভর করে। অডিটের পর কাজ শুরুর আগেই পরিষ্কার কোটেশন দেব।"],
  ["Are the samples real client work?","স্যাম্পলগুলো কি আসল ক্লায়েন্টের কাজ?","No — they are our own concept demos, labelled honestly. Your work will be made original for your brand.","না — এগুলো আমাদের নিজের কনসেপ্ট ডেমো, সৎভাবে লেবেল করা। আপনার কাজ হবে ব্র্যান্ডের জন্য অরিজিনাল।"],
- ["Do you work outside Bangladesh?","বাংলাদেশের বাইরে কাজ করেন?","Yes — international clients can reach us through this website and email.","হ্যাঁ — আন্তর্জাতিক ক্লায়েন্টরা ওয়েবসাইট আর ইমেইলে যোগাযোগ করতে পারেন।"]
+ ["Do you work outside Bangladesh?","বাংলাদেশের বাইরে কাজ করেন?","Yes — international clients can reach us through this website and email.","হ্যাঁ — আন্তর্জাতিক ক্লায়েন্টরা ওয়েবসাইট আর ইমেইলে যোগাযোগ করতে পারেন।"],
+ ["How long does work take?","কাজে কতদিন লাগে?","It depends on scope. Timeline is agreed clearly before work starts — no vague promises.","স্কোপের উপর নির্ভর করে। কাজ শুরুর আগেই সময়সীমা পরিষ্কারভাবে ঠিক করা হয় — অস্পষ্ট প্রতিশ্রুতি নয়।"],
+ ["Is the Academy open?","অ্যাকাডেমি কি চালু হয়েছে?","Not yet — it is in preparation. Join the waitlist above and we will message you when enrollment opens.","এখনো নয় — প্রস্তুতি চলছে। উপরে ওয়েটলিস্টে নাম দিন, ভর্তি খুললে মেসেজ পাবেন।"],
+ ["Is the portal a real login?","পোর্টাল কি আসল লগইন?","This page shows a labelled preview with sample data. Real client access comes with your project.","এই পেজে লেবেলসহ স্যাম্পল ডেটার প্রিভিউ দেখানো হচ্ছে। আসল ক্লায়েন্ট অ্যাক্সেস আসবে আপনার প্রজেক্টের সঙ্গে।"],
+ ["Can I pick only one service?","শুধু একটা সার্ভিস নেওয়া যাবে?","Yes. Use the scope brief above, pick what you need, and send it on WhatsApp.","হ্যাঁ। উপরের স্কোপ ব্রিফে দরকারি সার্ভিস বেছে WhatsApp-এ পাঠান।"]
 ];
 let lang=localStorage.getItem("zf-lang")||"en";
 const t=(en,bn)=>lang==="bn"?bn:en;
@@ -727,7 +811,7 @@ function render(){
     '<figcaption>'+t(f.en,f.bn)+' · Sample</figcaption></figure>').join("");
   document.getElementById("faq-list").innerHTML=FAQ.map(f=>
     '<details class="glass"><summary>'+t(f[0],f[1])+'</summary><p>'+t(f[2],f[3])+'</p></details>').join("");
-  armMedia(); armCursor(); armLightbox();
+  armMedia(); armCursor(); armLightbox(); if(window.__v10)__v10();
 }
 function armMedia(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{
@@ -855,6 +939,48 @@ function initScroll(rebuild){
 }
 render();
 initScroll(false);
+
+/* ===== v10 advance features ===== */
+(function(){
+  const WA="8801312939169";
+  const openWA=msg=>window.open("https://wa.me/"+WA+"?text="+encodeURIComponent(msg),"_blank","noopener");
+  const chips=[...document.querySelectorAll("#selChips .sel-chip")];
+  const briefBox=document.getElementById("briefBox");
+  function briefText(){
+    const picked=chips.filter(c=>c.classList.contains("on")).map(c=>c.dataset.svc);
+    const goal=document.getElementById("goalSel").selectedOptions[0].dataset.en;
+    const time=document.getElementById("timeSel").selectedOptions[0].dataset.en;
+    return {picked,goal,time};
+  }
+  function updateBrief(){
+    const {picked,goal,time}=briefText();
+    briefBox.textContent = picked.length
+      ? t("Scope brief","স্কোপ ব্রিফ")+"\n• "+t("Services","সার্ভিস")+": "+picked.join(", ")+"\n• "+t("Goal","লক্ষ্য")+": "+goal+"\n• "+t("Timeline","সময়সীমা")+": "+time+"\n"+t("Next: free audit, then a clear quotation. No guessed price.","পরের ধাপ: ফ্রি অডিট, তারপর পরিষ্কার কোটেশন। অনুমান করা দাম নয়।")
+      : t("Tap services above to build your scope brief.","উপরে সার্ভিসে ট্যাপ করে স্কোপ ব্রিফ বানান।");
+  }
+  chips.forEach(c=>c.onclick=()=>{c.classList.toggle("on");updateBrief()});
+  document.getElementById("goalSel").onchange=updateBrief;
+  document.getElementById("timeSel").onchange=updateBrief;
+  document.getElementById("briefSend").onclick=()=>{
+    const {picked,goal,time}=briefText();
+    if(!picked.length){briefBox.textContent=t("Please pick at least one service first.","আগে অন্তত একটা সার্ভিস বেছে নিন।");return}
+    openWA("Hello ZYLTRA FORGE! My scope brief:\nServices: "+picked.join(", ")+"\nGoal: "+goal+"\nTimeline: "+time+"\nPlease do a free audit and send a quotation.");
+  };
+  document.getElementById("auditSend").onclick=()=>{
+    const name=document.getElementById("auditName").value.trim();
+    const page=document.getElementById("auditPage").value.trim();
+    const ch=document.getElementById("auditChallenge").selectedOptions[0].dataset.en;
+    openWA("Hello ZYLTRA FORGE! I want a Free Page Audit."+(name?"\nName/Business: "+name:"")+(page?"\nPage: "+page:"")+"\nBiggest challenge: "+ch);
+  };
+  const courseChips=[...document.querySelectorAll("#courseChips .sel-chip")];
+  courseChips.forEach(c=>c.onclick=()=>c.classList.toggle("on"));
+  document.getElementById("waitSend").onclick=()=>{
+    const name=document.getElementById("waitName").value.trim();
+    const picked=courseChips.filter(c=>c.classList.contains("on")).map(c=>c.dataset.svc);
+    openWA("Hello ZYLTRA FORGE! Add me to the Academy waitlist."+(name?"\nName: "+name:"")+(picked.length?"\nInterested in: "+picked.join(", "):""));
+  };
+  window.__v10=updateBrief; updateBrief();
+})();
 </script>
 </body>
 </html>
