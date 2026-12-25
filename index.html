@@ -51,6 +51,8 @@ h2{font-size:clamp(30px,5vw,44px);line-height:1.16;letter-spacing:-.01em;margin-
 .work{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .work figure{background:linear-gradient(165deg,#12294A,var(--navy));border-radius:16px;overflow:hidden;border:1px solid rgba(255,201,60,.16)}
 .work video,.work img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.work figure.wide{grid-column:span 2}
+.work figure.wide video{aspect-ratio:16/9}
 .work figcaption{padding:12px 14px;font-size:14px;font-weight:600;color:var(--cream)}
 .work figcaption span{color:var(--yellow);display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:3px}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
@@ -279,10 +281,10 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 <div class="float"><a class="wa" href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp</a><a class="ms" href="https://m.me/zyltaforge" target="_blank" rel="noopener">Messenger</a></div>
 
 <script>
-const vids=[["sample-01","Video Editing"],["sample-02","Facebook Ads"],["sample-03","Social Media"],["sample-04","Branding"],["sample-05","Website"],["sample-06","Flutter App"],["sample-07","Automation"],["sample-08","Claude AI Video"],["sample-09","Graphic Design"],["sample-10","Content"],["sample-11","Interior Promo"],["sample-12","Restaurant Promo"]];
-const des=[["design-01","Restaurant Poster"],["design-02","Fashion Poster"],["design-03","Logo / Branding"],["design-04","Real Estate"],["design-05","Social Post"],["design-06","Logo / Branding"],["design-07","Education Poster"],["design-08","Social Post"],["design-09","Interior Poster"],["design-10","Logo / Branding"],["design-11","Social Post"],["design-12","Travel Poster"]];
+const vids=[["talking-head-reels-demo","Talking Head Reels — Demo Edit"],["creation-interior-demo","Creation Interior — Demo"],["agency-reel-demo","Agency Reel — Demo Edit"]];
+const des=[];
 const grid=document.getElementById('workGrid');
-vids.forEach(v=>{grid.innerHTML+='<figure data-k="video"><video src="assets/'+v[0]+'.mp4" muted loop playsinline preload="metadata" onmouseover="this.play()" onmouseout="this.pause()" onclick="this.paused?this.play():this.pause()"></video><figcaption>'+v[1]+'<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>'});
+vids.forEach(v=>{grid.innerHTML+='<figure data-k="video"'+(v[0].indexOf('demo')>-1?' class="wide"':'')+'><video src="assets/'+v[0]+'.mp4" '+(v[0].indexOf('demo')>-1?'controls ':'muted loop ')+'playsinline preload="metadata"'+(v[0].indexOf('demo')>-1?'':' onmouseover="this.play()" onmouseout="this.pause()" onclick="this.paused?this.play():this.pause()"')+'></video><figcaption>'+v[1]+'<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>'});
 des.forEach(d=>{grid.innerHTML+='<figure data-k="design"><img src="assets/'+d[0]+'.jpg" alt="'+d[1]+' concept design" loading="lazy"><figcaption>'+d[1]+'<span>Concept Design · Demo Brand</span></figcaption></figure>'});
 function filt(btn,k){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
 document.querySelectorAll('#workGrid figure').forEach(f=>f.style.display=(k==='all'||f.dataset.k===k)?'':'none')}
