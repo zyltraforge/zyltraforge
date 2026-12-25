@@ -48,13 +48,18 @@ h2{font-size:clamp(30px,5vw,44px);line-height:1.16;letter-spacing:-.01em;margin-
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px}
 .filters button{border:1px solid rgba(255,201,60,.55);background:transparent;color:var(--cream);padding:11px 22px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;min-height:46px;font-family:inherit}
 .filters button.on{background:linear-gradient(135deg,var(--orange),var(--orange2));border-color:var(--orange);color:#fff}
-.work{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
-.work figure{background:linear-gradient(165deg,#12294A,var(--navy));border-radius:16px;overflow:hidden;border:1px solid rgba(255,201,60,.16)}
-.work video,.work img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
-.work figure.wide{grid-column:span 2}
-.work figure.wide video{aspect-ratio:16/9}
+.worksplit{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.workcol h3{color:var(--cream);font-size:22px;margin-bottom:6px}
+.workcol .colsub{color:rgba(255,247,234,.72);font-size:14px;margin-bottom:18px}
+.reelgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.ytgrid{display:grid;grid-template-columns:1fr;gap:16px}
+.work figure{background:linear-gradient(165deg,#12294A,var(--navy));border-radius:16px;overflow:hidden;border:1px solid rgba(255,201,60,.16);margin:0}
+.reelgrid figure{border-radius:26px;border:2px solid rgba(255,247,234,.28);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.reelgrid video{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+.ytgrid video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#000}
 .work figcaption{padding:12px 14px;font-size:14px;font-weight:600;color:var(--cream)}
 .work figcaption span{color:var(--yellow);display:block;font-size:12px;letter-spacing:.06em;text-transform:uppercase;font-weight:700;margin-top:3px}
+@media(max-width:760px){.worksplit{grid-template-columns:1fr}.reelgrid{grid-template-columns:1fr 1fr}}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .step{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border-radius:20px;padding:28px;border:1px solid #E7DDC8}
 .step i{font-style:normal;font-weight:800;color:var(--orange);font-size:14px;letter-spacing:.1em}
@@ -146,12 +151,18 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 <p class="kicker rv"><span data-en>Sample work</span><span data-bn>স্যাম্পল কাজ</span></p>
 <h2 class="rv"><span data-en>Concept work that shows <em>the standard</em></span><span data-bn>কনসেপ্ট কাজেই বুঝুন <em>মানটা</em></span></h2>
 <p class="lead rv"><span data-en>Sample / concept demos made by ZYLTRA FORGE to show style and quality — not client case studies. Like a direction? Tell us, and we build one made for your brand, not a copy.</span><span data-bn>স্টাইল আর মান দেখাতে ZYLTRA FORGE-এর বানানো স্যাম্পল / কনসেপ্ট ডেমো — ক্লায়েন্ট কেস স্টাডি নয়। কোনো দিক পছন্দ হলে বলুন, আপনার ব্র্যান্ডের জন্য আলাদা করে বানাব, copy নয়।</span></p>
-<div class="filters">
-<button class="on" onclick="filt(this,'all')"><span data-en>All</span><span data-bn>সব</span></button>
-<button onclick="filt(this,'video')"><span data-en>Videos</span><span data-bn>ভিডিও</span></button>
-<button onclick="filt(this,'design')"><span data-en>Designs</span><span data-bn>ডিজাইন</span></button>
+<div class="work worksplit">
+<div class="workcol">
+<h3><span data-en>Reels</span><span data-bn>রিলস</span></h3>
+<p class="colsub"><span data-en>Vertical 9:16 — Facebook &amp; Instagram Reels frame</span><span data-bn>ভার্টিক্যাল 9:16 — Facebook ও Instagram Reels ফ্রেম</span></p>
+<div class="reelgrid" id="reelGrid"></div>
 </div>
-<div class="work" id="workGrid"></div>
+<div class="workcol">
+<h3><span data-en>YouTube</span><span data-bn>ইউটিউব</span></h3>
+<p class="colsub"><span data-en>Wide 16:9 — YouTube frame</span><span data-bn>ওয়াইড 16:9 — YouTube ফ্রেম</span></p>
+<div class="ytgrid" id="ytGrid"></div>
+</div>
+</div>
 </div></section>
 
 <section class="light" id="process"><div class="wrap">
@@ -281,13 +292,11 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 <div class="float"><a class="wa" href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp</a><a class="ms" href="https://m.me/zyltaforge" target="_blank" rel="noopener">Messenger</a></div>
 
 <script>
-const vids=[["talking-head-reels-demo","Talking Head Reels — Demo Edit"],["creation-interior-demo","Creation Interior — Demo"],["agency-reel-demo","Agency Reel — Demo Edit"]];
-const des=[];
-const grid=document.getElementById('workGrid');
-vids.forEach(v=>{grid.innerHTML+='<figure data-k="video"'+(v[0].indexOf('demo')>-1?' class="wide"':'')+'><video src="assets/'+v[0]+'.mp4" '+(v[0].indexOf('demo')>-1?'controls ':'muted loop ')+'playsinline preload="metadata"'+(v[0].indexOf('demo')>-1?'':' onmouseover="this.play()" onmouseout="this.pause()" onclick="this.paused?this.play():this.pause()"')+'></video><figcaption>'+v[1]+'<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>'});
-des.forEach(d=>{grid.innerHTML+='<figure data-k="design"><img src="assets/'+d[0]+'.jpg" alt="'+d[1]+' concept design" loading="lazy"><figcaption>'+d[1]+'<span>Concept Design · Demo Brand</span></figcaption></figure>'});
-function filt(btn,k){document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');
-document.querySelectorAll('#workGrid figure').forEach(f=>f.style.display=(k==='all'||f.dataset.k===k)?'':'none')}
+const reels=[["creation-interior-demo","Creation Interior — Demo"],["agency-reel-demo","Agency Reel — Demo Edit"]];
+const yts=[["talking-head-reels-demo","Talking Head Reels — Demo Edit"],["youtube-story-demo","বাবার পুরোনো জুতো — Story Demo (excerpt)"]];
+const reelGrid=document.getElementById('reelGrid'),ytGrid=document.getElementById('ytGrid');
+reels.forEach(v=>{reelGrid.innerHTML+='<figure><video src="assets/'+v[0]+'.mp4" controls playsinline preload="metadata"></video><figcaption>'+v[1]+'<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>'});
+yts.forEach(v=>{ytGrid.innerHTML+='<figure><video src="assets/'+v[0]+'.mp4" controls playsinline preload="metadata"></video><figcaption>'+v[1]+'<span>Sample Demo · ZYLTRA FORGE</span></figcaption></figure>'});
 /* language */
 function setLang(l){document.documentElement.lang=l;document.getElementById('langBtn').textContent=l==='bn'?'English':'বাংলা';try{localStorage.setItem('zf-lang',l)}catch(e){}}
 function toggleLang(){setLang(document.documentElement.lang==='bn'?'en':'bn')}
