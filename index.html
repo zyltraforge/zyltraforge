@@ -84,8 +84,41 @@ h2{font-size:clamp(30px,5vw,44px);line-height:1.16;letter-spacing:-.01em;margin-
 .audit h2{color:#fff}.audit h2 em{background:linear-gradient(92deg,#fff,#FFE9C9);-webkit-background-clip:text;background-clip:text}
 .audit p{color:#FFF3E2;max-width:58ch;margin-bottom:24px;font-size:18px}
 .audit .kicker{color:#FFE9C9}
-.pack{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
-.pack .card.hot{border:2px solid var(--orange)}
+.pack{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch;margin-top:18px}
+.pkg{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,rgba(255,255,255,.86),rgba(255,247,234,.58));backdrop-filter:blur(16px) saturate(1.25);-webkit-backdrop-filter:blur(16px) saturate(1.25);border:1px solid rgba(255,255,255,.85);border-radius:26px;padding:30px 28px;box-shadow:0 14px 36px rgba(16,35,63,.10),inset 0 1px 0 rgba(255,255,255,.95);transition:transform .2s,box-shadow .2s}
+.pkg:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(253,128,46,.18),inset 0 1px 0 rgba(255,255,255,.95)}
+.pkg.hot{background:linear-gradient(165deg,rgba(16,35,63,.96),rgba(6,14,26,.97));color:var(--cream);border:2px solid var(--orange);box-shadow:0 22px 50px rgba(10,22,40,.34),0 0 0 5px rgba(253,128,46,.12)}
+.pkg .tier{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--orange)}
+.pkg.hot .tier{color:var(--yellow)}
+.pkg h3{font-size:25px;line-height:1.2;margin:8px 0 8px}
+.pkg .forwho{color:var(--mutd);font-size:15px;min-height:48px}
+.pkg.hot .forwho{color:var(--mut)}
+.pkg .pop{position:absolute;top:-15px;left:50%;transform:translateX(-50%);white-space:nowrap;background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--navy);font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:7px 16px;border-radius:999px;box-shadow:0 8px 20px rgba(253,128,46,.4)}
+.pkg .quote{margin:18px 0 4px;padding:18px 0 16px;border-top:1px solid rgba(90,106,130,.22);border-bottom:1px solid rgba(90,106,130,.22)}
+.pkg.hot .quote{border-color:rgba(255,201,60,.28)}
+.pkg .quote b{display:block;font-size:27px;line-height:1.15;letter-spacing:-.01em}
+.pkg .quote span{color:var(--mutd);font-size:14px;font-weight:600}
+.pkg.hot .quote span{color:var(--mut)}
+.pkg ul{list-style:none;margin:18px 0 6px;flex:1}
+.pkg li{padding:7px 0 7px 30px;position:relative;color:#33465F;font-size:15.5px}
+.pkg.hot li{color:#EAF1FB}
+.pkg li:before{content:"✓";position:absolute;left:0;top:5px;width:20px;height:20px;border-radius:50%;background:rgba(253,128,46,.14);color:var(--orange2);font-weight:800;font-size:13px;line-height:20px;text-align:center}
+.pkg.hot li:before{background:rgba(255,201,60,.18);color:var(--yellow)}
+.pkg li.off{color:#9AA8BC}
+.pkg li.off:before{content:"—";background:rgba(90,106,130,.10);color:#9AA8BC}
+.pkg .meta{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0 20px}
+.pkg .meta div{background:rgba(255,255,255,.62);border:1px solid rgba(231,221,200,.9);border-radius:16px;padding:12px 14px}
+.pkg.hot .meta div{background:rgba(255,247,234,.07);border-color:rgba(255,201,60,.25)}
+.pkg .meta small{display:block;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);margin-bottom:3px}
+.pkg.hot .meta small{color:var(--yellow)}
+.pkg .meta strong{display:block;font-size:14px;line-height:1.35}
+.pkg .btn{display:block;text-align:center;width:100%}
+.pkg .btn.ghost2{background:transparent;border:1.5px solid var(--orange);color:var(--orange2);box-shadow:none}
+.pkg .btn.ghost2:hover{background:rgba(253,128,46,.08)}
+.packnote{margin-top:26px;text-align:center;color:var(--mutd);font-size:15px}
+.packnote a{color:var(--orange2);font-weight:800}
+@media(max-width:900px){.pack{grid-template-columns:1fr;max-width:520px;margin-left:auto;margin-right:auto}.pkg .forwho{min-height:0}.pkg.hot{order:-1}}
+@media(max-width:420px){.pkg{padding:26px 20px}.pkg .meta{gap:10px}}
 .price{color:var(--mutd);font-size:14px;margin-top:16px;font-weight:700}
 .panel{background:linear-gradient(165deg,rgba(16,35,63,.88),rgba(6,14,26,.92));border:1px solid rgba(255,201,60,.28);border-radius:24px;padding:32px;margin-bottom:24px;box-shadow:inset 0 1px 0 rgba(255,247,234,.08),0 16px 40px rgba(0,0,0,.28)}
 .light .panel{background:linear-gradient(165deg,#FFFFFF,#FFF6E6);border-color:#E7DDC8;box-shadow:0 10px 30px rgba(16,35,63,.08)}
@@ -214,13 +247,67 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 
 <section class="light" id="packages"><div class="wrap">
 <p class="kicker rv"><span data-en>Packages</span><span data-bn>প্যাকেজ</span></p>
-<h2 class="rv"><span data-en>Start where <em>your business is</em></span><span data-bn>আপনার ব্যবসা যেখানে, <em>সেখান থেকেই শুরু</em></span></h2>
-<p class="lead rv"><span data-en>Simple ways to work together. Message for a quote based on your exact needs — priced per project, no hidden costs.</span><span data-bn>একসঙ্গে কাজের সহজ উপায়। আপনার ঠিক দরকার অনুযায়ী quote পেতে মেসেজ করুন — প্রজেক্ট অনুযায়ী দাম, লুকানো খরচ নয়।</span></p>
+<h2 class="rv"><span data-en>Pick a package, <em>like Fiverr — but simpler</em></span><span data-bn>Fiverr-এর মতো package বাছুন, <em>আরও সহজে</em></span></h2>
+<p class="lead rv"><span data-en>Three clear tiers. No invented prices — every package starts with a free audit, then you get a quotation for your exact scope before any work begins.</span><span data-bn>তিনটা পরিষ্কার tier। বানানো দাম নয় — প্রতিটা package শুরু হয় free audit দিয়ে, তারপর কাজ শুরুর আগেই আপনার ঠিক scope অনুযায়ী quotation পাবেন।</span></p>
 <div class="pack">
-<div class="card rv"><h3>Brand Starter</h3><p><span data-en>For new businesses, or a logo that no longer matches your quality.</span><span data-bn>নতুন ব্যবসার জন্য, বা মানের সঙ্গে না মেলা লোগোর জন্য।</span></p><ul><li>Logo &amp; identity</li><li>Brand colours &amp; fonts</li><li>Page profile &amp; cover</li><li>Business card</li></ul><p class="price"><span data-en>Priced per project — message for a quote</span><span data-bn>প্রজেক্ট অনুযায়ী দাম — quote পেতে মেসেজ করুন</span></p></div>
-<div class="card hot rv"><h3>Monthly Growth</h3><p><span data-en>For businesses that post regularly and want every post to look like a brand.</span><span data-bn>যারা নিয়মিত পোস্ট করেন আর প্রতিটা পোস্ট ব্র্যান্ডের মতো চান।</span></p><ul><li>Monthly content pack</li><li>Video editing</li><li>Ad campaigns</li><li>Page automation</li></ul><p class="price"><span data-en>Monthly plan — message for details</span><span data-bn>মাসিক প্ল্যান — বিস্তারিত জানতে মেসেজ করুন</span></p></div>
-<div class="card rv"><h3>Website &amp; System</h3><p><span data-en>For businesses ready to sell online with a proper system.</span><span data-bn>ঠিকঠাক সিস্টেমে অনলাইনে বিক্রির জন্য তৈরি ব্যবসার জন্য।</span></p><ul><li>Business website</li><li>WhatsApp ordering</li><li>Client portal demo</li><li>Automation setup</li></ul><p class="price"><span data-en>Priced per project — message for a quote</span><span data-bn>প্রজেক্ট অনুযায়ী দাম — quote পেতে মেসেজ করুন</span></p></div>
-</div></div></section>
+<div class="pkg rv">
+<p class="tier">Basic</p><h3>Brand Starter</h3>
+<p class="forwho"><span data-en>For new businesses, or a logo that no longer matches your quality.</span><span data-bn>নতুন ব্যবসার জন্য, বা মানের সঙ্গে না মেলা লোগোর জন্য।</span></p>
+<div class="quote"><b>Quotation</b><span><span data-en>after free audit · no hidden costs</span><span data-bn>free audit-এর পর · লুকানো খরচ নয়</span></span></div>
+<ul>
+<li><span data-en>Logo &amp; identity</span><span data-bn>লোগো ও identity</span></li>
+<li><span data-en>Brand colours &amp; fonts</span><span data-bn>ব্র্যান্ডের রং ও font</span></li>
+<li><span data-en>Page profile &amp; cover</span><span data-bn>পেজের profile ও cover</span></li>
+<li><span data-en>Business card design</span><span data-bn>বিজনেস কার্ড ডিজাইন</span></li>
+<li class="off"><span data-en>Monthly content &amp; ads</span><span data-bn>মাসিক content ও ads</span></li>
+<li class="off"><span data-en>Website &amp; automation</span><span data-bn>ওয়েবসাইট ও automation</span></li>
+</ul>
+<div class="meta">
+<div><small>◷ <span data-en>Delivery</span><span data-bn>ডেলিভারি</span></small><strong><span data-en>Confirmed in scope</span><span data-bn>Scope-এ নিশ্চিত করা হবে</span></strong></div>
+<div><small>↻ <span data-en>Revisions</span><span data-bn>Revision</span></small><strong><span data-en>Included, agreed in scope</span><span data-bn>Scope অনুযায়ী included</span></strong></div>
+</div>
+<a class="btn ghost2" href="https://wa.me/8801312939169?text=Hi%20ZYLTRA%20FORGE%2C%20I%20want%20the%20Basic%20(Brand%20Starter)%20package.%20Please%20do%20my%20free%20audit%20and%20send%20a%20quotation." target="_blank" rel="noopener"><span data-en>Start Basic on WhatsApp</span><span data-bn>WhatsApp-এ Basic শুরু করুন</span></a>
+</div>
+<div class="pkg hot rv">
+<span class="pop"><span data-en>★ Most popular</span><span data-bn>★ সবচেয়ে জনপ্রিয়</span></span>
+<p class="tier">Standard</p><h3>Monthly Growth</h3>
+<p class="forwho"><span data-en>For businesses that post regularly and want every post to look like a brand.</span><span data-bn>যারা নিয়মিত পোস্ট করেন আর প্রতিটা পোস্ট ব্র্যান্ডের মতো চান।</span></p>
+<div class="quote"><b>Quotation</b><span><span data-en>monthly plan · after free audit</span><span data-bn>মাসিক প্ল্যান · free audit-এর পর</span></span></div>
+<ul>
+<li><span data-en>Monthly content pack</span><span data-bn>মাসিক content pack</span></li>
+<li><span data-en>Video editing</span><span data-bn>ভিডিও এডিটিং</span></li>
+<li><span data-en>Ad campaigns</span><span data-bn>Ad campaign</span></li>
+<li><span data-en>Page automation</span><span data-bn>পেজ automation</span></li>
+<li><span data-en>Monthly report in simple Bangla</span><span data-bn>সহজ বাংলায় মাসিক report</span></li>
+<li class="off"><span data-en>Website &amp; client portal</span><span data-bn>ওয়েবসাইট ও client portal</span></li>
+</ul>
+<div class="meta">
+<div><small>◷ <span data-en>Delivery</span><span data-bn>ডেলিভারি</span></small><strong><span data-en>Monthly cycle, in scope</span><span data-bn>মাসিক cycle, scope অনুযায়ী</span></strong></div>
+<div><small>↻ <span data-en>Revisions</span><span data-bn>Revision</span></small><strong><span data-en>Included, agreed in scope</span><span data-bn>Scope অনুযায়ী included</span></strong></div>
+</div>
+<a class="btn" href="https://wa.me/8801312939169?text=Hi%20ZYLTRA%20FORGE%2C%20I%20want%20the%20Standard%20(Monthly%20Growth)%20package.%20Please%20do%20my%20free%20audit%20and%20send%20a%20quotation." target="_blank" rel="noopener"><span data-en>Start Standard on WhatsApp</span><span data-bn>WhatsApp-এ Standard শুরু করুন</span></a>
+</div>
+<div class="pkg rv">
+<p class="tier">Premium</p><h3>Website &amp; System</h3>
+<p class="forwho"><span data-en>For businesses ready to sell online with a proper system.</span><span data-bn>ঠিকঠাক সিস্টেমে অনলাইনে বিক্রির জন্য তৈরি ব্যবসার জন্য।</span></p>
+<div class="quote"><b>Quotation</b><span><span data-en>after free audit · no hidden costs</span><span data-bn>free audit-এর পর · লুকানো খরচ নয়</span></span></div>
+<ul>
+<li><span data-en>Business website</span><span data-bn>বিজনেস ওয়েবসাইট</span></li>
+<li><span data-en>WhatsApp ordering</span><span data-bn>WhatsApp-এ অর্ডার</span></li>
+<li><span data-en>Client portal demo</span><span data-bn>Client portal demo</span></li>
+<li><span data-en>Automation setup</span><span data-bn>Automation setup</span></li>
+<li><span data-en>Bangla / English website</span><span data-bn>বাংলা / English ওয়েবসাইট</span></li>
+<li><span data-en>Launch support</span><span data-bn>Launch support</span></li>
+</ul>
+<div class="meta">
+<div><small>◷ <span data-en>Delivery</span><span data-bn>ডেলিভারি</span></small><strong><span data-en>Confirmed in scope</span><span data-bn>Scope-এ নিশ্চিত করা হবে</span></strong></div>
+<div><small>↻ <span data-en>Revisions</span><span data-bn>Revision</span></small><strong><span data-en>Included, agreed in scope</span><span data-bn>Scope অনুযায়ী included</span></strong></div>
+</div>
+<a class="btn ghost2" href="https://wa.me/8801312939169?text=Hi%20ZYLTRA%20FORGE%2C%20I%20want%20the%20Premium%20(Website%20%26%20System)%20package.%20Please%20do%20my%20free%20audit%20and%20send%20a%20quotation." target="_blank" rel="noopener"><span data-en>Start Premium on WhatsApp</span><span data-bn>WhatsApp-এ Premium শুরু করুন</span></a>
+</div>
+</div>
+<p class="packnote rv"><span data-en>Need something custom, or not sure which tier fits?</span><span data-bn>Custom কিছু দরকার, বা কোন tier ঠিক বুঝতে পারছেন না?</span> <a href="https://wa.me/8801312939169?text=AUDIT" target="_blank" rel="noopener"><span data-en>Claim the free audit first →</span><span data-bn>আগে free audit নিন →</span></a></p>
+</div></section>
 
 <section class="light" id="academy" style="padding-top:0"><div class="wrap">
 <p class="kicker rv">ZYLTRA FORGE Academy</p>
