@@ -1,0 +1,450 @@
+{
+ "design": {
+  "cream": "#FFF7EA",
+  "fontSize": 17,
+  "navy": "#0A1628",
+  "orange": "#FD802E",
+  "radius": 20,
+  "yellow": "#FFC93C"
+ },
+ "faq": [
+  {
+   "a_bn": "WhatsApp-এ মেসেজ করে আপনার ব্যবসার কথা বলুন। দরকার হলে প্রশ্ন করব, তারপর কাজ শুরুর আগে পরিষ্কার scope আর সময় জানাব।",
+   "a_en": "Message us on WhatsApp and tell us about your business. We reply with questions if needed, then a clear scope and timeline before work begins.",
+   "q_bn": "প্রজেক্ট কীভাবে শুরু করব?",
+   "q_en": "How do I start a project?"
+  },
+  {
+   "a_bn": "অবশ্যই। বেশিরভাগ ব্যবসার নতুন লোগো লাগে না — লাগে একই ধাঁচের পোস্ট, ভালো ভিডিও আর মানানসই অ্যাড।",
+   "a_en": "Absolutely. Most businesses don't need a new logo — they need consistent posts, better videos and ads that match what they already have.",
+   "q_bn": "আমার লোগো আছে। তবু সাহায্য করতে পারবেন?",
+   "q_en": "I already have a logo. Can you still help?"
+  },
+  {
+   "a_bn": "প্রজেক্টের উপর নির্ভর করে। কী দরকার জানালে আগেই সৎ quote পাবেন, এগোতেই হবে এমন বাধ্যবাধকতা নেই।",
+   "a_en": "It depends on the project. Message us with what you need and you get an honest quote upfront, with no obligation to proceed.",
+   "q_bn": "খরচ কত?",
+   "q_en": "How much does it cost?"
+  },
+  {
+   "a_bn": "হ্যাঁ — বাংলাদেশ আগে, আন্তর্জাতিক ক্লায়েন্টও স্বাগতম। সবকিছু অনলাইনে হয়।",
+   "a_en": "Yes — Bangladesh first, and international clients are welcome. Everything is handled online.",
+   "q_bn": "বাংলাদেশের বাইরে কাজ করেন?",
+   "q_en": "Do you work outside Bangladesh?"
+  },
+  {
+   "a_bn": "প্রস্তুতিতে আছে, এখনো চালু হয়নি। উপরের waitlist-এ যোগ দিন, চালু হলে জানাব। ফি বা তারিখ এখনো ঘোষণা হয়নি।",
+   "a_en": "It is in preparation, not launched yet. Join the waitlist above and we will inform you at launch. No fees or dates announced yet.",
+   "q_bn": "Academy কবে চালু হবে?",
+   "q_en": "When does the Academy launch?"
+  }
+ ],
+ "folders": [
+  {
+   "id": "all",
+   "label_bn": "সব কাজ",
+   "label_en": "All Work"
+  },
+  {
+   "id": "business",
+   "label_bn": "বিজনেস ভিডিও",
+   "label_en": "Business Videos"
+  },
+  {
+   "id": "ai",
+   "label_bn": "AI ভিডিও",
+   "label_en": "AI Video"
+  },
+  {
+   "id": "travel",
+   "label_bn": "ট্রাভেল",
+   "label_en": "Travel"
+  },
+  {
+   "id": "interior",
+   "label_bn": "ইন্টেরিয়র",
+   "label_en": "Interior"
+  }
+ ],
+ "hero": {
+  "badge_bn": "নতুন ব্যবসায়িক প্রজেক্ট নিচ্ছি",
+  "badge_en": "Now taking new business projects",
+  "cta2_bn": "ক্লায়েন্ট কনসেপ্ট দেখুন",
+  "cta2_en": "See client concepts",
+  "cta_bn": "WhatsApp-এ মেসেজ করুন",
+  "cta_en": "Message on WhatsApp",
+  "sub_bn": "সোশ্যাল মিডিয়া, অ্যাড, ভিডিও, ব্র্যান্ডিং, ওয়েবসাইট, অ্যাপ আর অটোমেশন — বাংলাদেশের ব্যবসার জন্য একটাই সিস্টেম, যা কাস্টমার মনে রাখবে। Building What's Next.",
+  "sub_en": "Social media, ads, video, branding, website, app and automation for businesses in Bangladesh — one consistent system your customers remember. Building What's Next.",
+  "tags": [
+   "Branding",
+   "Social Media",
+   "Video",
+   "Ads",
+   "Website",
+   "App",
+   "Automation",
+   "AI Video"
+  ],
+  "title_bn": "আপনার ব্যবসাকে প্রফেশনাল দেখাতে আর *নজরে আনতে* সাহায্য করি।",
+  "title_en": "We help businesses look professional and *get noticed.*"
+ },
+ "packages": [
+  {
+   "cta_bn": "WhatsApp-এ Basic শুরু করুন",
+   "cta_en": "Start Basic on WhatsApp",
+   "delivery_bn": "Scope-এ নিশ্চিত করা হবে",
+   "delivery_en": "Confirmed in scope",
+   "features": [
+    {
+     "included": true,
+     "text_bn": "লোগো ও identity",
+     "text_en": "Logo & identity"
+    },
+    {
+     "included": true,
+     "text_bn": "ব্র্যান্ডের রং ও font",
+     "text_en": "Brand colours & fonts"
+    },
+    {
+     "included": true,
+     "text_bn": "পেজের profile ও cover",
+     "text_en": "Page profile & cover"
+    },
+    {
+     "included": true,
+     "text_bn": "বিজনেস কার্ড ডিজাইন",
+     "text_en": "Business card design"
+    },
+    {
+     "included": false,
+     "text_bn": "মাসিক content ও ads",
+     "text_en": "Monthly content & ads"
+    },
+    {
+     "included": false,
+     "text_bn": "ওয়েবসাইট ও automation",
+     "text_en": "Website & automation"
+    }
+   ],
+   "forwho_bn": "নতুন ব্যবসার জন্য, বা মানের সঙ্গে না মেলা লোগোর জন্য।",
+   "forwho_en": "For new businesses, or a logo that no longer matches your quality.",
+   "hot": false,
+   "name": "Brand Starter",
+   "quote": "Quotation",
+   "quoteSub_bn": "free audit-এর পর · লুকানো খরচ নয়",
+   "quoteSub_en": "after free audit · no hidden costs",
+   "revisions_bn": "Scope অনুযায়ী included",
+   "revisions_en": "Included, agreed in scope",
+   "tier": "Basic"
+  },
+  {
+   "cta_bn": "WhatsApp-এ Standard শুরু করুন",
+   "cta_en": "Start Standard on WhatsApp",
+   "delivery_bn": "মাসিক cycle, scope অনুযায়ী",
+   "delivery_en": "Monthly cycle, in scope",
+   "features": [
+    {
+     "included": true,
+     "text_bn": "মাসিক content pack",
+     "text_en": "Monthly content pack"
+    },
+    {
+     "included": true,
+     "text_bn": "ভিডিও এডিটিং",
+     "text_en": "Video editing"
+    },
+    {
+     "included": true,
+     "text_bn": "Ad campaign",
+     "text_en": "Ad campaigns"
+    },
+    {
+     "included": true,
+     "text_bn": "পেজ automation",
+     "text_en": "Page automation"
+    },
+    {
+     "included": true,
+     "text_bn": "সহজ বাংলায় মাসিক report",
+     "text_en": "Monthly report in simple Bangla"
+    },
+    {
+     "included": false,
+     "text_bn": "ওয়েবসাইট ও client portal",
+     "text_en": "Website & client portal"
+    }
+   ],
+   "forwho_bn": "যারা নিয়মিত পোস্ট করেন আর প্রতিটা পোস্ট ব্র্যান্ডের মতো চান।",
+   "forwho_en": "For businesses that post regularly and want every post to look like a brand.",
+   "hot": true,
+   "name": "Monthly Growth",
+   "quote": "Quotation",
+   "quoteSub_bn": "মাসিক প্ল্যান · free audit-এর পর",
+   "quoteSub_en": "monthly plan · after free audit",
+   "revisions_bn": "Scope অনুযায়ী included",
+   "revisions_en": "Included, agreed in scope",
+   "tier": "Standard"
+  },
+  {
+   "cta_bn": "WhatsApp-এ Premium শুরু করুন",
+   "cta_en": "Start Premium on WhatsApp",
+   "delivery_bn": "Scope-এ নিশ্চিত করা হবে",
+   "delivery_en": "Confirmed in scope",
+   "features": [
+    {
+     "included": true,
+     "text_bn": "বিজনেস ওয়েবসাইট",
+     "text_en": "Business website"
+    },
+    {
+     "included": true,
+     "text_bn": "WhatsApp-এ অর্ডার",
+     "text_en": "WhatsApp ordering"
+    },
+    {
+     "included": true,
+     "text_bn": "Client portal demo",
+     "text_en": "Client portal demo"
+    },
+    {
+     "included": true,
+     "text_bn": "Automation setup",
+     "text_en": "Automation setup"
+    },
+    {
+     "included": true,
+     "text_bn": "বাংলা / English ওয়েবসাইট",
+     "text_en": "Bangla / English website"
+    },
+    {
+     "included": true,
+     "text_bn": "Launch support",
+     "text_en": "Launch support"
+    }
+   ],
+   "forwho_bn": "ঠিকঠাক সিস্টেমে অনলাইনে বিক্রির জন্য তৈরি ব্যবসার জন্য।",
+   "forwho_en": "For businesses ready to sell online with a proper system.",
+   "hot": false,
+   "name": "Website & System",
+   "quote": "Quotation",
+   "quoteSub_bn": "free audit-এর পর · লুকানো খরচ নয়",
+   "quoteSub_en": "after free audit · no hidden costs",
+   "revisions_bn": "Scope অনুযায়ী included",
+   "revisions_en": "Included, agreed in scope",
+   "tier": "Premium"
+  }
+ ],
+ "services": [
+  {
+   "bullets": [
+    "Content planning",
+    "Post design",
+    "Caption writing",
+    "Monthly packs"
+   ],
+   "desc_bn": "প্রতি সপ্তাহে সক্রিয়, ব্র্যান্ডের মতো দেখতে পেজ।",
+   "desc_en": "A page that stays active and looks like a brand, every week.",
+   "short": "Social Media",
+   "title": "Social Media Management"
+  },
+  {
+   "bullets": [
+    "Audience targeting",
+    "Ad creative",
+    "Lead campaigns",
+    "Clear reporting"
+   ],
+   "desc_bn": "শুধু রিচ নয়, অর্ডার আর লিডের জন্য অ্যাড।",
+   "desc_en": "Ads built for orders and leads, not just reach.",
+   "short": "Meta Ads",
+   "title": "Meta / Facebook Ads"
+  },
+  {
+   "bullets": [
+    "Reels & Shorts",
+    "Motion graphics",
+    "Captions & hooks",
+    "Thumbnails"
+   ],
+   "desc_bn": "মোশন, সাউন্ড আর গল্পসহ স্ক্রল-থামানো শর্ট ভিডিও।",
+   "desc_en": "Scroll-stopping short videos with motion, sound and story.",
+   "short": "Video Editing",
+   "title": "Video Editing"
+  },
+  {
+   "bullets": [
+    "Content ideas",
+    "Script writing",
+    "Monthly calendar",
+    "Trend research"
+   ],
+   "desc_bn": "সিস্টেমসহ কনটেন্ট — আইডিয়া, স্ক্রিপ্ট আর ক্যালেন্ডার।",
+   "desc_en": "Content with a system — ideas, scripts and a calendar.",
+   "short": "Content Creation",
+   "title": "Content Creation"
+  },
+  {
+   "bullets": [
+    "Posters & print",
+    "Social posts",
+    "Ad creatives",
+    "Cover design"
+   ],
+   "desc_bn": "ক্লিক পাওয়া পোস্টার আর সোশ্যাল ডিজাইন।",
+   "desc_en": "Posters and social design that get clicked.",
+   "short": "Graphic Design",
+   "title": "Graphic Design"
+  },
+  {
+   "bullets": [
+    "Logo & identity",
+    "Colour palette",
+    "All social accounts, one look",
+    "Brand guidelines"
+   ],
+   "desc_bn": "এক নজরে চেনা যায় এমন সম্পূর্ণ লুক।",
+   "desc_en": "A complete look customers recognise instantly.",
+   "short": "Branding",
+   "title": "Branding"
+  },
+  {
+   "bullets": [
+    "Business websites",
+    "Landing pages",
+    "WhatsApp ordering",
+    "Bangla / English"
+   ],
+   "desc_bn": "দ্রুত, মোবাইল-ফার্স্ট ওয়েবসাইট যা আস্থা বিক্রি করে।",
+   "desc_en": "A fast, mobile-first website that sells trust.",
+   "short": "Website",
+   "title": "Website Development"
+  },
+  {
+   "bullets": [
+    "Android & iOS",
+    "Business apps",
+    "Brand-matched UI",
+    "Launch support"
+   ],
+   "desc_bn": "আপনার অ্যাপ, আপনার ব্র্যান্ড — এক বিল্ডে Android ও iOS।",
+   "desc_en": "Your app, your brand — Android and iOS from one build.",
+   "short": "Flutter App",
+   "title": "Flutter App Development"
+  },
+  {
+   "bullets": [
+    "Instant replies",
+    "FAQ automation",
+    "Lead follow-up",
+    "Away messages"
+   ],
+   "desc_bn": "আপনি ঘুমালেও ইনস্ট্যান্ট রিপ্লাই আর ফলো-আপ।",
+   "desc_en": "Instant replies and follow-ups, even while you sleep.",
+   "short": "Automation",
+   "title": "Automation Page Management"
+  },
+  {
+   "bullets": [
+    "AI video production",
+    "Ad & page formats",
+    "Human-feel editing",
+    "Fast delivery"
+   ],
+   "desc_bn": "আপনার পেজ আর অ্যাডের জন্য প্রফেশনাল AI ভিডিও।",
+   "desc_en": "Professional AI video built for your page and ads.",
+   "short": "Claude AI Video",
+   "title": "Claude AI Video"
+  }
+ ],
+ "site": {
+  "email": "hello.zyltraforge@gmail.com",
+  "facebook": "https://facebook.com/zyltaforge",
+  "messenger": "https://m.me/zyltaforge",
+  "whatsapp": "8801312939169"
+ },
+ "version": 1,
+ "work": [
+  {
+   "cat": "business",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/youtube-grow.jpg",
+   "src": "assets/clients/youtube-grow.mp4",
+   "title": "YouTube Growth Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "business",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/page-manage.jpg",
+   "src": "assets/clients/page-manage.mp4",
+   "title": "Page Management Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "business",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/business-reel.jpg",
+   "src": "assets/clients/business-reel.mp4",
+   "title": "Business Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "business",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/talking-head.jpg",
+   "src": "assets/clients/talking-head.mp4",
+   "title": "Talking Head Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "ai",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/ai-workflow.jpg",
+   "src": "assets/clients/ai-workflow.mp4",
+   "title": "AI Workflow Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "ai",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/google-ai-tools.jpg",
+   "src": "assets/clients/google-ai-tools.mp4",
+   "title": "Google AI Tools Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "ai",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/ai-views.jpg",
+   "src": "assets/clients/ai-views.mp4",
+   "title": "AI Video — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "travel",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "assets/clients/travel-cinematic.jpg",
+   "src": "assets/clients/travel-cinematic.mp4",
+   "title": "Travel Cinematic — Concept",
+   "type": "video"
+  },
+  {
+   "cat": "interior",
+   "label": "CLIENT CONCEPT · ZYLTRA FORGE",
+   "poster": "",
+   "src": "assets/creation-interior-demo.mp4",
+   "title": "Creation Interior — Concept",
+   "type": "video"
+  }
+ ],
+ "seo": {
+  "title": "ZYLTRA FORGE — Building What's Next",
+  "description": "Premium digital agency for Bangladesh — social media, ads, video, branding, website, app and automation in one system."
+ },
+ "announcement": {
+  "enabled": false,
+  "text_en": "",
+  "text_bn": "",
+  "link": ""
+ }
+}

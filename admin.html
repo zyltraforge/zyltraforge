@@ -1,0 +1,232 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ZYLTRA FORGE — Admin Panel</title>
+<style>
+:root{--navy:#0A1628;--orange:#FD802E;--yellow:#FFC93C;--cream:#FFF7EA;--ink:#16233A;--mut:#5A6A82;--line:#E7DDC8}
+*{box-sizing:border-box;margin:0}body{font-family:Inter,"Hind Siliguri",system-ui,sans-serif;background:linear-gradient(180deg,#060E1A,var(--navy));color:var(--cream);font-size:16px;line-height:1.55}
+header{position:sticky;top:0;z-index:20;background:rgba(6,14,26,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,201,60,.25);padding:12px 16px}
+.hrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap;max-width:1400px;margin:auto}
+.logo{font-weight:800;letter-spacing:.05em}.logo b{color:var(--orange)}
+#status{color:var(--yellow);font-size:14px;font-weight:600}
+button{font-family:inherit;cursor:pointer;border-radius:999px;border:1px solid rgba(255,201,60,.55);background:transparent;color:var(--cream);padding:9px 16px;font-weight:700;min-height:42px;font-size:14px}
+button:hover{border-color:var(--yellow)}button:disabled{opacity:.4;cursor:default}
+.btn{background:linear-gradient(135deg,var(--orange),#F16623);border-color:var(--orange);color:#fff}
+.btn2{background:linear-gradient(135deg,var(--yellow),var(--orange));color:var(--navy);border:none}
+.danger{border-color:#e5534b;color:#ff9d97}.small{padding:5px 11px;min-height:34px;font-size:13px}
+nav.tabs{display:flex;gap:8px;flex-wrap:wrap;max-width:1400px;margin:12px auto 0}
+nav.tabs button.on{background:linear-gradient(135deg,var(--orange),#F16623);color:#fff;border-color:var(--orange)}
+main{max-width:1400px;margin:auto;padding:20px 16px 90px;display:grid;grid-template-columns:1fr;gap:20px}
+main.split{grid-template-columns:minmax(0,1fr) minmax(340px,480px)}
+@media(max-width:1000px){main.split{grid-template-columns:1fr}}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.97),#FFF6E6);color:var(--ink);border-radius:20px;padding:22px;margin-bottom:16px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.card h2{font-size:22px;margin-bottom:6px}.card h3{font-size:18px;margin:14px 0 6px}
+.sub{color:var(--mut);font-size:14px;margin-bottom:14px}
+label{display:block;font-weight:700;font-size:13px;color:var(--mut);margin:12px 0 5px;letter-spacing:.02em}
+input,textarea,select{width:100%;padding:11px 13px;border:1px solid #DCCBA6;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:var(--ink)}
+textarea{min-height:64px;resize:vertical}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.row{grid-template-columns:1fr}}
+.item{border:1px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:rgba(255,255,255,.65)}
+.itemhead{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.itemhead b{margin-right:auto;font-size:16px}
+.itemhead button{color:var(--ink);border-color:#D8C69A;background:#fff}
+.itemhead button.danger{color:#c0392b;border-color:#e5a49e}
+.chk{display:flex;gap:9px;align-items:center;font-weight:700;margin:12px 0}.chk input{width:20px;height:20px;accent-color:var(--orange)}
+.colorrow{display:flex;gap:10px;align-items:center}.colorrow input[type=color]{width:64px;height:46px;padding:3px;flex:none}
+.note{background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.5);border-radius:14px;padding:14px 16px;font-size:14.5px;margin:12px 0}
+.card .note{background:#FFF3D6;color:#5b4a12}
+code{background:rgba(10,22,40,.08);padding:1px 6px;border-radius:6px;font-size:13px}
+ol,ul{margin:8px 0 8px 20px}li{margin:5px 0}
+#previewWrap{position:sticky;top:150px}
+#previewFrame{width:100%;height:72vh;border:2px solid rgba(255,201,60,.5);border-radius:22px;background:#fff}
+#previewFrame.mobile{max-width:390px;margin:auto;display:block}
+.hist{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px;flex-wrap:wrap}
+.hist span{margin-right:auto}.thumb{max-width:150px;max-height:190px;border-radius:12px;display:block;margin-top:8px}
+a{color:var(--orange);font-weight:700}.card a{color:#D95F16}
+</style></head><body>
+<header><div class="hrow">
+<span class="logo">ZYLTRA <b>FORGE</b> · Admin</span>
+<span id="status">লোড হচ্ছে…</span>
+<span style="flex:1"></span>
+<button id="undoBtn" onclick="undo()" title="Ctrl+Z">↩ Undo</button>
+<button id="redoBtn" onclick="redo()" title="Ctrl+Y">↪ Redo</button>
+<button onclick="togglePreview()" id="pvBtn">👁 Live Preview</button>
+<button class="btn2" onclick="showTab('publish')">🚀 Publish</button>
+</div>
+<nav class="tabs" id="tabs"></nav></header>
+<main id="main"><div id="editor"></div>
+<div id="previewWrap" style="display:none">
+<div class="card"><h2>Live Preview</h2><p class="sub">Draft change এখানে সঙ্গে সঙ্গে দেখা যাবে। এটা live website নয় — Publish করলেই সবার জন্য বদলাবে।</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
+<button class="small" onclick="setPvWidth('mobile')">📱 Mobile</button>
+<button class="small" onclick="setPvWidth('desktop')">🖥 Desktop</button>
+<button class="small" onclick="refreshPreview()">↻ Refresh</button>
+<button class="small" onclick="openPreviewTab()">নতুন tab-এ খুলুন</button></div>
+<iframe id="previewFrame" class="mobile" title="Website preview"></iframe></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data=null,tab='hero',pvOn=false,history=[],hIdx=-1,pvTimer=null;
+const TABS=[['hero','🏠 Hero'],['services','🧩 Services'],['packages','📦 Packages'],['work','🎬 Work / Image'],['faq','❓ FAQ'],['design','🎨 Design'],['site','⚙️ Site / SEO'],['history','🕘 History'],['publish','🚀 Publish']];
+function status(t){$('status').textContent=t}
+function snapshot(label){const s=JSON.stringify(data);if(history[hIdx]&&history[hIdx].s===s)return;history=history.slice(0,hIdx+1);history.push({s,label:label||'Edit',time:new Date().toLocaleTimeString()});if(history.length>60)history.shift();hIdx=history.length-1;updUndo()}
+function updUndo(){$('undoBtn').disabled=hIdx<=0;$('redoBtn').disabled=hIdx>=history.length-1}
+function undo(){if(hIdx<=0)return;hIdx--;data=JSON.parse(history[hIdx].s);afterChange('Undo করা হয়েছে',false)}
+function redo(){if(hIdx>=history.length-1)return;hIdx++;data=JSON.parse(history[hIdx].s);afterChange('Redo করা হয়েছে',false)}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'&&!e.shiftKey){e.preventDefault();undo()}if((e.ctrlKey||e.metaKey)&&(e.key.toLowerCase()==='y'||(e.shiftKey&&e.key.toLowerCase()==='z'))){e.preventDefault();redo()}});
+function afterChange(msg,snap=true){try{localStorage.setItem('zf-cms-draft',JSON.stringify(data))}catch(e){}
+ if(snap)snapshot(msg);status('✏️ Draft save হয়েছে (এই browser-এ) — live করতে Publish করুন');render();queuePreview()}
+function queuePreview(){if(!pvOn)return;clearTimeout(pvTimer);pvTimer=setTimeout(refreshPreview,700)}
+function refreshPreview(){try{localStorage.setItem('zf-cms-preview',JSON.stringify(data))}catch(e){}$('previewFrame').src='index.html?preview=1&t='+Date.now()}
+function openPreviewTab(){try{localStorage.setItem('zf-cms-preview',JSON.stringify(data))}catch(e){}window.open('index.html?preview=1','_blank')}
+function togglePreview(){pvOn=!pvOn;$('previewWrap').style.display=pvOn?'block':'none';$('main').classList.toggle('split',pvOn);$('pvBtn').textContent=pvOn?'👁 Preview বন্ধ':'👁 Live Preview';if(pvOn)refreshPreview()}
+function setPvWidth(m){$('previewFrame').className=m==='mobile'?'mobile':''}
+function getPath(p){return p.split('.').reduce((o,k)=>o?.[k],data)}
+function setPath(p,v){const ks=p.split('.');let o=data;ks.slice(0,-1).forEach(k=>o=o[k]);o[ks.at(-1)]=v}
+function setVal(p,v,label){setPath(p,v);afterChange(label||p)}
+function setLines(p,v){setPath(p,v.split('\n').map(x=>x.trim()).filter(Boolean));afterChange(p)}
+function fld(label,path,opts={}){const v=getPath(path)??'';
+ if(opts.area)return `<label>${label}</label><textarea onchange="setVal('${path}',this.value)">${esc(v)}</textarea>${opts.hint?`<p class="sub">${opts.hint}</p>`:''}`;
+ return `<label>${label}</label><input type="${opts.type||'text'}" value="${esc(v)}" placeholder="${esc(opts.ph||'')}" onchange="setVal('${path}',this.value)">`}
+function linesFld(label,path){const v=(getPath(path)||[]).join('\n');return `<label>${label} (প্রতি লাইনে একটা)</label><textarea onchange="setLines('${path}',this.value)">${esc(v)}</textarea>`}
+function chkFld(label,path){return `<label class="chk"><input type="checkbox" ${getPath(path)?'checked':''} onchange="setVal('${path}',this.checked)"> ${label}</label>`}
+function itemHead(title,list,i){return `<div class="itemhead"><b>${esc(title)}</b>
+<button class="small" onclick="moveItem('${list}',${i},-1)">↑</button><button class="small" onclick="moveItem('${list}',${i},1)">↓</button>
+<button class="small" onclick="dupItem('${list}',${i})">Copy</button>
+<button class="small danger" onclick="delItem('${list}',${i})">🗑 Delete</button></div>`}
+function moveItem(list,i,d){const a=getPath(list);const j=i+d;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];afterChange('Order বদলানো হয়েছে')}
+function dupItem(list,i){const a=getPath(list);a.splice(i+1,0,JSON.parse(JSON.stringify(a[i])));afterChange('Copy করা হয়েছে')}
+function delItem(list,i){if(!confirm('এটা delete করবেন? Undo দিয়ে ফেরানো যাবে।'))return;getPath(list).splice(i,1);afterChange('Delete করা হয়েছে')}
+function addItem(list,obj){getPath(list).push(obj);afterChange('নতুন যোগ হয়েছে')}
+function showTab(t){tab=t;render()}
+function renderTabs(){$('tabs').innerHTML=TABS.map(([id,n])=>`<button class="${tab===id?'on':''}" onclick="showTab('${id}')">${n}</button>`).join('')}
+function render(){renderTabs();updUndo();const e=$('editor');if(!data){e.innerHTML='<div class="card">লোড হচ্ছে…</div>';return}
+ e.innerHTML=({hero:rHero,services:rServices,packages:rPackages,work:rWork,faq:rFaq,design:rDesign,site:rSite,history:rHistory,publish:rPublish}[tab]||rHero)()}
+function rHero(){return `<div class="card"><h2>🏠 Hero (প্রথম screen)</h2><p class="sub">Title-এ <code>*লেখা*</code> দিলে সেই অংশ orange-yellow gradient হবে।</p>
+<div class="row"><div>${fld('Badge (English)','hero.badge_en')}</div><div>${fld('Badge (বাংলা)','hero.badge_bn')}</div></div>
+<div class="row"><div>${fld('Title (English)','hero.title_en',{area:1})}</div><div>${fld('Title (বাংলা)','hero.title_bn',{area:1})}</div></div>
+<div class="row"><div>${fld('Sub-text (English)','hero.sub_en',{area:1})}</div><div>${fld('Sub-text (বাংলা)','hero.sub_bn',{area:1})}</div></div>
+<div class="row"><div>${fld('Button 1 (English)','hero.cta_en')}</div><div>${fld('Button 1 (বাংলা)','hero.cta_bn')}</div></div>
+<div class="row"><div>${fld('Button 2 (English)','hero.cta2_en')}</div><div>${fld('Button 2 (বাংলা)','hero.cta2_bn')}</div></div>
+${linesFld('Tags','hero.tags')}</div>`}
+function rServices(){return `<div class="card"><h2>🧩 Services</h2><p class="sub">Add / edit / delete / order — সব এখান থেকে। Estimator-এর chip-ও এখান থেকেই আসে (Short name)।</p>
+${data.services.map((s,i)=>`<div class="item">${itemHead((i+1)+'. '+s.title,'services',i)}
+<div class="row"><div>${fld('Title','services.'+i+'.title')}</div><div>${fld('Short name (chip)','services.'+i+'.short')}</div></div>
+<div class="row"><div>${fld('Description (English)','services.'+i+'.desc_en',{area:1})}</div><div>${fld('Description (বাংলা)','services.'+i+'.desc_bn',{area:1})}</div></div>
+${linesFld('Bullet points','services.'+i+'.bullets')}</div>`).join('')}
+<button class="btn" onclick="addItem('services',{title:'New Service',short:'New',desc_en:'',desc_bn:'',bullets:[]})">＋ Service যোগ করুন</button></div>`}
+function rPackages(){return `<div class="card"><h2>📦 Packages (Fiverr-style)</h2><p class="sub">Price-এর জায়গায় <b>Quotation</b> বা নিজের দাম (যেমন ৳15,000/month) বসাতে পারেন — আপনার সিদ্ধান্ত। ★ Most popular একটাতেই রাখুন।</p>
+${data.packages.map((p,i)=>`<div class="item">${itemHead(p.tier+' — '+p.name,'packages',i)}
+${chkFld('★ Most popular (highlight card)','packages.'+i+'.hot')}
+<div class="row"><div>${fld('Tier (Basic/Standard/Premium)','packages.'+i+'.tier')}</div><div>${fld('Package name','packages.'+i+'.name')}</div></div>
+<div class="row"><div>${fld('কার জন্য (English)','packages.'+i+'.forwho_en',{area:1})}</div><div>${fld('কার জন্য (বাংলা)','packages.'+i+'.forwho_bn',{area:1})}</div></div>
+<div class="row"><div>${fld('Price / Quotation লেখা','packages.'+i+'.quote')}</div><div>${fld('Price-এর নিচের লেখা (English)','packages.'+i+'.quoteSub_en')}</div></div>
+${fld('Price-এর নিচের লেখা (বাংলা)','packages.'+i+'.quoteSub_bn')}
+<h3>Feature checklist</h3>
+${p.features.map((f,j)=>`<div class="item">${itemHead('Feature '+(j+1),'packages.'+i+'.features',j)}
+${chkFld('✓ Included (টিক না দিলে ধূসর — দেখাবে)','packages.'+i+'.features.'+j+'.included')}
+<div class="row"><div>${fld('English','packages.'+i+'.features.'+j+'.text_en')}</div><div>${fld('বাংলা','packages.'+i+'.features.'+j+'.text_bn')}</div></div></div>`).join('')}
+<button class="small" onclick="addItem('packages.${i}.features',{text_en:'New feature',text_bn:'',included:true})">＋ Feature যোগ করুন</button>
+<div class="row"><div>${fld('Delivery (English)','packages.'+i+'.delivery_en')}</div><div>${fld('Delivery (বাংলা)','packages.'+i+'.delivery_bn')}</div></div>
+<div class="row"><div>${fld('Revisions (English)','packages.'+i+'.revisions_en')}</div><div>${fld('Revisions (বাংলা)','packages.'+i+'.revisions_bn')}</div></div>
+<div class="row"><div>${fld('Button (English)','packages.'+i+'.cta_en')}</div><div>${fld('Button (বাংলা)','packages.'+i+'.cta_bn')}</div></div>
+</div>`).join('')}
+<button class="btn" onclick="addItem('packages',{tier:'New',name:'New Package',hot:false,forwho_en:'',forwho_bn:'',quote:'Quotation',quoteSub_en:'after free audit',quoteSub_bn:'',features:[],delivery_en:'Confirmed in scope',delivery_bn:'',revisions_en:'Included, agreed in scope',revisions_bn:'',cta_en:'Start on WhatsApp',cta_bn:''})">＋ Package যোগ করুন</button></div>`}
+function rWork(){const cats=data.folders.filter(f=>f.id!=='all');
+return `<div class="card"><h2>🎬 Work with Clients</h2><p class="sub">Video বা <b>Image URL</b> যোগ করা যাবে। Image-এর জন্য Type = Image দিয়ে সরাসরি image link বসান (https://…jpg/png)। Video-র জন্য site-এর ভেতরের path (assets/…) বা সরাসরি mp4 link।</p>
+<h3>Folders</h3>
+${data.folders.map((f,i)=>`<div class="item">${itemHead(f.label_en+' ('+f.id+')','folders',i)}
+<div class="row"><div>${fld('Folder ID (english, ছোট হাতের)','folders.'+i+'.id')}</div><div>${fld('Label (English)','folders.'+i+'.label_en')}</div></div>
+${fld('Label (বাংলা)','folders.'+i+'.label_bn')}</div>`).join('')}
+<button class="small" onclick="addItem('folders',{id:'new',label_en:'New Folder',label_bn:'নতুন'})">＋ Folder যোগ করুন</button>
+<h3 style="margin-top:26px">Work items</h3>
+${data.work.map((w,i)=>`<div class="item">${itemHead(w.title,'work',i)}
+<div class="row"><div><label>Type</label><select onchange="setVal('work.${i}.type',this.value)">
+<option value="video" ${w.type!=='image'?'selected':''}>🎬 Video</option><option value="image" ${w.type==='image'?'selected':''}>🖼 Image URL</option></select></div>
+<div><label>Folder</label><select onchange="setVal('work.${i}.cat',this.value)">${cats.map(c=>`<option value="${esc(c.id)}" ${w.cat===c.id?'selected':''}>${esc(c.label_en)}</option>`).join('')}</select></div></div>
+${fld(w.type==='image'?'Image URL (https://…)':'Video path / URL','work.'+i+'.src',{ph:'https://… বা assets/clients/….mp4'})}
+${w.type==='image'&&w.src?`<img class="thumb" src="${esc(w.src)}" alt="" onerror="this.style.display='none'">`:''}
+${fld('Poster image (video-র thumbnail, optional)','work.'+i+'.poster')}
+${fld('Title','work.'+i+'.title')}
+${fld('Label (নিচের ছোট লেখা)','work.'+i+'.label')}</div>`).join('')}
+<button class="btn" onclick="addItem('work',{type:'image',cat:'${cats[0]?cats[0].id:'business'}',src:'',poster:'',title:'New Work — Concept',label:'CLIENT CONCEPT · ZYLTRA FORGE'})">＋ Image যোগ করুন</button>
+<button class="btn" onclick="addItem('work',{type:'video',cat:'${cats[0]?cats[0].id:'business'}',src:'',poster:'',title:'New Video — Concept',label:'CLIENT CONCEPT · ZYLTRA FORGE'})">＋ Video যোগ করুন</button></div>`}
+function rFaq(){return `<div class="card"><h2>❓ FAQ</h2>
+${data.faq.map((f,i)=>`<div class="item">${itemHead(f.q_en,'faq',i)}
+<div class="row"><div>${fld('Question (English)','faq.'+i+'.q_en',{area:1})}</div><div>${fld('Question (বাংলা)','faq.'+i+'.q_bn',{area:1})}</div></div>
+<div class="row"><div>${fld('Answer (English)','faq.'+i+'.a_en',{area:1})}</div><div>${fld('Answer (বাংলা)','faq.'+i+'.a_bn',{area:1})}</div></div></div>`).join('')}
+<button class="btn" onclick="addItem('faq',{q_en:'New question?',q_bn:'',a_en:'',a_bn:''})">＋ FAQ যোগ করুন</button></div>`}
+function colorFld(label,path){const v=getPath(path)||'#000000';return `<label>${label}</label><div class="colorrow">
+<input type="color" value="${esc(v)}" onchange="setVal('${path}',this.value)">
+<input type="text" value="${esc(v)}" onchange="setVal('${path}',this.value)"></div>`}
+function rDesign(){return `<div class="card"><h2>🎨 Design / Colours</h2><p class="sub">Brand palette 60/30/10: Navy 60% · Orange 30% · Yellow 10%। রং বদলালে পুরো site-এ বদলে যাবে।</p>
+<div class="row"><div>${colorFld('Navy (60% — main dark)','design.navy')}</div><div>${colorFld('Orange (30% — button/accent)','design.orange')}</div></div>
+<div class="row"><div>${colorFld('Yellow (10% — highlight)','design.yellow')}</div><div>${colorFld('Cream (light text)','design.cream')}</div></div>
+<div class="row"><div><label>Card corner radius (px)</label><input type="number" min="0" max="48" value="${data.design.radius??20}" onchange="setVal('design.radius',Number(this.value))"></div>
+<div><label>Base font size (px)</label><input type="number" min="14" max="20" value="${data.design.fontSize??17}" onchange="setVal('design.fontSize',Number(this.value))"></div></div>
+<div class="note">💡 Live Preview চালু করে রং বদলে দেখুন — পছন্দ না হলে Undo।</div></div>`}
+function rSite(){return `<div class="card"><h2>📣 Announcement bar</h2><p class="sub">Site-এর একদম উপরে offer/notice bar।</p>
+${chkFld('Announcement bar চালু','announcement.enabled')}
+<div class="row"><div>${fld('Text (English)','announcement.text_en')}</div><div>${fld('Text (বাংলা)','announcement.text_bn')}</div></div>
+${fld('Link (optional — click করলে যাবে)','announcement.link',{ph:'https://…'})}</div>
+<div class="card"><h2>📞 Contact</h2>
+<div class="row"><div>${fld('WhatsApp number (8801… format)','site.whatsapp')}</div><div>${fld('Email','site.email')}</div></div>
+<div class="row"><div>${fld('Facebook Page link','site.facebook')}</div><div>${fld('Messenger link','site.messenger')}</div></div>
+<p class="sub">WhatsApp number বদলালে site-এর সব WhatsApp button একসঙ্গে বদলে যাবে।</p></div>
+<div class="card"><h2>🔍 SEO</h2><p class="sub">Google search আর link share-এ যা দেখাবে।</p>
+${fld('SEO Title','seo.title')}
+${fld('SEO Description','seo.description',{area:1})}</div>`}
+function rHistory(){return `<div class="card"><h2>🕘 Undo / History</h2><p class="sub">এই session-এর প্রতিটা change এখানে থাকে। যেকোনো আগের অবস্থায় ফিরতে Restore চাপুন। Keyboard: Ctrl+Z = Undo, Ctrl+Y = Redo।</p>
+${history.map((h,i)=>`<div class="hist"><span>${i===hIdx?'● ':''}${esc(h.label)} <small style="color:var(--mut)">${esc(h.time)}</small></span>
+${i!==hIdx?`<button class="small" style="color:var(--ink);border-color:#D8C69A;background:#fff" onclick="restoreHist(${i})">Restore</button>`:'<b>এখন এখানে</b>'}</div>`).reverse().join('')||'<p>History খালি।</p>'}</div>`}
+function restoreHist(i){hIdx=i;data=JSON.parse(history[i].s);afterChange('History restore করা হয়েছে',false)}
+function rPublish(){const repo=JSON.parse(localStorage.getItem('zf-cms-repo')||'{}');
+return `<div class="card"><h2>🚀 Publish — live website-এ পাঠান</h2>
+<div class="note"><b>কীভাবে কাজ করে:</b> Edit গুলো এই browser-এ draft হিসেবে save হয়। Publish চাপলে <code>content.json</code> ফাইলটা আপনার GitHub repo-তে commit হয়ে যায়, আর ১–২ মিনিটে live website বদলে যায়। Token শুধু এই panel-এই বসাবেন — chat-এ কখনো পাঠাবেন না, কারো সঙ্গে share করবেন না।</div>
+<h3>১) GitHub token বানান (একবারই)</h3>
+<ol><li>GitHub → Settings → Developer settings → <b>Fine-grained tokens</b> → Generate new token</li>
+<li>Repository access: শুধু <code>zyltraforge/zyltraforge</code> বাছুন</li>
+<li>Permissions → Repository → <b>Contents: Read and write</b></li>
+<li>Token copy করে নিচে বসান</li></ol>
+<label>GitHub Token (শুধু এই tab-এ থাকে, save হয় না)</label>
+<input type="password" id="ghToken" placeholder="github_pat_…" autocomplete="off">
+<div class="row"><div><label>Repo owner</label><input id="ghOwner" value="${esc(repo.owner||'zyltraforge')}"></div>
+<div><label>Repo name</label><input id="ghRepo" value="${esc(repo.repo||'zyltraforge')}"></div></div>
+<div class="row"><div><label>Branch</label><input id="ghBranch" value="${esc(repo.branch||'main')}"></div>
+<div><label>File path</label><input id="ghPath" value="${esc(repo.path||'content.json')}"></div></div>
+<p style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap">
+<button onclick="testGh()">🔌 Connection test</button>
+<button class="btn" onclick="publishGh()">🚀 Publish to live website</button></p>
+<p id="pubMsg" class="sub" style="margin-top:12px"></p></div>
+<div class="card"><h2>💾 Backup / Restore</h2>
+<p class="sub">Token ছাড়াও চলবে: Export করে <code>content.json</code> download করুন, তারপর GitHub repo-তে file-টা upload/replace করলেই live হবে।</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap">
+<button class="btn2" onclick="exportJson()">⬇ Export content.json</button>
+<label style="margin:0"><span class="btn2" style="display:inline-block;padding:10px 16px;border-radius:999px;font-weight:700;cursor:pointer">⬆ Import JSON</span>
+<input type="file" accept=".json,application/json" style="display:none" onchange="importJson(this)"></label>
+<button class="danger" onclick="resetLive()">↺ Live version-এ ফিরুন (draft মুছুন)</button></p></div>`}
+function ghCfg(){const c={owner:$('ghOwner').value.trim(),repo:$('ghRepo').value.trim(),branch:$('ghBranch').value.trim()||'main',path:$('ghPath').value.trim()||'content.json'};
+localStorage.setItem('zf-cms-repo',JSON.stringify(c));return c}
+async function ghApi(url,opts={}){const t=$('ghToken').value.trim();if(!t)throw new Error('আগে token বসান');
+const r=await fetch(url,{...opts,headers:{Authorization:'Bearer '+t,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})}});
+if(!r.ok){let m='GitHub error '+r.status;try{const j=await r.json();if(j.message)m+=': '+j.message}catch(e){}throw new Error(m)}return r.json()}
+async function testGh(){const c=ghCfg();$('pubMsg').textContent='Test হচ্ছে…';
+try{const r=await ghApi(`https://api.github.com/repos/${c.owner}/${c.repo}`);$('pubMsg').textContent='✅ Connection ঠিক আছে: '+r.full_name+' (default branch: '+r.default_branch+')'}
+catch(e){$('pubMsg').textContent='❌ '+e.message}}
+async function publishGh(){const c=ghCfg();if(!confirm('Live website-এ publish করবেন?'))return;$('pubMsg').textContent='Publish হচ্ছে…';
+try{let sha=null;
+ try{const cur=await ghApi(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path}?ref=${c.branch}`);sha=cur.sha}catch(e){if(!/404/.test(e.message))throw e}
+ const body={message:'Update website content from admin panel',branch:c.branch,content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,1))))};
+ if(sha)body.sha=sha;
+ const res=await ghApi(`https://api.github.com/repos/${c.owner}/${c.repo}/contents/${c.path}`,{method:'PUT',body:JSON.stringify(body)});
+ $('pubMsg').innerHTML='✅ Publish হয়েছে! Commit: <code>'+esc((res.commit.sha||'').slice(0,7))+'</code> — ১–২ মিনিটে live হবে: <a href="index.html" target="_blank">website খুলুন</a>';
+ status('✅ Live publish হয়েছে')}
+catch(e){$('pubMsg').textContent='❌ Publish হয়নি: '+e.message}}
+function exportJson(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,1)],{type:'application/json'}));a.download='content.json';a.click();URL.revokeObjectURL(a.href)}
+function importJson(inp){const f=inp.files[0];if(!f)return;f.text().then(t=>{try{const d=JSON.parse(t);if(!d.hero||!d.services)throw new Error('সঠিক content.json নয়');data=d;afterChange('JSON import করা হয়েছে')}catch(e){alert('Import হয়নি: '+e.message)}})}
+async function resetLive(){if(!confirm('Draft মুছে live version আনা হবে?'))return;localStorage.removeItem('zf-cms-draft');await load(true);status('Live version আনা হয়েছে')}
+async function load(force){let draft=null;if(!force){try{draft=localStorage.getItem('zf-cms-draft')}catch(e){}}
+ if(draft){try{data=JSON.parse(draft);status('✏️ আগের draft পাওয়া গেছে — Publish না করলে live বদলাবে না')}catch(e){draft=null}}
+ if(!data||force){try{const r=await fetch('content.json',{cache:'no-cache'});data=await r.json();if(!force)status('✅ Live content লোড হয়েছে')}catch(e){status('❌ content.json লোড হয়নি')}}
+ history=[];hIdx=-1;snapshot('শুরু');render()}
+load();
+</script></body></html>

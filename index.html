@@ -158,7 +158,9 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 .rv.in{opacity:1;transform:none}
 @media(max-width:640px){section{padding:56px 0}.btn.ghost{margin:12px 0 0}.hero{padding:52px 0 64px}.panel{padding:24px 20px}.audit{padding:36px 24px}.float{left:12px;right:12px}.float a{flex:1;justify-content:center;padding:14px 8px}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+#annBar{display:none;background:linear-gradient(90deg,var(--yellow),var(--orange));color:var(--navy);text-align:center;padding:10px 16px;font-weight:700;font-size:15px;position:relative;z-index:25}#annBar a{color:var(--navy);text-decoration:underline}.clientgrid img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#EFE6D4}
 </style></head><body>
+<div id="annBar"></div>
 <nav><div class="wrap"><span class="logo">ZYLTRA <b>FORGE</b></span>
 <a href="#services"><span data-en>Services</span><span data-bn>সার্ভিস</span></a>
 <a href="#clients"><span data-en>Work</span><span data-bn>কাজ</span></a>
@@ -172,18 +174,18 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 </div></nav>
 
 <header class="hero"><div class="wrap">
-<span class="badge">● <span data-en>Now taking new business projects</span><span data-bn>নতুন ব্যবসায়িক প্রজেক্ট নিচ্ছি</span></span>
-<h1><span data-en>We help businesses look professional and <em>get noticed.</em></span><span data-bn>আপনার ব্যবসাকে প্রফেশনাল দেখাতে আর <em>নজরে আনতে</em> সাহায্য করি।</span></h1>
-<p><span data-en>Social media, ads, video, branding, website, app and automation for businesses in Bangladesh — one consistent system your customers remember. Building What's Next.</span><span data-bn>সোশ্যাল মিডিয়া, অ্যাড, ভিডিও, ব্র্যান্ডিং, ওয়েবসাইট, অ্যাপ আর অটোমেশন — বাংলাদেশের ব্যবসার জন্য একটাই সিস্টেম, যা কাস্টমার মনে রাখবে। Building What's Next.</span></p>
-<a class="btn" href="https://wa.me/8801312939169" target="_blank" rel="noopener"><span data-en>Message on WhatsApp</span><span data-bn>WhatsApp-এ মেসেজ করুন</span></a><a class="btn ghost" href="#clients"><span data-en>See client concepts</span><span data-bn>ক্লায়েন্ট কনসেপ্ট দেখুন</span></a>
-<div class="tags"><span>Branding</span><span>Social Media</span><span>Video</span><span>Ads</span><span>Website</span><span>App</span><span>Automation</span><span>AI Video</span></div>
+<span class="badge" id="heroBadge">● <span data-en>Now taking new business projects</span><span data-bn>নতুন ব্যবসায়িক প্রজেক্ট নিচ্ছি</span></span>
+<h1 id="heroTitle"><span data-en>We help businesses look professional and <em>get noticed.</em></span><span data-bn>আপনার ব্যবসাকে প্রফেশনাল দেখাতে আর <em>নজরে আনতে</em> সাহায্য করি।</span></h1>
+<p id="heroSub"><span data-en>Social media, ads, video, branding, website, app and automation for businesses in Bangladesh — one consistent system your customers remember. Building What's Next.</span><span data-bn>সোশ্যাল মিডিয়া, অ্যাড, ভিডিও, ব্র্যান্ডিং, ওয়েবসাইট, অ্যাপ আর অটোমেশন — বাংলাদেশের ব্যবসার জন্য একটাই সিস্টেম, যা কাস্টমার মনে রাখবে। Building What's Next.</span></p>
+<a class="btn" id="heroCta" href="https://wa.me/8801312939169" target="_blank" rel="noopener"><span data-en>Message on WhatsApp</span><span data-bn>WhatsApp-এ মেসেজ করুন</span></a><a class="btn ghost" id="heroCta2" href="#clients"><span data-en>See client concepts</span><span data-bn>ক্লায়েন্ট কনসেপ্ট দেখুন</span></a>
+<div class="tags" id="heroTags"><span>Branding</span><span>Social Media</span><span>Video</span><span>Ads</span><span>Website</span><span>App</span><span>Automation</span><span>AI Video</span></div>
 </div></header>
 
 <section class="light" id="services"><div class="wrap">
 <p class="kicker rv"><span data-en>What we do</span><span data-bn>আমরা যা করি</span></p>
 <h2 class="rv"><span data-en>Everything your brand needs, <em>in one place</em></span><span data-bn>আপনার ব্র্যান্ডের সব দরকার, <em>এক জায়গায়</em></span></h2>
 <p class="lead rv"><span data-en>One team for your whole brand — so your page, videos, ads and website all speak the same language.</span><span data-bn>পুরো ব্র্যান্ডের জন্য একটাই টিম — আপনার পেজ, ভিডিও, অ্যাড আর ওয়েবসাইট সব একই ভাষায় কথা বলবে।</span></p>
-<div class="grid">
+<div class="grid" id="servicesGrid">
 <div class="card rv"><div class="num">01</div><h3>Social Media Management</h3><p><span data-en>A page that stays active and looks like a brand, every week.</span><span data-bn>প্রতি সপ্তাহে সক্রিয়, ব্র্যান্ডের মতো দেখতে পেজ।</span></p><ul><li>Content planning</li><li>Post design</li><li>Caption writing</li><li>Monthly packs</li></ul></div>
 <div class="card rv"><div class="num">02</div><h3>Meta / Facebook Ads</h3><p><span data-en>Ads built for orders and leads, not just reach.</span><span data-bn>শুধু রিচ নয়, অর্ডার আর লিডের জন্য অ্যাড।</span></p><ul><li>Audience targeting</li><li>Ad creative</li><li>Lead campaigns</li><li>Clear reporting</li></ul></div>
 <div class="card rv"><div class="num">03</div><h3>Video Editing</h3><p><span data-en>Scroll-stopping short videos with motion, sound and story.</span><span data-bn>মোশন, সাউন্ড আর গল্পসহ স্ক্রল-থামানো শর্ট ভিডিও।</span></p><ul><li>Reels &amp; Shorts</li><li>Motion graphics</li><li>Captions &amp; hooks</li><li>Thumbnails</li></ul></div>
@@ -249,7 +251,7 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 <p class="kicker rv"><span data-en>Packages</span><span data-bn>প্যাকেজ</span></p>
 <h2 class="rv"><span data-en>Pick a package, <em>like Fiverr — but simpler</em></span><span data-bn>Fiverr-এর মতো package বাছুন, <em>আরও সহজে</em></span></h2>
 <p class="lead rv"><span data-en>Three clear tiers. No invented prices — every package starts with a free audit, then you get a quotation for your exact scope before any work begins.</span><span data-bn>তিনটা পরিষ্কার tier। বানানো দাম নয় — প্রতিটা package শুরু হয় free audit দিয়ে, তারপর কাজ শুরুর আগেই আপনার ঠিক scope অনুযায়ী quotation পাবেন।</span></p>
-<div class="pack">
+<div class="pack" id="packGrid">
 <div class="pkg rv">
 <p class="tier">Basic</p><h3>Brand Starter</h3>
 <p class="forwho"><span data-en>For new businesses, or a logo that no longer matches your quality.</span><span data-bn>নতুন ব্যবসার জন্য, বা মানের সঙ্গে না মেলা লোগোর জন্য।</span></p>
@@ -356,19 +358,19 @@ footer .big{font-size:clamp(34px,8vw,72px);font-weight:800;letter-spacing:.04em;
 <section class="light" id="faq"><div class="wrap">
 <p class="kicker rv"><span data-en>Questions</span><span data-bn>প্রশ্ন</span></p>
 <h2 class="rv"><span data-en>Before you <em>message us</em></span><span data-bn>মেসেজ করার <em>আগে</em></span></h2>
-<div style="height:24px"></div>
-<details class="rv"><summary><span data-en>How do I start a project?</span><span data-bn>প্রজেক্ট কীভাবে শুরু করব?</span></summary><p><span data-en>Message us on WhatsApp and tell us about your business. We reply with questions if needed, then a clear scope and timeline before work begins.</span><span data-bn>WhatsApp-এ মেসেজ করে আপনার ব্যবসার কথা বলুন। দরকার হলে প্রশ্ন করব, তারপর কাজ শুরুর আগে পরিষ্কার scope আর সময় জানাব।</span></p></details>
-<details class="rv"><summary><span data-en>I already have a logo. Can you still help?</span><span data-bn>আমার লোগো আছে। তবু সাহায্য করতে পারবেন?</span></summary><p><span data-en>Absolutely. Most businesses don't need a new logo — they need consistent posts, better videos and ads that match what they already have.</span><span data-bn>অবশ্যই। বেশিরভাগ ব্যবসার নতুন লোগো লাগে না — লাগে একই ধাঁচের পোস্ট, ভালো ভিডিও আর মানানসই অ্যাড।</span></p></details>
-<details class="rv"><summary><span data-en>How much does it cost?</span><span data-bn>খরচ কত?</span></summary><p><span data-en>It depends on the project. Message us with what you need and you get an honest quote upfront, with no obligation to proceed.</span><span data-bn>প্রজেক্টের উপর নির্ভর করে। কী দরকার জানালে আগেই সৎ quote পাবেন, এগোতেই হবে এমন বাধ্যবাধকতা নেই।</span></p></details>
-<details class="rv"><summary><span data-en>Do you work outside Bangladesh?</span><span data-bn>বাংলাদেশের বাইরে কাজ করেন?</span></summary><p><span data-en>Yes — Bangladesh first, and international clients are welcome. Everything is handled online.</span><span data-bn>হ্যাঁ — বাংলাদেশ আগে, আন্তর্জাতিক ক্লায়েন্টও স্বাগতম। সবকিছু অনলাইনে হয়।</span></p></details>
-<details class="rv"><summary><span data-en>When does the Academy launch?</span><span data-bn>Academy কবে চালু হবে?</span></summary><p><span data-en>It is in preparation, not launched yet. Join the waitlist above and we will inform you at launch. No fees or dates announced yet.</span><span data-bn>প্রস্তুতিতে আছে, এখনো চালু হয়নি। উপরের waitlist-এ যোগ দিন, চালু হলে জানাব। ফি বা তারিখ এখনো ঘোষণা হয়নি।</span></p></details>
+<div style="height:24px"></div><div id="faqList"></div>
+<details class="rv static-faq"><summary><span data-en>How do I start a project?</span><span data-bn>প্রজেক্ট কীভাবে শুরু করব?</span></summary><p><span data-en>Message us on WhatsApp and tell us about your business. We reply with questions if needed, then a clear scope and timeline before work begins.</span><span data-bn>WhatsApp-এ মেসেজ করে আপনার ব্যবসার কথা বলুন। দরকার হলে প্রশ্ন করব, তারপর কাজ শুরুর আগে পরিষ্কার scope আর সময় জানাব।</span></p></details>
+<details class="rv static-faq"><summary><span data-en>I already have a logo. Can you still help?</span><span data-bn>আমার লোগো আছে। তবু সাহায্য করতে পারবেন?</span></summary><p><span data-en>Absolutely. Most businesses don't need a new logo — they need consistent posts, better videos and ads that match what they already have.</span><span data-bn>অবশ্যই। বেশিরভাগ ব্যবসার নতুন লোগো লাগে না — লাগে একই ধাঁচের পোস্ট, ভালো ভিডিও আর মানানসই অ্যাড।</span></p></details>
+<details class="rv static-faq"><summary><span data-en>How much does it cost?</span><span data-bn>খরচ কত?</span></summary><p><span data-en>It depends on the project. Message us with what you need and you get an honest quote upfront, with no obligation to proceed.</span><span data-bn>প্রজেক্টের উপর নির্ভর করে। কী দরকার জানালে আগেই সৎ quote পাবেন, এগোতেই হবে এমন বাধ্যবাধকতা নেই।</span></p></details>
+<details class="rv static-faq"><summary><span data-en>Do you work outside Bangladesh?</span><span data-bn>বাংলাদেশের বাইরে কাজ করেন?</span></summary><p><span data-en>Yes — Bangladesh first, and international clients are welcome. Everything is handled online.</span><span data-bn>হ্যাঁ — বাংলাদেশ আগে, আন্তর্জাতিক ক্লায়েন্টও স্বাগতম। সবকিছু অনলাইনে হয়।</span></p></details>
+<details class="rv static-faq"><summary><span data-en>When does the Academy launch?</span><span data-bn>Academy কবে চালু হবে?</span></summary><p><span data-en>It is in preparation, not launched yet. Join the waitlist above and we will inform you at launch. No fees or dates announced yet.</span><span data-bn>প্রস্তুতিতে আছে, এখনো চালু হয়নি। উপরের waitlist-এ যোগ দিন, চালু হলে জানাব। ফি বা তারিখ এখনো ঘোষণা হয়নি।</span></p></details>
 </div></section>
 
 <section class="cta-sec"><div class="wrap">
 <h2 class="rv"><span data-en>Your customers judge your business by how it looks.<br><em>Let's make it look great.</em></span><span data-bn>কাস্টমার আপনার ব্যবসাকে দেখেই বিচার করে।<br><em>চলুন, দারুণ করে তুলি।</em></span></h2>
 <p class="lead rv"><span data-en>Message today for a free page audit, or tell us about your project. One message is enough to start.</span><span data-bn>আজই ফ্রি page audit-এর জন্য মেসেজ করুন, বা আপনার প্রজেক্টের কথা বলুন। শুরু করতে একটা মেসেজই যথেষ্ট।</span></p>
 <a class="btn navy rv" href="https://wa.me/8801312939169" target="_blank" rel="noopener">WhatsApp · 01312-939169</a>
-<p style="margin-top:18px;color:#FFF3E2">hello.zyltraforge@gmail.com</p>
+<p style="margin-top:18px;color:#FFF3E2" id="siteEmail">hello.zyltraforge@gmail.com</p>
 </div></section>
 
 <footer><div class="wrap">
@@ -424,5 +426,68 @@ function portalMsg(k){document.getElementById('portalMsg').textContent=k==='appr
 function ticket(){document.getElementById('ticketMsg').textContent=bn()?'Demo ticket তৈরি হয়েছে। আসল সাপোর্টের জন্য WhatsApp করুন।':'Demo ticket created. For real support, message us on WhatsApp.'}
 function faq(){const q=document.getElementById('faqQ').value.toLowerCase();
 document.getElementById('faqA').textContent=(q.includes('price')||q.includes('দাম')||q.includes('cost'))?(bn()?'দাম scope জেনে quotation দেওয়া হয় — বানানো দাম নয়।':'Pricing is quoted after scope — no invented prices.'):(q.includes('academy')||q.includes('course'))?(bn()?'Academy প্রস্তুতিতে আছে, এখনো চালু হয়নি। Waitlist-এ যোগ দিন।':'Academy is in preparation, not launched yet. Join the waitlist.'):(bn()?'WhatsApp-এ জিজ্ঞেস করুন, দ্রুত উত্তর পাবেন।':'Ask on WhatsApp for a quick answer.')}
+
+/* ===== CMS loader: content.json (edited from admin.html) ===== */
+(function(){
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const emph=t=>esc(t).replace(/\*([^*]+)\*/g,'<em>$1</em>');
+const bi=(en,bn,em)=>'<span data-en>'+(em?emph(en):esc(en))+'</span><span data-bn>'+(em?emph(bn??en):esc(bn??en))+'</span>';
+function applyCMS(d){
+ if(!d||typeof d!=='object')return;
+ const site=d.site||{},des=d.design||{},hero=d.hero||{};
+ if(d.seo){if(d.seo.title)document.title=d.seo.title;const m=document.querySelector('meta[name=description]');if(m&&d.seo.description)m.content=d.seo.description;const og=document.querySelector('meta[property="og:title"]');if(og&&d.seo.title)og.content=d.seo.title;const ogd=document.querySelector('meta[property="og:description"]');if(ogd&&d.seo.description)ogd.content=d.seo.description}
+ const r=document.documentElement.style;
+ if(des.navy)r.setProperty('--navy',des.navy);
+ if(des.orange){r.setProperty('--orange',des.orange)}
+ if(des.yellow)r.setProperty('--yellow',des.yellow);
+ if(des.cream)r.setProperty('--cream',des.cream);
+ if(des.radius){let st=document.getElementById('cmsRadius');if(!st){st=document.createElement('style');st.id='cmsRadius';document.head.appendChild(st)}st.textContent='.card,.pkg,.panel,.mini,.step,details{border-radius:'+Number(des.radius)+'px}'}
+ if(des.fontSize)document.body.style.fontSize=Number(des.fontSize)+'px';
+ const ann=document.getElementById('annBar');
+ if(ann&&d.announcement&&d.announcement.enabled&&(d.announcement.text_en||d.announcement.text_bn)){ann.style.display='block';const inner=bi(d.announcement.text_en,d.announcement.text_bn);ann.innerHTML=d.announcement.link?'<a href="'+esc(d.announcement.link)+'" target="_blank" rel="noopener">'+inner+'</a>':inner}else if(ann)ann.style.display='none';
+ const wa=site.whatsapp?('https://wa.me/'+String(site.whatsapp).replace(/[^0-9]/g,'')):null;
+ if(wa)document.querySelectorAll('a[href*="wa.me/"]').forEach(a=>{const q=a.href.split('?')[1];a.href=wa+(q?'?'+q:'')});
+ if(site.email){const e=document.getElementById('siteEmail');if(e)e.textContent=site.email}
+ if(site.facebook)document.querySelectorAll('a[href*="facebook.com/"]').forEach(a=>a.href=site.facebook);
+ if(site.messenger)document.querySelectorAll('a[href*="m.me/"]').forEach(a=>a.href=site.messenger);
+ const set=(id,en,bn,em)=>{const el=document.getElementById(id);if(el&&(en||bn))el.innerHTML=(id==='heroBadge'?'● ':'')+bi(en,bn,em)};
+ set('heroBadge',hero.badge_en,hero.badge_bn);set('heroTitle',hero.title_en,hero.title_bn,true);set('heroSub',hero.sub_en,hero.sub_bn);set('heroCta',hero.cta_en,hero.cta_bn);set('heroCta2',hero.cta2_en,hero.cta2_bn);
+ if(Array.isArray(hero.tags)){const t=document.getElementById('heroTags');if(t)t.innerHTML=hero.tags.map(x=>'<span>'+esc(x)+'</span>').join('')}
+ if(Array.isArray(d.services)&&d.services.length){
+   const g=document.getElementById('servicesGrid');
+   if(g)g.innerHTML=d.services.map((sv,i)=>'<div class="card rv in"><div class="num">'+String(i+1).padStart(2,'0')+'</div><h3>'+esc(sv.title)+'</h3><p>'+bi(sv.desc_en,sv.desc_bn)+'</p><ul>'+(sv.bullets||[]).map(b=>'<li>'+esc(b)+'</li>').join('')+'</ul></div>').join('');
+   const pr=document.getElementById('pickRow');
+   if(pr){picked.clear();pr.innerHTML='';d.services.forEach(sv=>{const n=sv.short||sv.title;const b=document.createElement('button');b.type='button';b.textContent=n;b.onclick=()=>{picked.has(n)?picked.delete(n):picked.add(n);b.classList.toggle('on')};pr.appendChild(b)})}
+ }
+ if(Array.isArray(d.packages)&&d.packages.length){
+   const g=document.getElementById('packGrid');
+   if(g)g.innerHTML=d.packages.map(pk=>{
+     const msg=encodeURIComponent('Hi ZYLTRA FORGE, I want the '+pk.tier+' ('+pk.name+') package. Please do my free audit and send a quotation.');
+     return '<div class="pkg rv in'+(pk.hot?' hot':'')+'">'+(pk.hot?'<span class="pop">'+bi('★ Most popular','★ সবচেয়ে জনপ্রিয়')+'</span>':'')
+     +'<p class="tier">'+esc(pk.tier)+'</p><h3>'+esc(pk.name)+'</h3><p class="forwho">'+bi(pk.forwho_en,pk.forwho_bn)+'</p>'
+     +'<div class="quote"><b>'+esc(pk.quote||'Quotation')+'</b><span>'+bi(pk.quoteSub_en,pk.quoteSub_bn)+'</span></div>'
+     +'<ul>'+(pk.features||[]).map(f=>'<li class="'+(f.included?'':'off')+'">'+bi(f.text_en,f.text_bn)+'</li>').join('')+'</ul>'
+     +'<div class="meta"><div><small>◷ '+bi('Delivery','ডেলিভারি')+'</small><strong>'+bi(pk.delivery_en,pk.delivery_bn)+'</strong></div>'
+     +'<div><small>↻ '+bi('Revisions','Revision')+'</small><strong>'+bi(pk.revisions_en,pk.revisions_bn)+'</strong></div></div>'
+     +'<a class="btn'+(pk.hot?'':' ghost2')+'" href="'+(wa||'https://wa.me/8801312939169')+'?text='+msg+'" target="_blank" rel="noopener">'+bi(pk.cta_en||('Start '+pk.tier+' on WhatsApp'),pk.cta_bn)+'</a></div>'}).join('');
+ }
+ if(Array.isArray(d.faq)&&d.faq.length){
+   const g=document.getElementById('faqList');
+   if(g){g.innerHTML=d.faq.map(f=>'<details class="rv in"><summary>'+bi(f.q_en,f.q_bn)+'</summary><p>'+bi(f.a_en,f.a_bn)+'</p></details>').join('');document.querySelectorAll('.static-faq').forEach(x=>x.style.display='none')}
+ }
+ if(Array.isArray(d.work)&&d.work.length&&Array.isArray(d.folders)){
+   const ft2=document.getElementById('folderTabs'),cg2=document.getElementById('clientGrid');
+   if(ft2&&cg2){ft2.innerHTML='';cg2.innerHTML='';
+     d.work.forEach(w=>{const media=w.type==='image'?'<img src="'+esc(w.src)+'" alt="'+esc(w.title)+'" loading="lazy">':'<video src="'+esc(w.src)+'" '+(w.poster?'poster="'+esc(w.poster)+'" ':'')+'muted autoplay loop playsinline preload="metadata"></video>';
+       cg2.innerHTML+='<figure data-cat="'+esc(w.cat)+'">'+media+'<figcaption>'+esc(w.title)+'<span>'+esc(w.label||'CLIENT CONCEPT · ZYLTRA FORGE')+'</span></figcaption></figure>'});
+     d.folders.forEach((f,i)=>{const n=f.id==='all'?d.work.length:d.work.filter(w=>w.cat===f.id).length;const b=document.createElement('button');b.className='folder'+(i===0?' on':'');b.innerHTML='<b>'+bi(f.label_en,f.label_bn)+'</b><small>'+n+' concept'+(n>1?'s':'')+'</small>';b.onclick=()=>{ft2.querySelectorAll('.folder').forEach(x=>x.classList.remove('on'));b.classList.add('on');cg2.querySelectorAll('figure').forEach(fig=>{const show=f.id==='all'||fig.dataset.cat===f.id;fig.classList.toggle('hide',!show);const v=fig.querySelector('video');if(v){if(show)v.play().catch(()=>{});else v.pause()}})};ft2.appendChild(b)});
+   }
+ }
+}
+const preview=new URLSearchParams(location.search).get('preview')==='1';
+if(preview){try{const raw=localStorage.getItem('zf-cms-preview');if(raw){applyCMS(JSON.parse(raw));const b=document.createElement('div');b.textContent='PREVIEW — admin panel-এর draft দেখছেন, live নয়';b.style.cssText='position:fixed;left:12px;bottom:12px;z-index:99;background:#FFC93C;color:#0A1628;font-weight:800;padding:8px 14px;border-radius:999px;font-size:13px';document.body.appendChild(b)}}catch(e){}}
+else fetch('content.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(applyCMS).catch(()=>{});
+})();
+
 </script>
 </body></html>
